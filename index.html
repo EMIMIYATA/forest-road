@@ -280,4 +280,264 @@
     }
 
     .form-group { margin-bottom: 14px; }
-    .msg { margin
+    .msg { margin-top: 12px; font-size: 0.85rem; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      Forest rode
+      <small>SAUNA &amp; ENZYME BATH</small>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="searchTopBtn" class="btn-light">SEARCH</button>
+      <button type="button" id="ownerManageBtn" class="btn-dark">オーナー管理</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-copy">
+      <div class="hero-eyebrow">PRIVATE SAUNA &amp; ENZYME BATH</div>
+      <h1 class="hero-title">サウナ・酵素風呂の<br />上質な温浴空間を探す</h1>
+      <p class="hero-desc">静けさと温もりに包まれるプライベートサウナ・酵素風呂施設をエリアやジャンルから検索できます。</p>
+    </div>
+
+    <section class="search-box" id="searchSection">
+      <div>
+        <label for="areaSelect">エリア</label>
+        <select id="areaSelect">
+          <option value="">すべてのエリア</option>
+          <option value="東京・渋谷/表参道">東京・渋谷/表参道</option>
+          <option value="東京・新宿/代々木">東京・新宿/代々木</option>
+          <option value="東京・銀座/有楽町">東京・銀座/有楽町</option>
+          <option value="大阪・梅田/心斎橋">大阪・梅田/心斎橋</option>
+        </select>
+      </div>
+      <div>
+        <label for="genreSelect">ジャンル</label>
+        <select id="genreSelect">
+          <option value="">すべてのジャンル</option>
+        </select>
+      </div>
+      <button type="button" id="runSearchBtn" class="btn-light search-btn">条件で探す</button>
+    </section>
+
+    <section class="facilities-grid" id="facilitiesList"></section>
+  </main>
+
+  <!-- オーナー管理モーダル -->
+  <div class="modal-backdrop" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="ownerModalTitle" class="card-title" style="font-size:1.15rem;">オーナー管理</h2>
+        <button type="button" id="closeOwnerModalBtn" class="btn-dark">閉じる</button>
+      </div>
+
+      <div class="form-group">
+        <label for="ownerPasscodeInput">オーナーパスコード</label>
+        <input type="password" id="ownerPasscodeInput" placeholder="設定した OWNER_PASSCODE を入力" />
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+
+      <form id="facilityForm">
+        <h3 class="card-title" style="margin:0 0 12px;font-size:1rem;">温浴施設・プライベートルーム新規登録</h3>
+        <div class="form-group">
+          <label for="facName">施設名</label>
+          <input type="text" id="facName" required placeholder="例：Forest Room 表参道" />
+        </div>
+        <div class="form-group">
+          <label for="facArea">エリア</label>
+          <input type="text" id="facArea" required placeholder="例：東京・渋谷/表参道" />
+        </div>
+        <div class="form-group">
+          <label for="facGenre">ジャンル</label>
+          <select id="facGenre"></select>
+        </div>
+        <div class="form-group">
+          <label for="facPrice">料金（円 / 1時間料金・予約時20%手数料）</label>
+          <input type="number" id="facPrice" min="100" step="100" required placeholder="5000" />
+        </div>
+        <div class="form-group">
+          <label for="facDesc">紹介文</label>
+          <textarea id="facDesc" rows="3" placeholder="木の香りや室温、酵素風呂の特徴など落ち着いた空間の魅力を入力"></textarea>
+        </div>
+        <button type="submit" class="btn-light">登録する</button>
+        <div class="msg" id="ownerMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = ""; // 同じ Worker から配信する場合は空文字、別オリジンなら Worker の URL を指定
+
+    const DEFAULT_GENRES = [
+      "個室サウナ",
+      "酵素風呂",
+      "薪・バレルサウナ",
+      "スチーム・よもぎ温熱",
+      "プライベート温浴・ととのい空間",
+      "貸切温浴スパ",
+    ];
+
+    const ownerManageBtn = document.getElementById("ownerManageBtn");
+    const closeOwnerModalBtn = document.getElementById("closeOwnerModalBtn");
+    const ownerModal = document.getElementById("ownerModal");
+    const ownerPasscodeInput = document.getElementById("ownerPasscodeInput");
+    const genreSelect = document.getElementById("genreSelect");
+    const facGenreSelect = document.getElementById("facGenre");
+    const areaSelect = document.getElementById("areaSelect");
+    const runSearchBtn = document.getElementById("runSearchBtn");
+    const searchTopBtn = document.getElementById("searchTopBtn");
+    const facilitiesList = document.getElementById("facilitiesList");
+    const facilityForm = document.getElementById("facilityForm");
+    const ownerMsg = document.getElementById("ownerMsg");
+
+    function populateGenres(extraGenres = []) {
+      const merged = Array.from(new Set([...DEFAULT_GENRES, ...extraGenres].filter(Boolean)));
+      const currentSearchVal = genreSelect.value;
+
+      genreSelect.innerHTML = `<option value="">すべてのジャンル</option>` +
+        merged.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+
+      if (currentSearchVal) {
+        genreSelect.value = currentSearchVal;
+      }
+
+      facGenreSelect.innerHTML = merged
+        .map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`)
+        .join("");
+    }
+
+    function openOwnerModal() {
+      const savedCode = sessionStorage.getItem("forest_rode_owner_code") || "";
+      if (savedCode && !ownerPasscodeInput.value) {
+        ownerPasscodeInput.value = savedCode;
+      }
+      ownerMsg.textContent = "";
+      ownerModal.classList.add("is-open");
+    }
+
+    function closeOwnerModal() {
+      ownerModal.classList.remove("is-open");
+    }
+
+    ownerManageBtn.addEventListener("click", openOwnerModal);
+    closeOwnerModalBtn.addEventListener("click", closeOwnerModal);
+
+    ownerModal.addEventListener("click", (e) => {
+      if (e.target === ownerModal) {
+        closeOwnerModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && ownerModal.classList.contains("is-open")) {
+        closeOwnerModal();
+      }
+    });
+
+    searchTopBtn.addEventListener("click", () => {
+      document.getElementById("searchSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    runSearchBtn.addEventListener("click", () => {
+      loadFacilities({
+        area: areaSelect.value,
+        genre: genreSelect.value,
+      });
+    });
+
+    facilityForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = ownerPasscodeInput.value.trim();
+      if (code) {
+        sessionStorage.setItem("forest_rode_owner_code", code);
+      }
+
+      const payload = {
+        name: document.getElementById("facName").value.trim(),
+        area: document.getElementById("facArea").value.trim(),
+        genre: facGenreSelect.value,
+        unit: "1時間料金",
+        price: Number(document.getElementById("facPrice").value || 0),
+        description: document.getElementById("facDesc").value.trim(),
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/facilities`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(code ? { "X-Owner-Passcode": code } : {}),
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          ownerMsg.textContent = data.error || "登録に失敗しました（パスコードを確認してください）";
+          return;
+        }
+        ownerMsg.textContent = "登録しました！一覧を更新します。";
+        facilityForm.reset();
+        await loadFacilities();
+      } catch (err) {
+        ownerMsg.textContent = `通信エラー: ${err.message}`;
+      }
+    });
+
+    async function loadFacilities(filters = {}) {
+      const params = new URLSearchParams();
+      if (filters.area) params.set("area", filters.area);
+      if (filters.genre) params.set("genre", filters.genre);
+
+      try {
+        const queryStr = params.toString() ? `?${params.toString()}` : "";
+        const res = await fetch(`${API_BASE}/api/facilities${queryStr}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const items = Array.isArray(data.facilities) ? data.facilities : [];
+
+        const dbGenres = items.map((item) => item.genre);
+        populateGenres(dbGenres);
+        renderFacilities(items);
+      } catch (err) {
+        facilitiesList.innerHTML = `<p class="meta">施設一覧の取得に失敗しました: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function renderFacilities(items) {
+      if (!items.length) {
+        facilitiesList.innerHTML = `<p class="meta">該当する温浴施設・プライベートルームはまだありません。</p>`;
+        return;
+      }
+      facilitiesList.innerHTML = items
+        .map(
+          (item) => `
+          <article class="card">
+            <p class="card-genre">${escapeHtml(item.genre)}</p>
+            <h3 class="card-title">${escapeHtml(item.name)}</h3>
+            <p class="meta">${escapeHtml(item.area)}</p>
+            <p class="price">¥${Number(item.price || 0).toLocaleString()} <span>/ ${escapeHtml(item.unit || "1時間料金")}</span></p>
+            <p class="card-desc">${escapeHtml(item.description || "")}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // 初期表示
+    populateGenres();
+    loadFacilities();
+  </script>
+</body>
+</html>

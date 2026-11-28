@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Forest Road spa&amp;sauna | プライベートサウナ＆酵素浴 検索・予約</title>
+  <title>Forest rode | プライベート空間・サロン 検索＆予約</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,18 +14,18 @@
         extend: {
           colors: {
             base: {
-              bg: '#FAF8F5',
-              surface: '#FFFFFF',
-              sand: '#F0ECE3',
-              border: '#E2DBD0',
-              sage: '#2C2A29',
-              sageDark: '#1C1B1A',
-              sageLight: '#ECEAE6',
-              terra: '#B89758',
-              terraDark: '#9A7B40',
-              terraLight: '#F7F2E7',
-              charcoal: '#1C1B1A',
-              muted: '#6E6A63',
+              bg: '#14110F',
+              surface: '#1D1916',
+              sand: '#26211D',
+              border: '#362F2A',
+              sage: '#2E2823',
+              sageDark: '#0E0C0A',
+              sageLight: '#2A2420',
+              terra: '#C8B9A6',
+              terraDark: '#A89986',
+              terraLight: '#28231E',
+              charcoal: '#F5F1EC',
+              muted: '#A69C91',
             }
           },
           fontFamily: {
@@ -38,8 +38,8 @@
   </script>
   <style>
     body {
-      background-color: #FAF8F5;
-      color: #1C1B1A;
+      background-color: #14110F;
+      color: #F5F1EC;
       font-feature-settings: "palt";
     }
     .watermark-bg {
@@ -50,8 +50,8 @@
       background-image: url('./hero-sauna.jpg');
       background-size: cover;
       background-position: center;
-      opacity: 0.14;
-      filter: sepia(15%) contrast(95%);
+      opacity: 0.12;
+      filter: grayscale(35%) contrast(108%) brightness(75%);
     }
     .watermark-overlay {
       position: fixed;
@@ -60,18 +60,22 @@
       pointer-events: none;
       background: linear-gradient(
         180deg,
-        rgba(250, 248, 245, 0.72) 0%,
-        rgba(250, 248, 245, 0.86) 45%,
-        rgba(250, 248, 245, 0.95) 100%
+        rgba(20, 17, 15, 0.78) 0%,
+        rgba(20, 17, 15, 0.90) 50%,
+        rgba(14, 12, 10, 0.97) 100%
       );
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(29, 25, 22, 0.88);
+      backdrop-filter: blur(10px);
+    }
+    select option {
+      background-color: #1D1916;
+      color: #F5F1EC;
     }
   </style>
 </head>
-<body class="min-h-screen relative antialiased selection:bg-base-terra/20 selection:text-base-charcoal">
+<body class="min-h-screen relative antialiased selection:bg-base-terra/30 selection:text-base-charcoal">
 
   <!-- 背景透かし写真 -->
   <div class="watermark-bg" aria-hidden="true"></div>
@@ -81,14 +85,14 @@
   <div class="relative z-10 flex flex-col min-h-screen">
 
     <!-- ヘッダー -->
-    <header class="sticky top-0 z-30 border-b border-base-border/80 bg-base-bg/85 backdrop-blur-md">
+    <header class="sticky top-0 z-30 border-b border-base-border/90 bg-base-bg/85 backdrop-blur-md">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
         <a href="#" onclick="switchView('guest'); return false;" class="flex flex-col leading-none group">
           <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-base-charcoal">
-            Forest Road
+            Forest rode
           </span>
-          <span class="font-serif text-xs sm:text-sm tracking-[0.22em] text-base-muted mt-0.5">
-            spa&amp;sauna
+          <span class="font-sans text-[10px] sm:text-xs tracking-[0.26em] uppercase text-base-terra mt-1">
+            PRIVATE SPACE &amp; SALON
           </span>
         </a>
 
@@ -97,14 +101,14 @@
             type="button"
             id="nav-guest-btn"
             onclick="switchView('guest')"
-            class="px-3.5 sm:px-5 py-2 rounded-md text-xs sm:text-sm font-medium tracking-wider transition bg-base-terra text-white shadow-sm hover:bg-base-terraDark">
+            class="px-3.5 sm:px-5 py-2 rounded-md text-xs sm:text-sm font-semibold tracking-wider transition bg-base-terra text-base-sageDark shadow-sm hover:bg-base-terraDark">
             SEARCH
           </button>
           <button
             type="button"
             id="nav-owner-btn"
             onclick="switchView('owner')"
-            class="px-3.5 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-medium tracking-wider transition border border-base-charcoal bg-base-charcoal text-white hover:bg-base-sage">
+            class="px-3.5 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-medium tracking-wider transition border border-base-border bg-base-surface text-base-charcoal hover:bg-base-sand">
             オーナー管理
           </button>
         </div>
@@ -115,15 +119,15 @@
     <main id="view-guest" class="flex-1">
       <!-- ヒーローエリア -->
       <section class="pt-12 pb-10 sm:pt-16 sm:pb-14 px-4 sm:px-6 text-center max-w-4xl mx-auto">
-        <p class="font-serif text-sm sm:text-base tracking-[0.2em] text-base-charcoal/80 mb-3">
-          至高の温熱と、ととのいを探す旅。
+        <p class="font-sans text-xs sm:text-sm tracking-[0.24em] uppercase text-base-terra mb-3">
+          COOL &amp; MODERN PRIVATE SPACE
         </p>
         <h1 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-base-charcoal leading-tight mb-8">
-          プライベートサウナ＆酵素浴<br class="sm:hidden" /> 検索・予約
+          静謐と洗練が交差する<br class="sm:hidden" /> プライベート空間・サロン予約
         </h1>
 
         <!-- 検索バー -->
-        <div class="max-w-3xl mx-auto bg-white/95 border border-base-border rounded-xl shadow-lg p-2 sm:p-2.5">
+        <div class="max-w-3xl mx-auto bg-base-surface/95 border border-base-border rounded-xl shadow-2xl p-2 sm:p-2.5">
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
             <div class="sm:col-span-3 text-left px-3 py-1.5 border-b sm:border-b-0 sm:border-r border-base-border">
               <label for="filter-area" class="block text-[10px] uppercase tracking-wider text-base-muted font-semibold">エリア</label>
@@ -148,14 +152,14 @@
 
             <div class="sm:col-span-3 text-left px-3 py-1.5">
               <label for="filter-date" class="block text-[10px] uppercase tracking-wider text-base-muted font-semibold">日付</label>
-              <input id="filter-date" type="date" class="w-full bg-transparent text-sm font-medium text-base-charcoal focus:outline-none mt-0.5" />
+              <input id="filter-date" type="date" class="w-full bg-transparent text-sm font-medium text-base-charcoal focus:outline-none mt-0.5 [color-scheme:dark]" />
             </div>
 
             <div class="sm:col-span-3">
               <button
                 type="button"
                 onclick="renderFacilities()"
-                class="w-full py-3 px-4 rounded-lg bg-base-terra hover:bg-base-terraDark text-white font-medium text-sm tracking-wider transition shadow-sm">
+                class="w-full py-3 px-4 rounded-lg bg-base-terra hover:bg-base-terraDark text-base-sageDark font-semibold text-sm tracking-wider transition shadow-sm">
                 検索する
               </button>
             </div>
@@ -178,34 +182,34 @@
         <!-- カードグリッド -->
         <div id="facility-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
 
-        <!-- 温浴アイテム PR枠 -->
-        <div class="mt-14 glass-card border border-base-border rounded-xl p-6 sm:p-8 shadow-sm">
+        <!-- アイテム PR枠 -->
+        <div class="mt-14 glass-card border border-base-border rounded-xl p-6 sm:p-8 shadow-lg">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-base-border pb-4 mb-5">
             <div>
-              <span class="inline-block text-[10px] tracking-[0.2em] uppercase px-2.5 py-0.5 rounded bg-base-terraLight text-base-terraDark font-semibold mb-1.5">
-                CURATED SPA ITEMS / PR
+              <span class="inline-block text-[10px] tracking-[0.2em] uppercase px-2.5 py-0.5 rounded bg-base-sand border border-base-border text-base-terra font-semibold mb-1.5">
+                CURATED ITEMS / PR
               </span>
               <h3 class="font-serif text-xl font-semibold text-base-charcoal">
-                温浴後の肌と呼吸を整えるボタニカルケア
+                空間と余韻を整えるボタニカル＆ギア
               </h3>
             </div>
             <p class="text-xs text-base-muted">提携ブランド・サロン専売アイテム</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-lg bg-base-bg/80 border border-base-border/70">
-              <p class="text-xs text-base-terraDark font-semibold mb-1">ORGANIC SKINCARE</p>
+            <div class="p-4 rounded-lg bg-base-bg/90 border border-base-border">
+              <p class="text-xs text-base-terra font-semibold mb-1">ORGANIC SKINCARE</p>
               <p class="font-medium text-sm text-base-charcoal mb-1">LUPUNA ブースター＆セラム</p>
-              <p class="text-xs text-base-muted leading-relaxed">サウナ・酵素浴後の乾燥しやすい肌に潤いを閉じ込める高保湿オーガニック処方。</p>
+              <p class="text-xs text-base-muted leading-relaxed">施術や温浴後の乾燥しやすい肌に潤いを閉じ込める高保湿オーガニック処方。</p>
             </div>
-            <div class="p-4 rounded-lg bg-base-bg/80 border border-base-border/70">
-              <p class="text-xs text-base-terraDark font-semibold mb-1">AROMA &amp; INCENSE</p>
+            <div class="p-4 rounded-lg bg-base-bg/90 border border-base-border">
+              <p class="text-xs text-base-terra font-semibold mb-1">AROMA &amp; INCENSE</p>
               <p class="font-medium text-sm text-base-charcoal mb-1">ひのき・シダーウッド香紙</p>
-              <p class="text-xs text-base-muted leading-relaxed">自宅でも深い深呼吸を誘う、天然精油ブレンドのハンドメイドペーパーインセンス。</p>
+              <p class="text-xs text-base-muted leading-relaxed">深い呼吸を誘う天然精油ブレンドのハンドメイドペーパーインセンス。</p>
             </div>
-            <div class="p-4 rounded-lg bg-base-bg/80 border border-base-border/70">
-              <p class="text-xs text-base-terraDark font-semibold mb-1">SAUNA GEAR</p>
-              <p class="font-medium text-sm text-base-charcoal mb-1">今治オーガニックサウナハット</p>
-              <p class="text-xs text-base-muted leading-relaxed">断熱性と肌触りを両立したホテル仕様のオリジナルサウナハット。</p>
+            <div class="p-4 rounded-lg bg-base-bg/90 border border-base-border">
+              <p class="text-xs text-base-terra font-semibold mb-1">SPACE GEAR</p>
+              <p class="font-medium text-sm text-base-charcoal mb-1">今治オーガニックタオル＆ハット</p>
+              <p class="text-xs text-base-muted leading-relaxed">肌触りと耐久性を両立したダークトーン仕様のオリジナルアイテム。</p>
             </div>
           </div>
         </div>
@@ -216,7 +220,7 @@
     <main id="view-owner" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-base-border mb-8">
         <div>
-          <span class="text-xs tracking-[0.2em] uppercase text-base-terraDark font-semibold">OWNER CONSOLE</span>
+          <span class="text-xs tracking-[0.2em] uppercase text-base-terra font-semibold">OWNER CONSOLE</span>
           <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-base-charcoal mt-1">
             施設掲載・予約枠＆収益管理
           </h1>
@@ -224,7 +228,7 @@
         <button
           type="button"
           onclick="switchView('guest')"
-          class="self-start sm:self-auto px-4 py-2 rounded-md border border-base-border bg-white text-xs sm:text-sm font-medium text-base-charcoal hover:bg-base-sand transition">
+          class="self-start sm:self-auto px-4 py-2 rounded-md border border-base-border bg-base-surface text-xs sm:text-sm font-medium text-base-charcoal hover:bg-base-sand transition">
           ← ゲスト検索画面へ戻る
         </button>
       </div>
@@ -240,16 +244,16 @@
               id="owner-code-input"
               type="password"
               placeholder="オーナー専用パスコードを入力"
-              class="w-full sm:max-w-sm px-3.5 py-2 rounded-md border border-base-border bg-white text-sm focus:outline-none focus:border-base-terra" />
+              class="w-full sm:max-w-sm px-3.5 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal placeholder:text-base-muted text-sm focus:outline-none focus:border-base-terra" />
           </div>
           <div class="flex items-center gap-2">
             <button
               type="button"
               onclick="saveOwnerCode()"
-              class="px-4 py-2 rounded-md bg-base-charcoal text-white text-xs sm:text-sm font-medium hover:bg-base-sage transition">
+              class="px-4 py-2 rounded-md bg-base-terra text-base-sageDark text-xs sm:text-sm font-semibold hover:bg-base-terraDark transition">
               認証コードを保存
             </button>
-            <span id="owner-code-status" class="text-xs text-base-terraDark font-medium"></span>
+            <span id="owner-code-status" class="text-xs text-base-terra font-medium"></span>
           </div>
         </div>
       </div>
@@ -262,33 +266,33 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
           <div>
             <label for="sim-price" class="block text-xs text-base-muted mb-1">1枠あたりの平均単価（円）</label>
-            <input id="sim-price" type="number" value="18000" oninput="calcSim()" class="w-full px-3 py-2 rounded-md border border-base-border bg-white text-sm" />
+            <input id="sim-price" type="number" value="18000" oninput="calcSim()" class="w-full px-3 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal text-sm" />
           </div>
           <div>
             <label for="sim-slots" class="block text-xs text-base-muted mb-1">1日の平均予約枠数</label>
-            <input id="sim-slots" type="number" value="3" oninput="calcSim()" class="w-full px-3 py-2 rounded-md border border-base-border bg-white text-sm" />
+            <input id="sim-slots" type="number" value="3" oninput="calcSim()" class="w-full px-3 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal text-sm" />
           </div>
           <div>
             <label for="sim-days" class="block text-xs text-base-muted mb-1">月間営業日数（日）</label>
-            <input id="sim-days" type="number" value="26" oninput="calcSim()" class="w-full px-3 py-2 rounded-md border border-base-border bg-white text-sm" />
+            <input id="sim-days" type="number" value="26" oninput="calcSim()" class="w-full px-3 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal text-sm" />
           </div>
         </div>
-        <div class="p-4 rounded-lg bg-base-sand/70 border border-base-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="p-4 rounded-lg bg-base-sand/90 border border-base-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <span class="text-xs sm:text-sm text-base-charcoal font-medium">想定月間売上（システム手数料控除前）</span>
-          <span id="sim-result" class="font-serif text-2xl font-bold text-base-terraDark">¥1,404,000</span>
+          <span id="sim-result" class="font-serif text-2xl font-bold text-base-terra">¥1,404,000</span>
         </div>
       </div>
 
       <!-- 運営サポート PR枠 -->
-      <div class="bg-base-terraLight/80 border border-base-terra/30 rounded-xl p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="bg-base-terraLight/90 border border-base-terra/35 rounded-xl p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="text-[10px] tracking-widest uppercase font-semibold text-base-terraDark">OWNER SUPPORT / PR</span>
+          <span class="text-[10px] tracking-widest uppercase font-semibold text-base-terra">OWNER SUPPORT / PR</span>
           <p class="font-medium text-sm text-base-charcoal mt-0.5">
-            スマートロック連携・無人チェックイン導入・業務用酵素パウダー卸のご案内
+            スマートロック連携・無人チェックイン導入・業務用備品卸のご案内
           </p>
-          <p class="text-xs text-base-muted mt-0.5">貸切サウナ・酵素浴の省人化オペレーション構築をトータルで支援します。</p>
+          <p class="text-xs text-base-muted mt-0.5">貸切スペース・サロンの省人化オペレーション構築をトータルで支援します。</p>
         </div>
-        <span class="text-xs font-semibold text-base-terraDark underline shrink-0">資料請求・相談窓口</span>
+        <span class="text-xs font-semibold text-base-terra underline shrink-0">資料請求・相談窓口</span>
       </div>
 
       <!-- 新規施設登録・編集フォーム -->
@@ -299,11 +303,11 @@
         <form onsubmit="addFacility(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="new-name" class="block text-xs font-medium text-base-charcoal mb-1">施設名 *</label>
-            <input id="new-name" required type="text" placeholder="例：SAUNA SUITE GINZA" class="w-full px-3.5 py-2 rounded-md border border-base-border bg-white text-sm" />
+            <input id="new-name" required type="text" placeholder="例：FOREST RODE GINZA" class="w-full px-3.5 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal placeholder:text-base-muted text-sm" />
           </div>
           <div>
             <label for="new-area" class="block text-xs font-medium text-base-charcoal mb-1">エリア *</label>
-            <select id="new-area" class="w-full px-3.5 py-2 rounded-md border border-base-border bg-white text-sm">
+            <select id="new-area" class="w-full px-3.5 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal text-sm">
               <option value="東京・銀座">東京・銀座</option>
               <option value="東京・青山">東京・青山</option>
               <option value="東京・白金">東京・白金</option>
@@ -312,7 +316,7 @@
           </div>
           <div>
             <label for="new-genre" class="block text-xs font-medium text-base-charcoal mb-1">ジャンル *</label>
-            <select id="new-genre" class="w-full px-3.5 py-2 rounded-md border border-base-border bg-white text-sm">
+            <select id="new-genre" class="w-full px-3.5 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal text-sm">
               <option value="個室サウナ">個室サウナ</option>
               <option value="酵素浴">ひのき・米ぬか酵素浴</option>
               <option value="サウナ＆水風呂">サウナ＆シングル水風呂</option>
@@ -320,31 +324,14 @@
           </div>
           <div>
             <label for="new-price" class="block text-xs font-medium text-base-charcoal mb-1">1枠料金（円・税込） *</label>
-            <input id="new-price" required type="number" value="18000" min="0" class="w-full px-3.5 py-2 rounded-md border border-base-border bg-white text-sm" />
+            <input id="new-price" required type="number" value="18000" min="0" class="w-full px-3.5 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal text-sm" />
           </div>
           <div class="sm:col-span-2">
             <label for="new-desc" class="block text-xs font-medium text-base-charcoal mb-1">特徴・設備メモ</label>
-            <input id="new-desc" type="text" placeholder="例：セルフロウリュ可・水風呂14℃・オーガニックアメニティ完備" class="w-full px-3.5 py-2 rounded-md border border-base-border bg-white text-sm" />
+            <input id="new-desc" type="text" placeholder="例：完全貸切・静謐なダークトーン内装・アメニティ完備" class="w-full px-3.5 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal placeholder:text-base-muted text-sm" />
           </div>
-
-          <!-- 掲載写真アップロード欄 -->
-          <div class="sm:col-span-2">
-            <label for="new-photos" class="block text-xs font-medium text-base-charcoal mb-1">
-              掲載写真（複数選択可・1枚10MB以下）
-            </label>
-            <input
-              id="new-photos"
-              type="file"
-              accept="image/*"
-              multiple
-              onchange="handlePhotoSelection(event)"
-              class="block w-full text-xs text-base-muted file:mr-3 file:py-2 file:px-4 file:rounded-md file:border file:border-base-border file:bg-base-sand file:text-base-charcoal file:font-medium hover:file:bg-base-border cursor-pointer" />
-            <p id="photo-upload-status" class="text-xs text-base-terraDark mt-1.5"></p>
-            <div id="photo-preview-list" class="flex flex-wrap gap-3 mt-3"></div>
-          </div>
-
           <div class="sm:col-span-2 flex justify-end">
-            <button type="submit" id="submit-facility-btn" class="px-6 py-2.5 rounded-md bg-base-terra hover:bg-base-terraDark text-white text-sm font-medium transition shadow-sm">
+            <button type="submit" class="px-6 py-2.5 rounded-md bg-base-terra hover:bg-base-terraDark text-base-sageDark text-sm font-semibold transition shadow-sm">
               施設を公開リストに追加
             </button>
           </div>
@@ -363,22 +350,22 @@
     </main>
 
     <!-- フッター -->
-    <footer class="border-t border-base-border bg-base-bg/90 py-8 px-4 sm:px-6 mt-auto">
+    <footer class="border-t border-base-border bg-base-sageDark/95 py-8 px-4 sm:px-6 mt-auto">
       <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-base-muted">
         <div class="font-serif text-base text-base-charcoal">
-          Forest Road <span class="tracking-widest text-xs text-base-muted">spa&amp;sauna</span>
+          Forest rode <span class="font-sans text-[10px] tracking-[0.2em] uppercase text-base-terra ml-1">PRIVATE SPACE</span>
         </div>
-        <p>&copy; 2026 Forest Road spa&amp;sauna. All rights reserved.</p>
+        <p>&copy; 2026 Forest rode. All rights reserved.</p>
       </div>
     </footer>
   </div>
 
   <!-- ==================== 予約モーダル ==================== -->
-  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white border border-base-border rounded-xl max-w-md w-full p-6 shadow-2xl">
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-base-surface border border-base-border rounded-xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-start justify-between border-b border-base-border pb-3 mb-4">
         <div>
-          <span id="modal-genre" class="text-[11px] font-semibold tracking-wider text-base-terraDark uppercase"></span>
+          <span id="modal-genre" class="text-[11px] font-semibold tracking-wider text-base-terra uppercase"></span>
           <h3 id="modal-title" class="font-serif text-xl font-semibold text-base-charcoal mt-0.5"></h3>
         </div>
         <button type="button" onclick="closeModal()" class="text-base-muted hover:text-base-charcoal text-xl leading-none">&times;</button>
@@ -387,26 +374,26 @@
       <form onsubmit="submitBooking(event)" class="space-y-4">
         <div>
           <label for="book-date" class="block text-xs font-medium text-base-charcoal mb-1">ご希望日</label>
-          <input id="book-date" type="date" required class="w-full px-3 py-2 rounded-md border border-base-border text-sm" />
+          <input id="book-date" type="date" required class="w-full px-3 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal text-sm [color-scheme:dark]" />
         </div>
 
         <div>
           <label class="block text-xs font-medium text-base-charcoal mb-1.5">時間帯枠を選択（複数選択可）</label>
           <div class="grid grid-cols-2 gap-2" id="slot-options">
-            <label class="flex items-center gap-2 p-2.5 rounded-md border border-base-border cursor-pointer hover:bg-base-bg text-xs">
-              <input type="checkbox" value="10:00 - 11:30" class="slot-cb accent-[#B89758]" onchange="updateBookingTotal()" />
+            <label class="flex items-center gap-2 p-2.5 rounded-md border border-base-border bg-base-bg/60 cursor-pointer hover:bg-base-sand text-xs text-base-charcoal">
+              <input type="checkbox" value="10:00 - 11:30" class="slot-cb accent-[#C8B9A6]" onchange="updateBookingTotal()" />
               <span>10:00 - 11:30</span>
             </label>
-            <label class="flex items-center gap-2 p-2.5 rounded-md border border-base-border cursor-pointer hover:bg-base-bg text-xs">
-              <input type="checkbox" value="13:00 - 14:30" class="slot-cb accent-[#B89758]" onchange="updateBookingTotal()" />
+            <label class="flex items-center gap-2 p-2.5 rounded-md border border-base-border bg-base-bg/60 cursor-pointer hover:bg-base-sand text-xs text-base-charcoal">
+              <input type="checkbox" value="13:00 - 14:30" class="slot-cb accent-[#C8B9A6]" onchange="updateBookingTotal()" />
               <span>13:00 - 14:30</span>
             </label>
-            <label class="flex items-center gap-2 p-2.5 rounded-md border border-base-border cursor-pointer hover:bg-base-bg text-xs">
-              <input type="checkbox" value="16:00 - 17:30" class="slot-cb accent-[#B89758]" onchange="updateBookingTotal()" />
+            <label class="flex items-center gap-2 p-2.5 rounded-md border border-base-border bg-base-bg/60 cursor-pointer hover:bg-base-sand text-xs text-base-charcoal">
+              <input type="checkbox" value="16:00 - 17:30" class="slot-cb accent-[#C8B9A6]" onchange="updateBookingTotal()" />
               <span>16:00 - 17:30</span>
             </label>
-            <label class="flex items-center gap-2 p-2.5 rounded-md border border-base-border cursor-pointer hover:bg-base-bg text-xs">
-              <input type="checkbox" value="19:00 - 20:30" class="slot-cb accent-[#B89758]" onchange="updateBookingTotal()" />
+            <label class="flex items-center gap-2 p-2.5 rounded-md border border-base-border bg-base-bg/60 cursor-pointer hover:bg-base-sand text-xs text-base-charcoal">
+              <input type="checkbox" value="19:00 - 20:30" class="slot-cb accent-[#C8B9A6]" onchange="updateBookingTotal()" />
               <span>19:00 - 20:30</span>
             </label>
           </div>
@@ -414,15 +401,15 @@
 
         <div>
           <label for="book-name" class="block text-xs font-medium text-base-charcoal mb-1">お名前</label>
-          <input id="book-name" type="text" required placeholder="山田 花子" class="w-full px-3 py-2 rounded-md border border-base-border text-sm" />
+          <input id="book-name" type="text" required placeholder="山田 花子" class="w-full px-3 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal placeholder:text-base-muted text-sm" />
         </div>
 
-        <div class="p-3.5 rounded-lg bg-base-sand/70 border border-base-border flex items-center justify-between">
+        <div class="p-3.5 rounded-lg bg-base-sand border border-base-border flex items-center justify-between">
           <span class="text-xs text-base-charcoal">お支払い合計（税込）</span>
-          <span id="book-total" class="font-serif text-lg font-bold text-base-charcoal">¥0</span>
+          <span id="book-total" class="font-serif text-lg font-bold text-base-terra">¥0</span>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-md bg-base-charcoal hover:bg-base-sage text-white text-sm font-medium tracking-wider transition">
+        <button type="submit" class="w-full py-3 rounded-md bg-base-terra hover:bg-base-terraDark text-base-sageDark text-sm font-semibold tracking-wider transition">
           この内容で予約を確定する
         </button>
       </form>
@@ -430,8 +417,6 @@
   </div>
 
   <script>
-    const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80';
-
     const defaultFacilities = [
       {
         id: 'fac-1',
@@ -471,75 +456,24 @@
       }
     ];
 
-    function safeLoadArray(key, fallback) {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(key) || 'null');
-        return Array.isArray(parsed) && parsed.length > 0 ? parsed : fallback;
-      } catch (_) {
-        return fallback;
-      }
-    }
-
-    let facilities = safeLoadArray('forest_road_facilities', defaultFacilities);
-    let bookings = safeLoadArray('forest_road_bookings', []);
+    let facilities = JSON.parse(localStorage.getItem('forest_rode_facilities')) || defaultFacilities;
+    let bookings = JSON.parse(localStorage.getItem('forest_rode_bookings')) || [];
     let selectedFacility = null;
-    let uploadedPhotoKeys = [];
-    let previewDataUrls = [];
 
-    function getAuthHeaders() {
-      const code = (localStorage.getItem('forest_road_owner_code') || '').trim();
-      return code ? { Authorization: `Bearer ${code}` } : {};
-    }
-
-    function readFileAsDataUrl(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-        reader.onerror = () => resolve('');
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function init() {
+    function init() {
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('filter-date').value = today;
       document.getElementById('book-date').value = today;
 
-      const savedCode = localStorage.getItem('forest_road_owner_code');
+      const savedCode = localStorage.getItem('forest_rode_owner_code');
       if (savedCode) {
         document.getElementById('owner-code-input').value = savedCode;
         document.getElementById('owner-code-status').textContent = '保存済み';
       }
 
-      await loadRemoteFacilities();
       renderFacilities();
       renderBookings();
       calcSim();
-    }
-
-    async function loadRemoteFacilities() {
-      try {
-        const res = await fetch('/api/salons');
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data?.ok || !Array.isArray(data.salons) || data.salons.length === 0) return;
-
-        const mapped = data.salons.map(s => ({
-          id: s.id,
-          name: s.name,
-          area: s.area || '東京・銀座',
-          genre: (Array.isArray(s.genres) && s.genres[0]) || '個室サウナ',
-          price: Number(s.pricePerHour || 18000),
-          desc: s.description || '完全貸切のプライベート温浴空間。',
-          image: s.image || (Array.isArray(s.images) && s.images[0]) || FALLBACK_IMAGE,
-          images: Array.isArray(s.images) && s.images.length ? s.images : [s.image || FALLBACK_IMAGE]
-        }));
-
-        facilities = [...mapped, ...defaultFacilities];
-        localStorage.setItem('forest_road_facilities', JSON.stringify(facilities));
-      } catch (_) {
-        // オフラインやAPI未接続時はローカルデータを維持
-      }
     }
 
     function switchView(view) {
@@ -562,13 +496,13 @@
 
       const grid = document.getElementById('facility-grid');
       grid.innerHTML = filtered.map(f => `
-        <article class="glass-card border border-base-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+        <article class="glass-card border border-base-border rounded-xl overflow-hidden shadow-lg hover:border-base-terra/60 transition flex flex-col">
           <div class="relative h-56 sm:h-64 bg-base-sand overflow-hidden">
-            <img src="${f.image || FALLBACK_IMAGE}" alt="${f.name}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-            <span class="absolute top-3 left-3 px-3 py-1 rounded bg-base-charcoal/85 text-white text-[11px] tracking-wider">
+            <img src="${f.image}" alt="${f.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded bg-base-sageDark/90 border border-base-border text-base-charcoal text-[11px] tracking-wider">
               ${f.area}
             </span>
-            <span class="absolute top-3 right-3 px-3 py-1 rounded bg-white/90 text-base-charcoal text-[11px] font-medium">
+            <span class="absolute top-3 right-3 px-3 py-1 rounded bg-base-surface/95 border border-base-border text-base-terra text-[11px] font-medium">
               ${f.genre}
             </span>
           </div>
@@ -580,19 +514,19 @@
             <div class="pt-4 border-t border-base-border flex items-center justify-between gap-3">
               <div>
                 <span class="text-[11px] text-base-muted block">90分 貸切料金</span>
-                <span class="font-serif text-xl font-bold text-base-charcoal">¥${Number(f.price || 0).toLocaleString()}</span>
+                <span class="font-serif text-xl font-bold text-base-charcoal">¥${f.price.toLocaleString()}</span>
               </div>
               <div class="flex items-center gap-2">
                 <button
                   type="button"
                   onclick="openBookingModal('${f.id}')"
-                  class="px-4 py-2 rounded-md bg-base-terraLight border border-base-terra/40 text-base-terraDark text-xs sm:text-sm font-medium hover:bg-base-terra hover:text-white transition">
+                  class="px-4 py-2 rounded-md bg-base-terra text-base-sageDark text-xs sm:text-sm font-semibold hover:bg-base-terraDark transition">
                   予約
                 </button>
                 <button
                   type="button"
                   onclick="openBookingModal('${f.id}')"
-                  class="px-4 py-2 rounded-md border border-base-charcoal bg-white text-base-charcoal text-xs sm:text-sm font-medium hover:bg-base-charcoal hover:text-white transition">
+                  class="px-4 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal text-xs sm:text-sm font-medium hover:bg-base-sand transition">
                   予約枠
                 </button>
               </div>
@@ -603,7 +537,7 @@
     }
 
     function openBookingModal(id) {
-      selectedFacility = facilities.find(f => String(f.id) === String(id));
+      selectedFacility = facilities.find(f => f.id === id);
       if (!selectedFacility) return;
 
       document.getElementById('modal-genre').textContent = `${selectedFacility.area} / ${selectedFacility.genre}`;
@@ -621,4 +555,83 @@
     function updateBookingTotal() {
       if (!selectedFacility) return;
       const count = document.querySelectorAll('.slot-cb:checked').length;
-      const total = selectedFacility.price *
+      const total = selectedFacility.price * count;
+      document.getElementById('book-total').textContent = `¥${total.toLocaleString()}`;
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const slots = Array.from(document.querySelectorAll('.slot-cb:checked')).map(cb => cb.value);
+      if (slots.length === 0) {
+        alert('時間帯枠を1つ以上選択してください。');
+        return;
+      }
+
+      const booking = {
+        id: 'bk-' + Date.now(),
+        facilityName: selectedFacility.name,
+        date: document.getElementById('book-date').value,
+        slots,
+        guestName: document.getElementById('book-name').value,
+        total: selectedFacility.price * slots.length
+      };
+
+      bookings.unshift(booking);
+      localStorage.setItem('forest_rode_bookings', JSON.stringify(bookings));
+      renderBookings();
+      closeModal();
+      alert(`${booking.facilityName} のご予約を受け付けました。`);
+    }
+
+    function renderBookings() {
+      const container = document.getElementById('owner-bookings-list');
+      if (bookings.length === 0) {
+        container.innerHTML = '<p class="text-xs sm:text-sm text-base-muted">現在、新しい予約リクエストはありません。</p>';
+        return;
+      }
+      container.innerHTML = bookings.map(b => `
+        <div class="p-4 rounded-lg bg-base-bg/90 border border-base-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="font-medium text-base-charcoal">${b.facilityName}</p>
+            <p class="text-xs text-base-muted mt-0.5">日程: ${b.date} / 枠: ${b.slots.join(', ')} / お客様: ${b.guestName} 様</p>
+          </div>
+          <span class="font-serif text-base font-bold text-base-terra">¥${b.total.toLocaleString()}</span>
+        </div>
+      `).join('');
+    }
+
+    function addFacility(e) {
+      e.preventDefault();
+      const newFac = {
+        id: 'fac-' + Date.now(),
+        name: document.getElementById('new-name').value,
+        area: document.getElementById('new-area').value,
+        genre: document.getElementById('new-genre').value,
+        price: Number(document.getElementById('new-price').value),
+        desc: document.getElementById('new-desc').value || '完全貸切のプライベート空間。',
+        image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80'
+      };
+      facilities.unshift(newFac);
+      localStorage.setItem('forest_rode_facilities', JSON.stringify(facilities));
+      renderFacilities();
+      e.target.reset();
+      alert('新しい施設を公開リストに追加しました。');
+    }
+
+    function saveOwnerCode() {
+      const val = document.getElementById('owner-code-input').value.trim();
+      localStorage.setItem('forest_rode_owner_code', val);
+      document.getElementById('owner-code-status').textContent = val ? '保存しました' : 'クリアしました';
+    }
+
+    function calcSim() {
+      const p = Number(document.getElementById('sim-price').value) || 0;
+      const s = Number(document.getElementById('sim-slots').value) || 0;
+      const d = Number(document.getElementById('sim-days').value) || 0;
+      document.getElementById('sim-result').textContent = `¥${(p * s * d).toLocaleString()}`;
+    }
+
+    init();
+  </script>
+</body>
+</html>

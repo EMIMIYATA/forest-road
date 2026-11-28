@@ -124,7 +124,7 @@
     main {
       max-width: 980px;
       margin: 0 auto;
-      padding: 44px 20px 84px;
+      padding: 44px 20px 60px;
     }
 
     .hero-copy {
@@ -315,6 +315,36 @@
       color: var(--text-sub);
     }
 
+    .slot-info-box {
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(18, 14, 11, 0.65);
+      border: 1px solid var(--border);
+    }
+
+    .slot-info-label {
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin: 0 0 6px;
+      font-weight: 600;
+    }
+
+    .slot-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .slot-chip {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(216, 195, 174, 0.1);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
     .card-desc {
       font-size: 0.86rem;
       color: var(--text-sub);
@@ -322,7 +352,7 @@
       margin: 4px 0 0;
     }
 
-      /* ★ PR（美容液宣伝）セクション用スタイル（コンパクト版） */
+    /* PRセクション用スタイル（コンパクト版） */
     .pr-section {
       margin-top: 36px;
       background: rgba(27, 20, 16, 0.9);
@@ -439,8 +469,175 @@
       font-size: 0.76rem;
     }
 
+    /* 15分/30分刻み 予約枠セレクタ */
+    .slot-builder {
+      padding: 14px;
+      border-radius: 8px;
+      background: rgba(18, 14, 11, 0.68);
+      border: 1px solid var(--border);
+    }
 
-    /* オーナー管理モーダル */
+    .interval-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .interval-btn {
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      background: rgba(27, 20, 16, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+
+    .interval-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .time-range-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .slot-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.74rem;
+      color: var(--text-sub);
+    }
+
+    .slot-toolbar-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      padding: 4px 9px;
+      font-size: 0.7rem;
+      border-radius: 4px;
+      background: rgba(27, 20, 16, 0.9);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+    }
+
+    .slot-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+      gap: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .slot-option-btn {
+      padding: 7px 6px;
+      font-size: 0.76rem;
+      border-radius: 5px;
+      background: rgba(27, 20, 16, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+
+    .slot-option-btn.is-selected {
+      background: rgba(216, 195, 174, 0.24);
+      border-color: var(--accent);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .photo-preview-grid {
+      margin-top: 10px;
+      display: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .photo-preview-grid.is-visible {
+      display: grid;
+    }
+
+    .photo-preview-item {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      background: var(--bg-main);
+    }
+
+    .photo-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-photo-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      line-height: 1.3;
+      border-radius: 4px;
+      background: rgba(18, 14, 11, 0.88);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .desc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .desc-header label {
+      margin-bottom: 0;
+    }
+
+    /* フッター（利用規約・キャンセルポリシー） */
+    footer {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(18, 14, 11, 0.75);
+      backdrop-filter: blur(8px);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-link-btn {
+      padding: 7px 12px;
+      font-size: 0.76rem;
+      background: rgba(27, 20, 16, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+
+    /* モーダル共通 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -456,7 +653,7 @@
 
     .modal {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--bg-modal);
@@ -470,6 +667,13 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 18px;
+    }
+
+    .policy-body {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      white-space: pre-line;
+      line-height: 1.75;
     }
 
     .form-group { margin-bottom: 14px; }
@@ -517,11 +721,11 @@
 
     <section class="facilities-grid" id="facilitiesList"></section>
 
-        <!-- ★ここから PR（LUPUNA 美容液宣伝）セクション -->
+    <!-- PR（LUPUNA 美容液宣伝）セクション -->
     <aside class="pr-section" aria-label="PR LUPUNA オーガニックスキンケア">
       <div class="pr-media">
         <span class="pr-badge">PR / ORGANIC SKIN CARE</span>
-                <img
+        <img
           src="https://raw.githubusercontent.com/EMIMIYATA/forest-road/main/IMG_5556.jpeg"
           alt="LUPUNA（ルプナ）LU LOTION ＆ LUSERUM"
         />
@@ -547,10 +751,26 @@
         </div>
       </div>
     </aside>
-    <!-- ★ここまで PR セクション -->
-
   </main>
 
+  <footer>
+    <div class="meta">Forest rode — SAUNA &amp; ENZYME BATH</div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn" class="footer-link-btn">利用規約</button>
+      <button type="button" id="openCancelBtn" class="footer-link-btn">キャンセルポリシー</button>
+    </div>
+  </footer>
+
+  <!-- 利用規約・キャンセルポリシー閲覧モーダル -->
+  <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="policyModalTitle" class="card-title" style="font-size:1.15rem;">利用規約</h2>
+        <button type="button" id="closePolicyModalBtn" class="btn-dark">閉じる</button>
+      </div>
+      <div id="policyModalBody" class="policy-body"></div>
+    </div>
+  </div>
   <!-- オーナー管理モーダル -->
   <div class="modal-backdrop" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
     <div class="modal">
@@ -584,6 +804,31 @@
           <label for="facPrice">料金（円 / 1時間料金・予約時20%手数料）</label>
           <input type="number" id="facPrice" min="100" step="100" required placeholder="5000" />
         </div>
+
+        <!-- 15分 / 30分刻み 予約枠設定 -->
+        <div class="form-group">
+          <label>予約スペース提供時間（15分刻み / 30分刻み）</label>
+          <div class="slot-builder">
+            <div class="interval-row" role="group" aria-label="予約枠の刻み幅">
+              <button type="button" class="interval-btn" data-interval="15">15分刻み</button>
+              <button type="button" class="interval-btn is-active" data-interval="30">30分刻み</button>
+            </div>
+            <div class="time-range-row">
+              <select id="slotStartSelect" aria-label="開始時刻"></select>
+              <span class="meta">〜</span>
+              <select id="slotEndSelect" aria-label="終了時刻"></select>
+            </div>
+            <div class="slot-toolbar">
+              <span id="slotSelectedCount">選択中：0枠</span>
+              <div class="slot-toolbar-btns">
+                <button type="button" id="selectAllSlotsBtn" class="mini-btn">すべて選択</button>
+                <button type="button" id="clearSlotsBtn" class="mini-btn">クリア</button>
+              </div>
+            </div>
+            <div class="slot-picker-grid" id="slotPickerGrid"></div>
+          </div>
+        </div>
+
         <div class="form-group">
           <label for="facPhotoFile">施設写真（複数選択可・最大6枚・自動縮小）</label>
           <input type="file" id="facPhotoFile" accept="image/*" multiple />
@@ -594,7 +839,7 @@
           <div class="photo-preview-grid" id="photoPreviewGrid"></div>
         </div>
         <div class="form-group">
-                    <div class="desc-header">
+          <div class="desc-header">
             <label for="facDesc">紹介文</label>
             <button type="button" id="generateAiDescBtn" class="btn-ai">AIで紹介文を作成</button>
           </div>
@@ -603,12 +848,48 @@
         <button type="submit" class="btn-light">登録する</button>
         <div class="msg" id="ownerMsg"></div>
       </form>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:24px 0 18px;" />
+
+      <!-- 利用規約・キャンセルポリシー編集 -->
+      <div>
+        <h3 class="card-title" style="margin:0 0 12px;font-size:1rem;">利用規約・キャンセルポリシー設定</h3>
+        <div class="form-group">
+          <label for="termsTextarea">利用規約</label>
+          <textarea id="termsTextarea" rows="5"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="cancelTextarea">キャンセルポリシー</label>
+          <textarea id="cancelTextarea" rows="5"></textarea>
+        </div>
+        <button type="button" id="savePoliciesBtn" class="btn-dark">規約・ポリシーを保存</button>
+        <button type="button" id="resetPoliciesBtn" class="btn-dark" style="margin-left:6px;">初期文面に戻す</button>
+        <div class="msg" id="policyMsg"></div>
+      </div>
     </div>
   </div>
 
   <script>
     const API_BASE = "";
     const MAX_PHOTOS = 6;
+    const POLICY_STORAGE_KEY = "forest_rode_policies_v1";
+
+    const DEFAULT_TERMS = `第1条（適用）
+本規約は、Forest rode（以下「当サービス」）が提供する温浴施設・プライベートルーム情報の案内および関連サービスの利用条件を定めるものです。
+
+第2条（施設利用・マナー）
+1. 各施設・サロンの利用ルール、入室人数、衛生マナーを遵守してください。
+2. 体調不良時のご利用はお控えいただき、安全第一でご利用ください。
+3. 設備・備品の破損や汚損があった場合は、速やかに施設または運営へご連絡ください。
+
+第3条（禁止事項）
+法令または公序良俗に反する行為、他の利用者や近隣住民への迷惑行為、無断撮影・営利目的の無断利用を禁止します。`;
+
+    const DEFAULT_CANCEL_POLICY = `【キャンセル・変更ポリシー】
+・ご予約の変更・キャンセルは、各施設が定める期限までにご連絡ください。
+・前日キャンセル：利用料金の50%
+・当日キャンセル・無断キャンセル：利用料金の100%
+※悪天候や施設側の設備不具合・臨時休業による中止の場合は、キャンセル料は発生しません。`;
 
     const DEFAULT_GENRES = [
       "個室サウナ",
@@ -636,8 +917,174 @@
     const photoPreviewGrid = document.getElementById("photoPreviewGrid");
     const generateAiDescBtn = document.getElementById("generateAiDescBtn");
 
+    const intervalBtns = Array.from(document.querySelectorAll(".interval-btn"));
+    const slotStartSelect = document.getElementById("slotStartSelect");
+    const slotEndSelect = document.getElementById("slotEndSelect");
+    const slotPickerGrid = document.getElementById("slotPickerGrid");
+    const slotSelectedCount = document.getElementById("slotSelectedCount");
+    const selectAllSlotsBtn = document.getElementById("selectAllSlotsBtn");
+    const clearSlotsBtn = document.getElementById("clearSlotsBtn");
+
+    const openTermsBtn = document.getElementById("openTermsBtn");
+    const openCancelBtn = document.getElementById("openCancelBtn");
+    const policyModal = document.getElementById("policyModal");
+    const policyModalTitle = document.getElementById("policyModalTitle");
+    const policyModalBody = document.getElementById("policyModalBody");
+    const closePolicyModalBtn = document.getElementById("closePolicyModalBtn");
+    const termsTextarea = document.getElementById("termsTextarea");
+    const cancelTextarea = document.getElementById("cancelTextarea");
+    const savePoliciesBtn = document.getElementById("savePoliciesBtn");
+    const resetPoliciesBtn = document.getElementById("resetPoliciesBtn");
+    const policyMsg = document.getElementById("policyMsg");
+
     let uploadedPhotos = [];
     let urlPhotos = [];
+    let slotIntervalMinutes = 30;
+    let selectedSlots = [];
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function buildTimeOptions() {
+      const options = [];
+      for (let mins = 7 * 60; mins <= 23 * 60; mins += 15) {
+        const label = `${pad2(Math.floor(mins / 60))}:${pad2(mins % 60)}`;
+        options.push(`<option value="${label}">${label}</option>`);
+      }
+      slotStartSelect.innerHTML = options.join("");
+      slotEndSelect.innerHTML = options.join("");
+      slotStartSelect.value = "10:00";
+      slotEndSelect.value = "21:00";
+    }
+
+    function timeToMinutes(hhmm) {
+      const [h, m] = String(hhmm || "00:00").split(":").map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+
+    function generateSlotsList() {
+      const startMin = timeToMinutes(slotStartSelect.value);
+      const endMin = timeToMinutes(slotEndSelect.value);
+      const step = slotIntervalMinutes === 15 ? 15 : 30;
+      const list = [];
+      for (let cur = startMin; cur <= endMin; cur += step) {
+        list.push(`${pad2(Math.floor(cur / 60))}:${pad2(cur % 60)}〜`);
+      }
+      return list;
+    }
+
+    function renderSlotPicker() {
+      const candidates = generateSlotsList();
+      selectedSlots = selectedSlots.filter((s) => candidates.includes(s));
+      slotSelectedCount.textContent = `選択中：${selectedSlots.length}枠（${slotIntervalMinutes}分刻み）`;
+
+      if (!candidates.length) {
+        slotPickerGrid.innerHTML = `<p class="meta">開始時刻より後の終了時刻を選んでください。</p>`;
+        return;
+      }
+
+      slotPickerGrid.innerHTML = candidates
+        .map((label) => {
+          const active = selectedSlots.includes(label);
+          return `<button type="button" class="slot-option-btn ${active ? "is-selected" : ""}" data-slot="${escapeHtml(label)}">${escapeHtml(label)}</button>`;
+        })
+        .join("");
+    }
+
+    intervalBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        slotIntervalMinutes = Number(btn.getAttribute("data-interval")) === 15 ? 15 : 30;
+        intervalBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        selectedSlots = [];
+        renderSlotPicker();
+      });
+    });
+
+    slotStartSelect.addEventListener("change", renderSlotPicker);
+    slotEndSelect.addEventListener("change", renderSlotPicker);
+
+    slotPickerGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-slot]");
+      if (!btn) return;
+      const slotVal = btn.getAttribute("data-slot");
+      if (selectedSlots.includes(slotVal)) {
+        selectedSlots = selectedSlots.filter((s) => s !== slotVal);
+      } else {
+        selectedSlots = [...selectedSlots, slotVal];
+      }
+      renderSlotPicker();
+    });
+
+    selectAllSlotsBtn.addEventListener("click", () => {
+      selectedSlots = generateSlotsList();
+      renderSlotPicker();
+    });
+
+    clearSlotsBtn.addEventListener("click", () => {
+      selectedSlots = [];
+      renderSlotPicker();
+    });
+
+    function loadPolicies() {
+      try {
+        const raw = localStorage.getItem(POLICY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            terms: parsed.terms || DEFAULT_TERMS,
+            cancel: parsed.cancel || DEFAULT_CANCEL_POLICY,
+          };
+        }
+      } catch {}
+      return { terms: DEFAULT_TERMS, cancel: DEFAULT_CANCEL_POLICY };
+    }
+
+    function syncPolicyInputs() {
+      const pol = loadPolicies();
+      termsTextarea.value = pol.terms;
+      cancelTextarea.value = pol.cancel;
+    }
+
+    function openPolicyModal(type) {
+      const pol = loadPolicies();
+      if (type === "cancel") {
+        policyModalTitle.textContent = "キャンセルポリシー";
+        policyModalBody.textContent = pol.cancel;
+      } else {
+        policyModalTitle.textContent = "利用規約";
+        policyModalBody.textContent = pol.terms;
+      }
+      policyModal.classList.add("is-open");
+    }
+
+    function closePolicyModal() {
+      policyModal.classList.remove("is-open");
+    }
+
+    openTermsBtn.addEventListener("click", () => openPolicyModal("terms"));
+    openCancelBtn.addEventListener("click", () => openPolicyModal("cancel"));
+    closePolicyModalBtn.addEventListener("click", closePolicyModal);
+    policyModal.addEventListener("click", (e) => {
+      if (e.target === policyModal) closePolicyModal();
+    });
+
+    savePoliciesBtn.addEventListener("click", () => {
+      localStorage.setItem(
+        POLICY_STORAGE_KEY,
+        JSON.stringify({
+          terms: termsTextarea.value.trim() || DEFAULT_TERMS,
+          cancel: cancelTextarea.value.trim() || DEFAULT_CANCEL_POLICY,
+        })
+      );
+      policyMsg.textContent = "利用規約・キャンセルポリシーを保存しました。";
+    });
+
+    resetPoliciesBtn.addEventListener("click", () => {
+      localStorage.removeItem(POLICY_STORAGE_KEY);
+      syncPolicyInputs();
+      policyMsg.textContent = "初期文面に戻しました。";
+    });
 
     function getSafeImageUrl(url) {
       const trimmed = String(url || "").trim();
@@ -745,11 +1192,12 @@
       renderPhotoPreviews();
     });
 
-    function buildAiDescription({ name, area, genre, price, photoCount, currentNote }) {
+    function buildAiDescription({ name, area, genre, price, photoCount, currentNote, slots }) {
       const cleanName = name || "当施設";
       const cleanArea = area ? `${area}エリアに佇む、` : "";
       const cleanGenre = genre || "温浴空間";
       const cleanPrice = price ? `（1時間あたり¥${Number(price).toLocaleString()}）` : "";
+      const slotLine = slots.length ? `予約枠は${slotIntervalMinutes}分刻み（${slots[0]}〜${slots[slots.length - 1]}）に対応。` : "";
 
       let genreFocus = "静寂に包まれた上質な空間で、心身を深く解きほぐす特別なひとときをお過ごしいただけます。";
       if (cleanGenre.includes("酵素風呂")) {
@@ -765,7 +1213,7 @@
         : "";
       const noteLine = currentNote ? `特徴として${currentNote}。` : "";
 
-      return `${cleanArea}${cleanName}（${cleanGenre}）${cleanPrice}のご案内です。${photoLine}${genreFocus}${noteLine}日常を離れた上質な温浴体験をぜひご堪能ください。`;
+      return `${cleanArea}${cleanName}（${cleanGenre}）${cleanPrice}のご案内です。${photoLine}${genreFocus}${slotLine}${noteLine}日常を離れた上質な温浴体験をぜひご堪能ください。`;
     }
 
     generateAiDescBtn.addEventListener("click", () => {
@@ -784,6 +1232,7 @@
         price,
         photoCount,
         currentNote,
+        slots: selectedSlots,
       });
       ownerMsg.textContent = "AIで紹介文を作成しました。必要に応じて調整してください。";
     });
@@ -810,6 +1259,9 @@
         ownerPasscodeInput.value = savedCode;
       }
       ownerMsg.textContent = "";
+      policyMsg.textContent = "";
+      syncPolicyInputs();
+      renderSlotPicker();
       ownerModal.classList.add("is-open");
     }
 
@@ -827,8 +1279,9 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && ownerModal.classList.contains("is-open")) {
-        closeOwnerModal();
+      if (e.key === "Escape") {
+        if (policyModal.classList.contains("is-open")) closePolicyModal();
+        else if (ownerModal.classList.contains("is-open")) closeOwnerModal();
       }
     });
 
@@ -857,6 +1310,8 @@
         genre: facGenreSelect.value,
         unit: "1時間料金",
         price: Number(document.getElementById("facPrice").value || 0),
+        slotIntervalMinutes,
+        availableSlots: selectedSlots,
         imageUrl: images[0] || "",
         images,
         description: document.getElementById("facDesc").value.trim(),
@@ -880,7 +1335,9 @@
         facilityForm.reset();
         uploadedPhotos = [];
         urlPhotos = [];
+        selectedSlots = [];
         renderPhotoPreviews();
+        renderSlotPicker();
         await loadFacilities();
       } catch (err) {
         ownerMsg.textContent = `通信エラー: ${err.message}`;
@@ -923,6 +1380,23 @@
       return Array.from(new Set(rawList.map(getSafeImageUrl).filter(Boolean)));
     }
 
+    function extractSlots(item) {
+      const rawSlots = item.availableSlots || item.available_slots || [];
+      let list = [];
+      if (Array.isArray(rawSlots)) {
+        list = rawSlots;
+      } else if (typeof rawSlots === "string" && rawSlots.trim()) {
+        try {
+          const parsed = JSON.parse(rawSlots);
+          if (Array.isArray(parsed)) list = parsed;
+        } catch {
+          list = rawSlots.split(/[\n,]+/);
+        }
+      }
+      const interval = Number(item.slotIntervalMinutes || item.slot_interval_minutes || 30) === 15 ? 15 : 30;
+      return { interval, slots: list.map((s) => String(s).trim()).filter(Boolean) };
+    }
+
     function renderFacilities(items) {
       if (!items.length) {
         facilitiesList.innerHTML = `<p class="meta">該当する温浴施設・プライベートルームはまだありません。</p>`;
@@ -933,6 +1407,8 @@
           const photos = extractItemImages(item);
           const hasPhotos = photos.length > 0;
           const mainPhotoId = `card-main-img-${cardIndex}`;
+          const { interval, slots } = extractSlots(item);
+
           return `
           <article class="card">
             ${
@@ -972,6 +1448,18 @@
               <h3 class="card-title">${escapeHtml(item.name)}</h3>
               <p class="meta">${escapeHtml(item.area)}</p>
               <p class="price">¥${Number(item.price || 0).toLocaleString()} <span>/ ${escapeHtml(item.unit || "1時間料金")}</span></p>
+              ${
+                slots.length
+                  ? `
+                <div class="slot-info-box">
+                  <p class="slot-info-label">提供時間枠（${interval}分刻み）</p>
+                  <div class="slot-chips">
+                    ${slots.map((s) => `<span class="slot-chip">${escapeHtml(s)}</span>`).join("")}
+                  </div>
+                </div>
+              `
+                  : ""
+              }
               <p class="card-desc">${escapeHtml(item.description || "")}</p>
             </div>
           </article>
@@ -1005,9 +1493,11 @@
         .replace(/'/g, "&#39;");
     }
 
+    buildTimeOptions();
+    renderSlotPicker();
+    syncPolicyInputs();
     populateGenres();
     loadFacilities();
   </script>
 </body>
 </html>
-

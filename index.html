@@ -327,7 +327,7 @@
             <input id="new-desc" type="text" placeholder="例：セルフロウリュ可・水風呂14℃・オーガニックアメニティ完備" class="w-full px-3.5 py-2 rounded-md border border-base-border bg-white text-sm" />
           </div>
 
-          <!-- 掲載写真アップロード欄（R2連携） -->
+          <!-- 掲載写真アップロード欄 -->
           <div class="sm:col-span-2">
             <label for="new-photos" class="block text-xs font-medium text-base-charcoal mb-1">
               掲載写真（複数選択可・1枚10MB以下）
@@ -405,4 +405,220 @@
               <input type="checkbox" value="16:00 - 17:30" class="slot-cb accent-[#B89758]" onchange="updateBookingTotal()" />
               <span>16:00 - 17:30</span>
             </label>
-            <label class="flex items-center gap-2
+            <label class="flex items-center gap-2 p-2.5 rounded-md border border-base-border cursor-pointer hover:bg-base-bg text-xs">
+              <input type="checkbox" value="19:00 - 20:30" class="slot-cb accent-[#B89758]" onchange="updateBookingTotal()" />
+              <span>19:00 - 20:30</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="book-name" class="block text-xs font-medium text-base-charcoal mb-1">お名前</label>
+          <input id="book-name" type="text" required placeholder="山田 花子" class="w-full px-3 py-2 rounded-md border border-base-border text-sm" />
+        </div>
+
+        <div class="p-3.5 rounded-lg bg-base-sand/70 border border-base-border flex items-center justify-between">
+          <span class="text-xs text-base-charcoal">お支払い合計（税込）</span>
+          <span id="book-total" class="font-serif text-lg font-bold text-base-charcoal">¥0</span>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-md bg-base-charcoal hover:bg-base-sage text-white text-sm font-medium tracking-wider transition">
+          この内容で予約を確定する
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80';
+
+    const defaultFacilities = [
+      {
+        id: 'fac-1',
+        name: '個室サウナ 凛 -RIN GINZA-',
+        area: '東京・銀座',
+        genre: '個室サウナ',
+        price: 18000,
+        desc: '国産ひのき香る完全貸切サウナ。セルフロウリュ＆14℃チラー水風呂完備。',
+        image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'fac-2',
+        name: '発酵温浴 静寂 -SEIJAKU AOYAMA-',
+        area: '東京・青山',
+        genre: '酵素浴',
+        price: 20000,
+        desc: '自然発酵のひのき＆米ぬか酵素浴。オーガニック美容液・パウダールーム付。',
+        image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'fac-3',
+        name: 'ATELIER VAPOR 白金',
+        area: '東京・白金',
+        genre: 'サウナ＆水風呂',
+        price: 22000,
+        desc: '外気浴テラス付きのラグジュアリースイート。ペア利用・専用バスローブ完備。',
+        image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'fac-4',
+        name: 'KŌSO LOUNGE 湘南',
+        area: '神奈川・湘南',
+        genre: '酵素浴',
+        price: 15000,
+        desc: '海風を感じるプライベート酵素浴サロン。温活ハーブティーサービス付。',
+        image: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    function safeLoadArray(key, fallback) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    let facilities = safeLoadArray('forest_road_facilities', defaultFacilities);
+    let bookings = safeLoadArray('forest_road_bookings', []);
+    let selectedFacility = null;
+    let uploadedPhotoKeys = [];
+    let previewDataUrls = [];
+
+    function getAuthHeaders() {
+      const code = (localStorage.getItem('forest_road_owner_code') || '').trim();
+      return code ? { Authorization: `Bearer ${code}` } : {};
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function init() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('filter-date').value = today;
+      document.getElementById('book-date').value = today;
+
+      const savedCode = localStorage.getItem('forest_road_owner_code');
+      if (savedCode) {
+        document.getElementById('owner-code-input').value = savedCode;
+        document.getElementById('owner-code-status').textContent = '保存済み';
+      }
+
+      await loadRemoteFacilities();
+      renderFacilities();
+      renderBookings();
+      calcSim();
+    }
+
+    async function loadRemoteFacilities() {
+      try {
+        const res = await fetch('/api/salons');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data?.ok || !Array.isArray(data.salons) || data.salons.length === 0) return;
+
+        const mapped = data.salons.map(s => ({
+          id: s.id,
+          name: s.name,
+          area: s.area || '東京・銀座',
+          genre: (Array.isArray(s.genres) && s.genres[0]) || '個室サウナ',
+          price: Number(s.pricePerHour || 18000),
+          desc: s.description || '完全貸切のプライベート温浴空間。',
+          image: s.image || (Array.isArray(s.images) && s.images[0]) || FALLBACK_IMAGE,
+          images: Array.isArray(s.images) && s.images.length ? s.images : [s.image || FALLBACK_IMAGE]
+        }));
+
+        facilities = [...mapped, ...defaultFacilities];
+        localStorage.setItem('forest_road_facilities', JSON.stringify(facilities));
+      } catch (_) {
+        // オフラインやAPI未接続時はローカルデータを維持
+      }
+    }
+
+    function switchView(view) {
+      document.getElementById('view-guest').classList.toggle('hidden', view !== 'guest');
+      document.getElementById('view-owner').classList.toggle('hidden', view !== 'owner');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderFacilities() {
+      const area = document.getElementById('filter-area').value;
+      const genre = document.getElementById('filter-genre').value;
+
+      const filtered = facilities.filter(f => {
+        if (area && f.area !== area) return false;
+        if (genre && f.genre !== genre) return false;
+        return true;
+      });
+
+      document.getElementById('facility-count').textContent = `${filtered.length} 件の空間が見つかりました`;
+
+      const grid = document.getElementById('facility-grid');
+      grid.innerHTML = filtered.map(f => `
+        <article class="glass-card border border-base-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="relative h-56 sm:h-64 bg-base-sand overflow-hidden">
+            <img src="${f.image || FALLBACK_IMAGE}" alt="${f.name}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded bg-base-charcoal/85 text-white text-[11px] tracking-wider">
+              ${f.area}
+            </span>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded bg-white/90 text-base-charcoal text-[11px] font-medium">
+              ${f.genre}
+            </span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-base-charcoal mb-1.5">${f.name}</h3>
+              <p class="text-xs sm:text-sm text-base-muted leading-relaxed mb-4">${f.desc}</p>
+            </div>
+            <div class="pt-4 border-t border-base-border flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] text-base-muted block">90分 貸切料金</span>
+                <span class="font-serif text-xl font-bold text-base-charcoal">¥${Number(f.price || 0).toLocaleString()}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="openBookingModal('${f.id}')"
+                  class="px-4 py-2 rounded-md bg-base-terraLight border border-base-terra/40 text-base-terraDark text-xs sm:text-sm font-medium hover:bg-base-terra hover:text-white transition">
+                  予約
+                </button>
+                <button
+                  type="button"
+                  onclick="openBookingModal('${f.id}')"
+                  class="px-4 py-2 rounded-md border border-base-charcoal bg-white text-base-charcoal text-xs sm:text-sm font-medium hover:bg-base-charcoal hover:text-white transition">
+                  予約枠
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openBookingModal(id) {
+      selectedFacility = facilities.find(f => String(f.id) === String(id));
+      if (!selectedFacility) return;
+
+      document.getElementById('modal-genre').textContent = `${selectedFacility.area} / ${selectedFacility.genre}`;
+      document.getElementById('modal-title').textContent = selectedFacility.name;
+
+      document.querySelectorAll('.slot-cb').forEach(cb => cb.checked = false);
+      updateBookingTotal();
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+
+    function updateBookingTotal() {
+      if (!selectedFacility) return;
+      const count = document.querySelectorAll('.slot-cb:checked').length;
+      const total = selectedFacility.price *

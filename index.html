@@ -322,13 +322,316 @@
       margin: 4px 0 0;
     }
 
-    /* PRセクション用スタイル（コンパクト版） */
+    /* ★ PR（美容液宣伝）セクション用スタイル */
     .pr-section {
-      margin-top: 36px;
-      background: rgba(27, 20, 16, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      margin-top: 56px;
+      background: rgba(27, 20, 16, 0.92);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
       overflow: hidden;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       display: grid;
       grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 720px) {
+      .pr-section {
+        grid-template-columns: 320px 1fr;
+      }
+    }
+
+    .pr-media {
+      position: relative;
+      min-height: 220px;
+      background: #141a14;
+      overflow: hidden;
+    }
+
+    .pr-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(20, 34, 24, 0.34),
+        rgba(18, 14, 11, 0.48)
+      );
+      pointer-events: none;
+    }
+
+    .pr-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.04) saturate(0.92) brightness(0.88);
+    }
+
+    .pr-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: rgba(18, 14, 11, 0.85);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+
+    .pr-content {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .pr-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .pr-title {
+      font-family: "Shippori Mincho", serif;
+      font-weight: 500;
+      font-size: 1.25rem;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    .pr-text {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .pr-footer {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pr-price-note {
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .photo-preview-grid {
+      margin-top: 10px;
+      display: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .photo-preview-grid.is-visible {
+      display: grid;
+    }
+
+    .photo-preview-item {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      background: var(--bg-main);
+    }
+
+    .photo-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-photo-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      line-height: 1.3;
+      border-radius: 4px;
+      background: rgba(18, 14, 11, 0.88);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .desc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .desc-header label {
+      margin-bottom: 0;
+    }
+
+    /* オーナー管理モーダル */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .msg { margin-top: 12px; font-size: 0.85rem; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      Forest rode
+      <small>SAUNA &amp; ENZYME BATH</small>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="searchTopBtn" class="btn-light">SEARCH</button>
+      <button type="button" id="ownerManageBtn" class="btn-dark">オーナー管理</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-copy">
+      <div class="hero-eyebrow">PRIVATE SAUNA &amp; ENZYME BATH</div>
+      <h1 class="hero-title">サウナ・酵素風呂の<br />上質な温浴空間を探す</h1>
+      <p class="hero-desc">静けさと温もりに包まれるプライベートサウナ・酵素風呂施設をエリアやジャンルから検索できます。</p>
+    </div>
+
+    <section class="search-box" id="searchSection">
+      <div>
+        <label for="areaSelect">エリア</label>
+        <select id="areaSelect">
+          <option value="">すべてのエリア</option>
+          <option value="東京・渋谷/表参道">東京・渋谷/表参道</option>
+          <option value="東京・新宿/代々木">東京・新宿/代々木</option>
+          <option value="東京・銀座/有楽町">東京・銀座/有楽町</option>
+          <option value="大阪・梅田/心斎橋">大阪・梅田/心斎橋</option>
+        </select>
+      </div>
+      <div>
+        <label for="genreSelect">ジャンル</label>
+        <select id="genreSelect">
+          <option value="">すべてのジャンル</option>
+        </select>
+      </div>
+      <button type="button" id="runSearchBtn" class="btn-light search-btn">条件で探す</button>
+    </section>
+
+    <section class="facilities-grid" id="facilitiesList"></section>
+
+        <!-- ★ここから PR（LUPUNA 美容液宣伝）セクション -->
+    <aside class="pr-section" aria-label="PR LUPUNA オーガニックスキンケア">
+      <div class="pr-media">
+        <span class="pr-badge">PR / ORGANIC SKIN CARE</span>
+        <img
+          src="https://raw.githubusercontent.com/EMIMIYATA/forest-road/main/lupuna-pr.jpg"
+          alt="LUPUNA（ルプナ）LU SERUM ＆ LU LOTION"
+        />
+      </div>
+      <div class="pr-content">
+        <p class="pr-eyebrow">LUPUNA ORGANIC SKIN CARE — PR</p>
+        <h2 class="pr-title">探していたのは、本当の魅力と私の力。<br />温浴後の素肌をいたわるオーガニック美容液「LUPUNA」</h2>
+        <p class="pr-text">
+          サウナや酵素風呂でしっかり汗をかいたあとの素肌へ。
+          天然由来のやさしいうるおいで満たす「LU SERUM（美容液）」と「LU LOTION（化粧水）」が、
+          ととのい後のデリケートな肌をみずみずしく整えます。
+        </p>
+        <div class="pr-footer">
+          <span class="pr-price-note">LU SERUM / LU LOTION ラインナップ</span>
+          <a
+            href="https://example.com"
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            class="btn-link btn-light"
+          >
+            READ MORE
+          </a>
+        </div>
+      </div>
+    </aside>
+    <!-- ★ここまで PR セクション -->
+
+  </main>
+
+  <!-- オーナー管理モーダル -->
+  <div class="modal-backdrop" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="ownerModalTitle" class="card-title" style="font-size:1.15rem;">オーナー管理</h2>
+        <button type="button" id="closeOwnerModalBtn" class="btn-dark">閉じる</button>
+      </div>
+
+      <div class="form-group">
+        <label for="ownerPasscodeInput">オーナーパスコード</label>
+        <input type="password" id="ownerPasscodeInput" placeholder="設定した OWNER_PASSCODE を入力" />
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+
+      <form id="facilityForm">
+        <h3 class="card-title" style="margin:0 0 12px;font-size:1rem;">温浴施設・プライベートルーム新規登録</h3>
+        <div class="form-group">
+          <label for="facName">施設名</label>
+          <input type="text" id="facName" required placeholder="例：Forest Room 表参道" />
+        </div>
+        <div class="form-group">
+          <label for="facArea">エリア</label>
+          <input type="text" id="facArea" required placeholder="例：東京・渋谷/表参道" />
+        </div>
+        <div class="form-group">
+          <label for="facGenre">ジャンル</label>
+          <select id="facGenre"></select>
+        </div>
+        <div class="form-group">
+          <label for="facPrice">料金（円 / 1時間料金・予約時20%手数料）</label>
+          <input type="number" id="facPrice" min="100" step="100" required placeholder="5000" />
+        </div>
+        <div class="form-group">
+          <label for="facPhotoFile">施設写真（複数選択可・最大6枚・自動縮小）</label>
+          <input type="file" id="facPhotoFile" accept="image/*" multiple />
+          <div class="form-group" style="margin-top:8px;margin-bottom:0;">
+            <label for="facPhotoUrls" style="font-size:0.7rem;">または画像URLを複数入力（1行に1つ、またはカンマ区切り）</label>
+            <textarea id="facPhotoUrls" rows="2" placeholder="https://example.com/1.jpg&#10;https://example.com/2.jpg"></textarea>
+          </div>
+          <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+        </div>
+        <div class="form-group">
+          

@@ -3,145 +3,416 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Forest rode | サロン・プライベート空間 検索＆予約</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            base: {
-              bg: '#14110F',
-              surface: '#1D1916',
-              sand: '#26211D',
-              border: '#362F2A',
-              sage: '#2E2823',
-              sageDark: '#0E0C0A',
-              sageLight: '#2A2420',
-              terra: '#C8B9A6',
-              terraDark: '#A89986',
-              terraLight: '#28231E',
-              charcoal: '#F5F1EC',
-              muted: '#A69C91',
-            }
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Hiragino Sans"', '"Yu Gothic"', 'sans-serif'],
-            serif: ['"Cormorant Garamond"', '"Noto Serif JP"', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <title>Forest rode | SALON & SPACE MATCHING</title>
   <style>
+    :root {
+      --bg-main: #140f0c;
+      --bg-card: #1e1612;
+      --bg-modal: #241a15;
+      --border: #3d2c23;
+      --text-main: #f5ede6;
+      --text-sub: #c7b6a8;
+      --accent: #d8c3ae;
+      --accent-text: #19120e;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      background-color: #14110F;
-      color: #F5F1EC;
-      font-feature-settings: "palt";
+      margin: 0;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
     }
-    .watermark-bg {
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(20, 15, 12, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1.1rem;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--text-sub);
+      letter-spacing: 0.14em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+
+    button:hover { opacity: 0.88; }
+
+    .btn-light {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .btn-dark {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+
+    .search-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #140f0c;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .facilities-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .meta { color: var(--text-sub); font-size: 0.82rem; margin: 4px 0 10px; }
+    .price { font-weight: 700; color: var(--accent); }
+
+    /* オーナー管理モーダル */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image: url('./hero-sauna.jpg');
-      background-size: cover;
-      background-position: center;
-      opacity: 0.12;
-      filter: grayscale(35%) contrast(108%) brightness(75%);
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
     }
-    .watermark-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(20, 17, 15, 0.78) 0%,
-        rgba(20, 17, 15, 0.90) 50%,
-        rgba(14, 12, 10, 0.97) 100%
-      );
+
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
     }
-    .glass-card {
-      background: rgba(29, 25, 22, 0.90);
-      backdrop-filter: blur(10px);
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
     }
-    select option {
-      background-color: #1D1916;
-      color: #F5F1EC;
-    }
+
+    .form-group { margin-bottom: 12px; }
+    .msg { margin-top: 10px; font-size: 0.85rem; color: var(--accent); }
   </style>
 </head>
-<body class="min-h-screen relative antialiased selection:bg-base-terra/30 selection:text-base-charcoal">
+<body>
+  <header>
+    <div class="brand">
+      Forest rode
+      <small>SALON &amp; SPACE MATCHING</small>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="searchTopBtn" class="btn-light">SEARCH</button>
+      <button type="button" id="ownerManageBtn" class="btn-dark">オーナー管理</button>
+    </div>
+  </header>
 
-  <!-- 背景透かし -->
-  <div class="watermark-bg" aria-hidden="true"></div>
-  <div class="watermark-overlay" aria-hidden="true"></div>
-
-  <div class="relative z-10 flex flex-col min-h-screen">
-
-    <!-- ヘッダー -->
-    <header class="sticky top-0 z-30 border-b border-base-border/90 bg-base-bg/85 backdrop-blur-md">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-        <a href="#" onclick="switchView('guest'); return false;" class="flex flex-col leading-none">
-          <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-base-charcoal">
-            Forest rode
-          </span>
-          <span class="font-sans text-[10px] sm:text-xs tracking-[0.26em] uppercase text-base-terra mt-1">
-            SALON &amp; SPACE MATCHING
-          </span>
-        </a>
-
-        <div class="flex items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onclick="switchView('guest')"
-            class="px-3.5 sm:px-5 py-2 rounded-md text-xs sm:text-sm font-semibold tracking-wider transition bg-base-terra text-base-sageDark shadow-sm hover:bg-base-terraDark">
-            SEARCH
-          </button>
-          <button
-            type="button"
-            onclick="switchView('owner')"
-            class="px-3.5 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-medium tracking-wider transition border border-base-border bg-base-surface text-base-charcoal hover:bg-base-sand">
-            オーナー管理
-          </button>
-        </div>
+  <main>
+    <section class="search-box" id="searchSection">
+      <div>
+        <label for="areaSelect">エリア</label>
+        <select id="areaSelect">
+          <option value="">すべてのエリア</option>
+          <option value="東京・渋谷/表参道">東京・渋谷/表参道</option>
+          <option value="東京・新宿/代々木">東京・新宿/代々木</option>
+          <option value="東京・銀座/有楽町">東京・銀座/有楽町</option>
+          <option value="大阪・梅田/心斎橋">大阪・梅田/心斎橋</option>
+        </select>
       </div>
-    </header>
+      <div>
+        <label for="genreSelect">ジャンル</label>
+        <select id="genreSelect">
+          <option value="">すべてのジャンル</option>
+        </select>
+      </div>
+      <button type="button" id="runSearchBtn" class="btn-light">条件で探す</button>
+    </section>
 
-    <!-- ==================== ゲスト検索・予約ビュー ==================== -->
-    <main id="view-guest" class="flex-1">
-      <!-- ヒーローエリア -->
-      <section class="pt-12 pb-10 sm:pt-16 sm:pb-12 px-4 sm:px-6 text-center max-w-4xl mx-auto">
-        <p class="font-sans text-xs sm:text-sm tracking-[0.24em] uppercase text-base-terra mb-3">
-          COOL &amp; MODERN SALON SPACE
-        </p>
-        <h1 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-base-charcoal leading-tight mb-4">
-          理想のサロン空間と、お客さまをつなぐ。
-        </h1>
-        <p class="text-xs sm:text-sm text-base-muted max-w-2xl mx-auto mb-8 leading-relaxed">
-          Forest rode は、施術者・ゲストと掲載サロンをつなぐスペース予約サイトです。1時間料金を中心にお好みの条件で空間を検索・予約できます。
-        </p>
+    <section class="facilities-grid" id="facilitiesList"></section>
+  </main>
 
-        <!-- 検索バー -->
-        <div class="max-w-4xl mx-auto bg-base-surface/95 border border-base-border rounded-xl shadow-2xl p-3 sm:p-4 text-left">
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-            <div class="sm:col-span-3 px-2 py-1 border-b sm:border-b-0 sm:border-r border-base-border">
-              <label for="filter-area" class="block text-[10px] uppercase tracking-wider text-base-muted font-semibold">エリア</label>
-              <select id="filter-area" onchange="renderFacilities()" class="w-full bg-transparent text-sm font-medium text-base-charcoal focus:outline-none mt-1">
-                <option value="">すべてのエリア</option>
-                <option value="東京・銀座">東京・銀座</option>
-                <option value="東京・表参道">東京・表参道</option>
-                <option value="東京・恵比寿">東京・恵比寿</option>
-                <option value="神奈川・横浜">神奈川・横浜</option>
-              </select>
-            </div>
+  <!-- オーナー管理モーダル -->
+  <div class="modal-backdrop" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="ownerModalTitle" style="margin:0;font-size:1.1rem;">オーナー管理</h2>
+        <button type="button" id="closeOwnerModalBtn" class="btn-dark">閉じる</button>
+      </div>
 
-            <div class="sm:col-span-3 px-2 py-1 border-b sm:border-b-0 sm:border-r border-base-border">
-              <label for="filter-genre" class="block text-[10px] uppercase tracking-wider text-base-muted font-semibold">ジャンル</label>
-              <select id="filter-genre" onchange="renderFacilities()" class="w-full bg-transparent text-sm font-medium text-base-charcoal focus:outline-none mt-1">
-                <option value="">すべてのジャンル</option>
-                <option value="ヘア・美容室">
+      <div class="form-group">
+        <label for="ownerPasscodeInput">オーナーパスコード</label>
+        <input type="password" id="ownerPasscodeInput" placeholder="設定した OWNER_PASSCODE を入力" />
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+
+      <form id="facilityForm">
+        <h3 style="margin:0 0 10px;font-size:0.95rem;">サロン・スペース新規登録</h3>
+        <div class="form-group">
+          <label for="facName">サロン名</label>
+          <input type="text" id="facName" required placeholder="例：Forest Room 表参道" />
+        </div>
+        <div class="form-group">
+          <label for="facArea">エリア</label>
+          <input type="text" id="facArea" required placeholder="例：東京・渋谷/表参道" />
+        </div>
+        <div class="form-group">
+          <label for="facGenre">ジャンル</label>
+          <select id="facGenre"></select>
+        </div>
+        <div class="form-group">
+          <label for="facPrice">料金（円 / 1時間料金・予約時20%手数料）</label>
+          <input type="number" id="facPrice" min="100" step="100" required placeholder="3000" />
+        </div>
+        <div class="form-group">
+          <label for="facDesc">紹介文</label>
+          <textarea id="facDesc" rows="3" placeholder="落ち着いた空間の特徴を入力"></textarea>
+        </div>
+        <button type="submit" class="btn-light">登録する</button>
+        <div class="msg" id="ownerMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = ""; // 同じ Worker から配信する場合は空文字、別オリジンなら Worker の URL を指定
+
+    const DEFAULT_GENRES = [
+      "ヘア・メイク",
+      "エステ・リラクゼーション",
+      "ネイル・アイラッシュ",
+      "撮影・スタジオ",
+      "カウンセリング・施術",
+      "レッスン・ワークショップ",
+    ];
+
+    const ownerManageBtn = document.getElementById("ownerManageBtn");
+    const closeOwnerModalBtn = document.getElementById("closeOwnerModalBtn");
+    const ownerModal = document.getElementById("ownerModal");
+    const ownerPasscodeInput = document.getElementById("ownerPasscodeInput");
+    const genreSelect = document.getElementById("genreSelect");
+    const facGenreSelect = document.getElementById("facGenre");
+    const areaSelect = document.getElementById("areaSelect");
+    const runSearchBtn = document.getElementById("runSearchBtn");
+    const searchTopBtn = document.getElementById("searchTopBtn");
+    const facilitiesList = document.getElementById("facilitiesList");
+    const facilityForm = document.getElementById("facilityForm");
+    const ownerMsg = document.getElementById("ownerMsg");
+
+    function populateGenres(extraGenres = []) {
+      const merged = Array.from(new Set([...DEFAULT_GENRES, ...extraGenres].filter(Boolean)));
+      const currentSearchVal = genreSelect.value;
+
+      genreSelect.innerHTML = `<option value="">すべてのジャンル</option>` +
+        merged.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+
+      if (currentSearchVal) {
+        genreSelect.value = currentSearchVal;
+      }
+
+      facGenreSelect.innerHTML = merged
+        .map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`)
+        .join("");
+    }
+
+    function openOwnerModal() {
+      const savedCode = sessionStorage.getItem("forest_rode_owner_code") || "";
+      if (savedCode && !ownerPasscodeInput.value) {
+        ownerPasscodeInput.value = savedCode;
+      }
+      ownerMsg.textContent = "";
+      ownerModal.classList.add("is-open");
+    }
+
+    function closeOwnerModal() {
+      ownerModal.classList.remove("is-open");
+    }
+
+    ownerManageBtn.addEventListener("click", openOwnerModal);
+    closeOwnerModalBtn.addEventListener("click", closeOwnerModal);
+
+    ownerModal.addEventListener("click", (e) => {
+      if (e.target === ownerModal) {
+        closeOwnerModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && ownerModal.classList.contains("is-open")) {
+        closeOwnerModal();
+      }
+    });
+
+    searchTopBtn.addEventListener("click", () => {
+      document.getElementById("searchSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    runSearchBtn.addEventListener("click", () => {
+      loadFacilities({
+        area: areaSelect.value,
+        genre: genreSelect.value,
+      });
+    });
+
+    facilityForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = ownerPasscodeInput.value.trim();
+      if (code) {
+        sessionStorage.setItem("forest_rode_owner_code", code);
+      }
+
+      const payload = {
+        name: document.getElementById("facName").value.trim(),
+        area: document.getElementById("facArea").value.trim(),
+        genre: facGenreSelect.value,
+        unit: "1時間料金",
+        price: Number(document.getElementById("facPrice").value || 0),
+        description: document.getElementById("facDesc").value.trim(),
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/facilities`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(code ? { "X-Owner-Passcode": code } : {}),
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          ownerMsg.textContent = data.error || "登録に失敗しました（パスコードを確認してください）";
+          return;
+        }
+        ownerMsg.textContent = "登録しました！一覧を更新します。";
+        facilityForm.reset();
+        await loadFacilities();
+      } catch (err) {
+        ownerMsg.textContent = `通信エラー: ${err.message}`;
+      }
+    });
+
+    async function loadFacilities(filters = {}) {
+      const params = new URLSearchParams();
+      if (filters.area) params.set("area", filters.area);
+      if (filters.genre) params.set("genre", filters.genre);
+
+      try {
+        const queryStr = params.toString() ? `?${params.toString()}` : "";
+        const res = await fetch(`${API_BASE}/api/facilities${queryStr}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const items = Array.isArray(data.facilities) ? data.facilities : [];
+
+        const dbGenres = items.map((item) => item.genre);
+        populateGenres(dbGenres);
+        renderFacilities(items);
+      } catch (err) {
+        facilitiesList.innerHTML = `<p class="meta">サロン一覧の取得に失敗しました: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function renderFacilities(items) {
+      if (!items.length) {
+        facilitiesList.innerHTML = `<p class="meta">該当するサロン・スペースはまだありません。</p>`;
+        return;
+      }
+      facilitiesList.innerHTML = items
+        .map(
+          (item) => `
+          <article class="card">
+            <h3 style="margin:0;font-size:1rem;">${escapeHtml(item.name)}</h3>
+            <p class="meta">${escapeHtml(item.area)} / ${escapeHtml(item.genre)}</p>
+            <p class="price">¥${Number(item.price || 0).toLocaleString()} / ${escapeHtml(item.unit || "1時間料金")}</p>
+            <p style="font-size:0.88rem;line-height:1.5;margin:8px 0 0;">${escapeHtml(item.description || "")}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // 初期表示
+    populateGenres();
+    loadFacilities();
+  </script>
+</body>
+</html>

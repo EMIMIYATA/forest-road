@@ -8,12 +8,12 @@ binding = "ASSETS"
 
 [[r2_buckets]]
 binding = "IMAGES_BUCKET"
-bucket_name = "salon-base-images"
+bucket_name = "forest-road-images"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "salon-base-db"
-database_id = "906e93d4-0ea2-4849-aede-71a414e109df"
+database_name = "forest-road-db"
+database_id = "ここに wrangler d1 create の database_id を貼る"
 
 [ai]
 binding = "AI"

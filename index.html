@@ -343,7 +343,20 @@
     .pr-media {
       position: relative;
       min-height: 220px;
-      background: #18120e;
+      background: #141a14;
+      overflow: hidden;
+    }
+
+    .pr-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(20, 34, 24, 0.34),
+        rgba(18, 14, 11, 0.48)
+      );
+      pointer-events: none;
     }
 
     .pr-media img {
@@ -351,12 +364,14 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      filter: contrast(1.04) saturate(0.92) brightness(0.88);
     }
 
     .pr-badge {
       position: absolute;
       top: 12px;
       left: 12px;
+      z-index: 2;
       background: rgba(18, 14, 11, 0.85);
       border: 1px solid var(--border-strong);
       color: var(--accent);
@@ -366,6 +381,7 @@
       padding: 3px 10px;
       border-radius: 4px;
     }
+
 
     .pr-content {
       padding: 24px 26px;

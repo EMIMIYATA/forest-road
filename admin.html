@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOREST RODE Owner Console｜オーナー管理画面</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: {
+              bg: '#FAF7F2',
+              surface: '#FFFFFF',
+              sand: '#F3ECE1',
+              border: '#E6DDD0',
+              sage: '#5C7A6B',
+              sageLight: '#EBF2EE',
+              terra: '#C4826E',
+              terraDark: '#B06F5B',
+              terraLight: '#F9EFEA',
+              charcoal: '#3D352E',
+              muted: '#7A6F66',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
+            en: ['"Cormorant Garamond"', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 12px 32px -6px rgba(61, 53, 46, 0.08)',
+            card: '0 4px 20px -2px rgba(61, 53, 46, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(250,247,242,0.55), rgba(250,247,242,0.55)),
+    url('/bg3.jpg') center / cover no-repeat;
+}
+
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <link rel="manifest" href="/admin.webmanifest" />
+  <link rel="apple-touch-icon" href="/admin-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="FOREST RODE" />
+  <meta name="theme-color" content="#C4826E" />
+
+  <header class="bg-white/95 backdrop-blur-md border-b border-base-border sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-base-terra flex items-center justify-center text-white text-sm shadow-xs">
+          <i class="fa-solid fa-spa"></i>
+        </div>
+        <div>
+          <span class="font-en text-xl font-bold tracking-wider text-base-charcoal">FOREST RODE</span>
+          <span class="text-xs text-base-muted ml-1.5 hidden sm:inline">Owner Console</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="/" class="text-xs text-base-muted hover:text-base-terra font-medium transition">
+          <i class="fa-solid fa-arrow-left mr-1"></i>トップへ戻る
+        </a>
+        <button id="header-logout-btn" type="button" onclick="handleLogout()"
+          class="hidden px-3.5 py-1.5 rounded-full border border-base-border text-xs font-medium text-base-charcoal hover:bg-base-sand transition">
+          ログアウト
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow flex items-center justify-center px-4 py-10">
+
+    <!-- ログインカード -->
+    <section id="login-section" class="w-full max-w-md bg-white rounded-3xl border border-base-border shadow-soft p-6 sm:p-8 fade-in">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-base-terraLight text-base-terraDark text-xs font-semibold mb-2">OWNER AUTHENTICATION</span>
+        <h1 class="font-serif text-2xl font-bold text-base-charcoal">FOREST RODE Owner Console</h1>
+        <p class="text-xs sm:text-sm text-base-muted mt-1.5">エントリー時に発行された会員番号とパスワードでログインしてください。</p>
+      </div>
+      <form id="owner-login-form" class="space-y-4">
+        <div>
+          <label for="owner-code-input" class="block text-xs font-bold text-base-charcoal mb-1.5">会員番号 <span class="text-base-terra">*</span></label>
+          <input id="owner-code-input" type="text" required autocomplete="username" placeholder="例：FR-2026-9482"
+            class="w-full px-4 py-3 rounded-xl border border-base-border bg-base-bg/60 focus:bg-white focus:outline-none focus:border-base-terra text-sm uppercase" />
+        </div>
+        <div>
+          <label for="owner-password-input" class="block text-xs font-bold text-base-charcoal mb-1.5">パスワード <span class="text-base-terra">*</span></label>
+          <div class="relative">
+            <input id="owner-password-input" type="password" required autocomplete="current-password" placeholder="設定したパスワードを入力"
+              class="w-full px-4 py-3 pr-11 rounded-xl border border-base-border bg-base-bg/60 focus:bg-white focus:outline-none focus:border-base-terra text-sm" />
+            <button id="toggle-pw-btn" type="button" aria-label="パスワード表示切り替え"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-base-muted hover:text-base-charcoal p-1">
+              <i id="toggle-pw-icon" class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+                <label class="flex items-center gap-2 text-xs text-base-muted">
+          <input id="remember-code" type="checkbox" class="accent-base-terra" checked>会員番号を記憶する
+        </label>
+
+        <div id="login-error-box" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-700 flex items-start gap-2">
+          <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0"></i>
+          <span id="login-error-text"></span>
+        </div>
+        <button id="login-submit-btn" type="submit"
+          class="w-full py-3.5 rounded-full bg-base-terra hover:bg-base-terraDark disabled:opacity-60 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <span>ログインする</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </form>
+    </section>
+
+    <!-- ログイン後ダッシュボード -->
+    <section id="dashboard-section" class="hidden w-full max-w-4xl space-y-6 fade-in self-start">
+
+      <!-- オーナー情報 -->
+      <div class="bg-white rounded-3xl border border-base-border shadow-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-base-sageLight text-base-sage text-xs font-semibold mb-2">
+              <i class="fa-solid fa-circle-check"></i><span>認証済みオーナー</span>
+            </span>
+            <h1 id="dash-salon-name" class="font-serif text-2xl sm:text-3xl font-bold text-base-charcoal"></h1>
+            <p class="text-xs sm:text-sm text-base-muted mt-1">ご担当者：<span id="dash-person-name" class="font-medium text-base-charcoal"></span></p>
+          </div>
+          <div class="bg-base-sand px-4 py-3 rounded-2xl border border-base-border text-left sm:text-right">
+            <span class="block text-[11px] text-base-muted">会員番号</span>
+            <span id="dash-owner-code" class="font-mono text-base font-bold text-base-terraDark"></span>
+          </div>
+        </div>
+      </div>
+      <!-- 売上の受け取り設定（Stripe） -->
+      <section class="bg-white rounded-3xl border border-base-border shadow-card p-6">
+        <h2 class="font-serif text-lg font-bold text-base-charcoal mb-2">売上の受け取り設定</h2>
+        <p id="stripe-status" class="text-xs text-base-muted mb-3">確認中です...</p>
+        <button type="button" id="stripe-connect-btn" class="px-5 py-2 rounded-full bg-base-terra hover:bg-base-terraDark text-white text-xs font-bold">受け取り口座を登録する</button>
+      </section>
+
+      <!-- ① 日にち・時間の設定（メイン） -->
+      <section class="bg-white rounded-3xl border border-base-border shadow-card p-6 sm:p-8">
+        <div class="mb-4 pb-3 border-b border-base-border">
+          <span class="font-en text-base-terra text-xs font-bold tracking-widest uppercase">Availability</span>
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-base-charcoal mt-0.5">日にち・時間の設定</h2>
+          <p class="text-[11px] text-base-muted mt-1">日付を選び、貸し出せない時間をタップして「この日を保存」を押します。すべてグレーにすると、その日は終日お休みです。</p>
+        </div>
+        <div class="space-y-3">
+          <select id="cl-salon" class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 text-sm"></select>
+          <div class="rounded-2xl border border-base-border bg-base-bg/50 p-3">
+            <div class="flex gap-2 mb-3">
+              <button type="button" id="cl-mode-multi" class="flex-1 py-2 rounded-full text-xs font-bold border border-base-terra bg-base-terra text-white">日にちを選ぶ</button>
+              <button type="button" id="cl-mode-range" class="flex-1 py-2 rounded-full text-xs font-bold border border-base-border bg-white text-base-charcoal">期間でまとめて選ぶ</button>
+            </div>
+            <p id="cl-mode-help" class="text-[11px] text-base-muted mb-2">日にちをタップして選びます（何日でも選べます）。もう一度タップすると外れます。</p>
+            <div class="flex items-center justify-between mb-2">
+              <button type="button" id="cl-prev" class="w-10 h-10 rounded-full border border-base-border bg-white text-base-charcoal font-bold" aria-label="前の月">‹</button>
+              <div id="cl-month-label" class="font-serif font-bold text-base-charcoal"></div>
+              <button type="button" id="cl-next" class="w-10 h-10 rounded-full border border-base-border bg-white text-base-charcoal font-bold" aria-label="次の月">›</button>
+            </div>
+            <div class="grid grid-cols-7 text-center text-[11px] font-bold text-base-muted mb-1">
+              <div class="text-red-500">日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="text-blue-500">土</div>
+            </div>
+            <div id="cl-cal" class="grid grid-cols-7 gap-1"></div>
+            <div class="flex items-center justify-between mt-3 text-[11px]">
+              <span id="cl-selected-summary" class="font-bold text-base-charcoal">日にちを選んでください</span>
+              <button type="button" id="cl-clear-sel" class="underline text-base-muted">選択をクリア</button>
+            </div>
+            <p class="text-[10px] text-base-muted mt-1"><span class="inline-block w-2 h-2 rounded-full bg-base-terra align-middle"></span> は設定済みの日です。</p>
+          </div>
+          <p class="text-[11px] text-base-muted">選んだ <b>すべての日</b> に、下で選ぶ時間の設定が保存されます。</p>
+          <div id="cl-hours" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="cl-all" class="px-4 py-2 rounded-full border border-base-border text-xs font-bold hover:bg-base-bg">終日お休みにする</button>
+            <button type="button" id="cl-clear" class="px-4 py-2 rounded-full border border-base-border text-xs font-bold hover:bg-base-bg">すべて空ける</button>
+            <button type="button" id="cl-save" class="px-5 py-2 rounded-full bg-base-terra hover:bg-base-terraDark text-white text-xs font-bold">この日を保存</button>
+          </div>
+          <div id="cl-msg" class="hidden text-xs font-bold rounded-xl px-4 py-2.5"></div>
+          <div>
+            <h3 class="text-xs font-bold text-base-charcoal mb-2">設定済みの日（タップで編集）</h3>
+            <div id="cl-list" class="space-y-1.5 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ② 無料見学リクエスト -->
+      <section class="bg-white rounded-3xl border border-base-border shadow-card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-serif text-lg font-bold text-base-charcoal">無料見学のリクエスト</h2>
+          <button type="button" id="refresh-bookings-btn" class="px-3 py-1.5 rounded-full text-xs font-bold border border-base-border hover:bg-base-bg">更新</button>
+        </div>
+        <div id="admin-bookings-list" class="space-y-2 text-xs text-base-charcoal">
+          <p class="text-base-muted">読み込み中です...</p>
+        </div>
+      </section>
+
+      <!-- ②-2 口コミの管理 -->
+      <section class="bg-white rounded-3xl border border-base-border shadow-card p-6">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-serif text-lg font-bold text-base-charcoal">口コミの管理</h2>
+          <button type="button" id="refresh-reviews-btn" class="px-3 py-1.5 rounded-full text-xs font-bold border border-base-border hover:bg-base-bg">更新</button>
+        </div>
+        <p class="text-[11px] text-base-muted mb-3">お客様から届いた口コミです。「サイトに掲載する」を押した口コミだけが、公開サイトに表示されます。</p>
+        <div id="owner-reviews-list" class="space-y-3 text-xs text-base-charcoal">
+          <p class="text-base-muted">読み込み中です...</p>
+        </div>
+      </section>
+
+      <!-- ③ 施設掲載内容（一度登録したら、変更ボタンで修正） -->
+      <section class="bg-white rounded-3xl border border-base-border shadow-card p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-base-border">
+          <div>
+            <span class="font-en text-base-terra text-xs font-bold tracking-widest uppercase">Salon Profile</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-base-charcoal mt-0.5">施設掲載内容</h2>
+            <p class="text-[11px] text-base-muted mt-1">写真・場所・設備などは、一度登録すれば、変更したいときだけ「変更」を押します。</p>
+          </div>
+          <button type="button" id="add-salon-btn" class="hidden shrink-0 px-3.5 py-2 rounded-full border border-base-border text-xs font-bold hover:bg-base-bg">＋ 追加</button>
+        </div>
+
+        <div id="salon-summary" class="space-y-3"></div>
+
+        <!-- 登録・変更フォーム -->
+        <div id="salon-form-wrap" class="hidden mt-5 pt-5 border-t border-base-border">
+          <h3 id="form-title" class="font-serif text-base font-bold text-base-charcoal mb-4">はじめての掲載</h3>
+          <form id="salon-publish-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="pub-name" class="block text-xs font-bold text-base-charcoal mb-1.5">施設名 *</label>
+                <input id="pub-name" type="text" required placeholder="例：LUPUNA 白金プライベート施設"
+                  class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 focus:bg-white focus:outline-none focus:border-base-terra text-sm" />
+              </div>
+              <div>
+                <label for="pub-area" class="block text-xs font-bold text-base-charcoal mb-1.5">エリア *</label>
+                <input id="pub-area" type="text" required placeholder="例：白金台・港区"
+                  class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 focus:bg-white focus:outline-none focus:border-base-terra text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="pub-station" class="block text-xs font-bold text-base-charcoal mb-1.5">最寄駅・徒歩</label>
+                <input id="pub-station" type="text" placeholder="例：白金台駅 徒歩4分"
+                  class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 focus:bg-white focus:outline-none focus:border-base-terra text-sm" />
+              </div>
+              <div>
+                <label for="pub-price" class="block text-xs font-bold text-base-charcoal mb-1.5">1時間料金（円） *</label>
+                <input id="pub-price" type="number" min="500" step="100" required placeholder="例：2200"
+                  class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 focus:bg-white focus:outline-none focus:border-base-terra text-sm" />
+              </div>
+              <div>
+                <label for="pub-badge" class="block text-xs font-bold text-base-charcoal mb-1.5">空き状況バッジ</label>
+                <select id="pub-badge" class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 text-sm">
+                  <option value="本日空きあり">本日空きあり</option>
+                  <option value="残りわずか">残りわずか</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-base-charcoal mb-2">対応ジャンル（複数選択可）</label>
+              <div id="pub-genre-chips" class="flex flex-wrap gap-2">
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="個室サウナ" class="accent-base-terra">個室サウナ</label>
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="酵素風呂" class="accent-base-terra">酵素風呂</label>
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="薪・バレルサウナ" class="accent-base-terra">薪・バレルサウナ</label>
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="スチーム・よもぎ温熱" class="accent-base-terra">スチーム・よもぎ温熱</label>
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="貸切温浴スパ" class="accent-base-terra">貸切温浴スパ</label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-base-charcoal mb-2">施設専用設備・こだわり（複数選択可）</label>
+              <div id="pub-equip-chips" class="flex flex-wrap gap-2">
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="水風呂" class="accent-base-terra">水風呂</label>
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="外気浴スペース" class="accent-base-terra">外気浴スペース</label>
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="完全個室" class="accent-base-terra">完全個室</label>
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="ロウリュ対応" class="accent-base-terra">ロウリュ対応</label>
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="パウダールーム" class="accent-base-terra">パウダールーム</label>
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="シャワー完備" class="accent-base-terra">シャワー完備</label>
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="タオル・サウナハット貸出" class="accent-base-terra">タオル・サウナハット貸出</label>
+                <label class="flex items-center gap-1.5 px-3 py-2 rounded-full border border-base-border bg-base-bg text-xs font-medium"><input type="checkbox" value="駅徒歩5分以内" class="accent-base-terra">駅徒歩5分以内</label>
+              </div>
+            </div>
+
+            <div>
+              <label for="pub-free-amenities" class="block text-xs font-bold text-base-charcoal mb-1.5">無料で使える設備・備品（改行または読点で区切り）</label>
+              <textarea id="pub-free-amenities" rows="3" placeholder="例：水風呂付き個室&#10;大型ロウリュ対応&#10;Bluetoothスピーカー・Wi-Fi"
+                class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 focus:bg-white focus:outline-none focus:border-base-terra text-sm"></textarea>
+            </div>
+
+            <div class="bg-base-sand/70 p-4 rounded-2xl border border-base-border">
+              <h4 class="text-sm font-bold text-base-charcoal mb-1"><i class="fa-regular fa-clock text-base-terra mr-1.5"></i>毎日貸し出せない時間（任意）</h4>
+              <p class="text-[11px] text-base-muted mb-3">毎日決まって貸し出さない時間があれば、タップしてグレーにします。日付ごとの休みは、上の「日にち・時間の設定」で行います。</p>
+              <div id="pub-closed-hours" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+            </div>
+
+            <div class="space-y-3">
+              <label class="block text-xs font-bold text-base-charcoal">施設写真</label>
+              <div id="pub-existing-photos" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+              <input id="pub-photos" type="file" accept="image/*" multiple onchange="handlePhotoSelection(event)" class="block w-full text-xs text-base-muted file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-base-terraLight file:text-base-terraDark hover:file:bg-base-sand cursor-pointer" />
+              <div class="bg-base-bg/80 rounded-2xl p-4 border border-base-border space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <label for="pub-photo-brightness" class="font-bold text-base-charcoal">追加する写真の明るさ調節</label>
+                  <div class="flex items-center gap-3">
+                    <span id="pub-photo-brightness-val" class="font-bold text-base-terraDark">100%</span>
+                    <button type="button" onclick="resetPhotoBrightness()" class="text-[11px] text-base-muted hover:text-base-charcoal underline">リセット</button>
+                  </div>
+                </div>
+                <input id="pub-photo-brightness" type="range" min="70" max="140" value="100" step="5" oninput="updatePhotoBrightnessPreview()" class="w-full accent-base-terra cursor-pointer">
+              </div>
+              <div id="pub-photo-preview" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="pub-description" class="block text-xs font-bold text-base-charcoal">施設空間の紹介文</label>
+                <button type="button" onclick="requestAiCopy('description', this)"
+                  class="px-3 py-1 rounded-full bg-base-terraLight hover:bg-base-sand text-base-terraDark text-xs font-bold transition">✨ AIで作成</button>
+              </div>
+              <textarea id="pub-description" rows="4" placeholder="お部屋の雰囲気やご利用のしやすさ、こだわりポイントを入力してください。"
+                class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 focus:bg-white focus:outline-none focus:border-base-terra text-sm"></textarea>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="pub-rules" class="block text-xs font-bold text-base-charcoal">入室方法・ご利用ルール</label>
+                <button type="button" onclick="requestAiCopy('rules', this)"
+                  class="px-3 py-1 rounded-full bg-base-terraLight hover:bg-base-sand text-base-terraDark text-xs font-bold transition">✨ AIで作成</button>
+              </div>
+              <textarea id="pub-rules" rows="3" placeholder="入室時間・退室時の片付け・禁煙や音・香りに関するルールなど。"
+                class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 focus:bg-white focus:outline-none focus:border-base-terra text-sm"></textarea>
+            </div>
+
+            <div id="publish-status-msg" class="hidden text-xs font-medium rounded-xl px-4 py-2.5"></div>
+
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+              <button type="button" id="form-cancel-btn" class="px-5 py-3 rounded-full border border-base-border text-sm font-bold text-base-muted hover:bg-base-bg">キャンセル</button>
+              <button type="submit" id="publish-submit-btn"
+                class="px-6 py-3 rounded-full bg-base-terra hover:bg-base-terraDark text-white text-sm font-bold shadow-sm transition">この内容で掲載する</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 退会 -->
+      <div class="text-center pb-4">
+        <a href="/withdraw.html" class="text-xs text-base-muted underline hover:text-base-terra">退会する</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="py-6 text-center text-xs text-base-muted border-t border-base-border bg-white/60">
+    &copy; 2026 FOREST RODE All Rights Reserved.
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'salonbase_owner_session';
+
+    const loginSection = document.getElementById('login-section');
+    const dashboardSection = document.getElementById('dashboard-section');
+    const headerLogoutBtn = document.getElementById('header-logout-btn');
+    const loginForm = document.getElementById('owner-login-form');
+    const codeInput = document.getElementById('owner-code-input');
+    const passwordInput = document.getElementById('owner-password-input');
+    const submitBtn = document.getElementById('login-submit-btn');
+    const errorBox = document.getElementById('login-error-box');
+    const errorText = document.getElementById('login-error-text');
+    const togglePwBtn = document.getElementById('toggle-pw-btn');
+    const togglePwIcon = document.getElementById('toggle-pw-icon');
+
+    const HOURS = ['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00'];
+    const HOUR_OPEN_CLS = 'py-2.5 px-2 rounded-xl border border-base-border bg-white text-base-charcoal text-xs sm:text-sm font-medium transition text-center';
+    const HOUR_CLOSED_CLS = 'py-2.5 px-2 rounded-xl border border-gray-200 bg-gray-100 text-gray-400 text-xs sm:text-sm font-medium line-through text-center';
+
+    let selectedPhotoFiles = [];
+    let currentPhotoBrightness = 100;
+    let mySalons = [];
+    let editingId = null;
+    let existingPhotos = [];
+    const closedHours = new Set();   // 掲載フォーム：毎日の貸出不可
+    const clClosed = new Set();      // 日付ごとの休み
+
+    // ---------- 共通 ----------
+    function saveSession(obj) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch {}
+    }
+    function loadSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const obj = raw ? JSON.parse(raw) : null;
+        if (!obj || !obj.token) return null;
+        const p = JSON.parse(atob(String(obj.token).split('.')[0]));
+        if (!p.exp || Number(p.exp) < Date.now()) { clearSession(); return null; }
+        return obj;
+      } catch { return null; }
+    }
+    function clearSession() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      try { sessionStorage.removeItem(STORAGE_KEY); } catch {}
+    }
+    function getAuthHeaders() {
+      const s = loadSession();
+      return s && s.token ? { 'Authorization': 'Bearer ' + s.token } : {};
+    }
+    function checkedVals(containerId) {
+      return Array.from(document.querySelectorAll('#' + containerId + ' input[type="checkbox"]:checked')).map((el) => el.value);
+    }
+    function setChecked(containerId, values) {
+      const set = new Set(values || []);
+      document.querySelectorAll('#' + containerId + ' input[type="checkbox"]').forEach((el) => { el.checked = set.has(el.value); });
+    }
+    function splitListText(t) {
+      return String(t || '').split(/[\n、,，]+/).map((x) => x.trim()).filter(Boolean);
+    }
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function showError(msg) { errorText.textContent = msg; errorBox.classList.remove('hidden'); }
+    function hideError() { errorText.textContent = ''; errorBox.classList.add('hidden'); }
+
+    function renderHours(boxId, set) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = '';
+      HOURS.forEach((t) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const closed = set.has(t);
+        b.className = closed ? HOUR_CLOSED_CLS : HOUR_OPEN_CLS;
+        b.textContent = closed ? t + '（満枠）' : t + '〜';
+        b.addEventListener('click', () => {
+          if (set.has(t)) set.delete(t); else set.add(t);
+          renderHours(boxId, set);
+        });
+        box.appendChild(b);
+      });
+    }
+
+    // ---------- 見学リクエスト ----------
+    async function loadAdminBookings() {
+      const box = document.getElementById('admin-bookings-list');
+      if (!box) return;
+      box.innerHTML = '<p class="text-base-muted">読み込み中です...</p>';
+      try {
+        const res = await fetch('/api/tours', { headers: { ...getAuthHeaders() } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) throw new Error(data.error || '取得に失敗しました');
+        const list = data.tours || [];
+        if (list.length === 0) {
+          box.innerHTML = '<p class="text-base-muted">まだ見学のリクエストはありません。</p>';
+          return;
+        }
+        box.innerHTML = list.map((t) => {
+          const d = String(t.desired_date || '').split('-');
+          const when = d.length === 3 ? d[0] + '年' + Number(d[1]) + '月' + Number(d[2]) + '日 ' : '';
+          return '<div class="rounded-2xl border border-base-border bg-base-bg p-3.5">'
+            + '<div class="font-bold text-sm text-base-terraDark">' + esc(when) + esc(t.desired_time) + '〜</div>'
+            + '<div class="mt-0.5 font-semibold">' + esc(t.salon_name) + '</div>'
+            + '<div class="mt-1 text-base-muted">' + esc(t.guest_name) + ' ／ ' + esc(t.guest_email) + (t.guest_phone ? ' ／ ' + esc(t.guest_phone) : '') + '</div>'
+            + (t.message ? '<div class="mt-1">' + esc(t.message) + '</div>' : '')
+            + '</div>';
+        }).join('');
+      } catch (err) {
+        box.innerHTML = '<p class="text-red-700">' + esc(err.message || '取得に失敗しました') + '</p>';
+      }
+    }
+    document.getElementById('refresh-bookings-btn').addEventListener('click', loadAdminBookings);
+
+    // ---------- 口コミの管理 ----------
+    const RV_SHORT = ['清潔さ', '設備・備品', '入室のしやすさ', 'オーナーの対応', 'また利用したい'];
+    const RV_LABEL = { 4: 'はい', 3: 'まあまあ', 2: 'あまり', 1: 'いいえ' };
+    async function loadOwnerReviews() {
+      const box = document.getElementById('owner-reviews-list');
+      if (!box) return;
+      try {
+        const res = await fetch('/api/owner/reviews', { headers: { ...getAuthHeaders() } });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) { handleLogout(); showError('ログインの有効期限が切れました。もう一度ログインしてください。'); return; }
+        if (!res.ok || data.ok === false) throw new Error(data.error || '取得に失敗しました');
+        const list = data.reviews || [];
+        if (list.length === 0) { box.innerHTML = '<p class="text-base-muted">まだ口コミはありません。</p>'; return; }
+        box.innerHTML = list.map((r) => {
+          const sc = [r.q1, r.q2, r.q3, r.q4, r.q5];
+          const chips = RV_SHORT.map((l, i) => '<span class="px-2 py-0.5 rounded-md bg-base-terraLight text-base-terraDark text-[10px] font-semibold">' + l + '：' + (RV_LABEL[sc[i]] || '-') + '</span>').join(' ');
+          const badge = r.status === 'published'
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-base-sageLight text-base-sage text-[11px] font-bold">掲載中</span>'
+            : r.status === 'hidden'
+              ? '<span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500 text-[11px] font-bold">非掲載</span>'
+              : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold">確認待ち</span>';
+          const btns = (r.status !== 'published' ? '<button type="button" data-rv="' + r.id + '" data-st="published" class="rv-act px-4 py-2 rounded-full bg-base-terra text-white text-xs font-bold">サイトに掲載する</button>' : '')
+            + (r.status !== 'hidden' ? '<button type="button" data-rv="' + r.id + '" data-st="hidden" class="rv-act px-4 py-2 rounded-full border border-base-border text-xs font-bold">掲載しない</button>' : '');
+          return '<div class="rounded-2xl border border-base-border bg-base-bg p-4">'
+            + '<div class="flex items-center justify-between gap-2 mb-1"><span class="font-bold">' + esc(r.salon_name || '') + '</span>' + badge + '</div>'
+            + '<div class="text-[11px] text-base-muted mb-2">' + esc(r.nickname || 'ご利用者') + ' 様 ／ ' + esc(String(r.created_at || '').slice(0, 10)) + ' ／ 予約番号 ' + esc(r.booking_code) + '</div>'
+            + '<div class="flex flex-wrap gap-1 mb-2">' + chips + '</div>'
+            + (r.comment ? '<p class="text-xs leading-relaxed whitespace-pre-wrap mb-3">' + esc(r.comment) + '</p>' : '')
+            + '<div class="flex flex-wrap gap-2">' + btns + '</div></div>';
+        }).join('');
+        box.querySelectorAll('.rv-act').forEach((b) => b.addEventListener('click', async () => {
+          b.disabled = true;
+          try {
+            const r2 = await fetch('/api/owner/reviews/' + b.dataset.rv, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+              body: JSON.stringify({ status: b.dataset.st }),
+            });
+            const d2 = await r2.json().catch(() => ({}));
+            if (!r2.ok || d2.ok === false) throw new Error(d2.error || '更新に失敗しました');
+            loadOwnerReviews();
+          } catch (err) { alert(err.message || '更新に失敗しました'); b.disabled = false; }
+        }));
+      } catch (err) {
+        box.innerHTML = '<p class="text-red-700">' + esc(err.message || '取得に失敗しました') + '</p>';
+      }
+    }
+    document.getElementById('refresh-reviews-btn').addEventListener('click', loadOwnerReviews);
+
+    // ---------- 日にち・時間の設定 ----------
+    function clMsg(ok, msg) {
+      const el = document.getElementById('cl-msg');
+      el.className = ok ? 'text-xs font-bold rounded-xl px-4 py-2.5 bg-base-sageLight text-base-sage'
+                        : 'text-xs font-bold rounded-xl px-4 py-2.5 bg-red-50 text-red-700 border border-red-200';
+      el.textContent = msg;
+    }
+
+    function fillClosureSalons() {
+      const sel = document.getElementById('cl-salon');
+      const prev = sel.value;
+      sel.innerHTML = mySalons.length
+        ? mySalons.map((s) => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('')
+        : '<option value="">先に施設を登録してください</option>';
+      if (prev && mySalons.some((s) => String(s.id) === prev)) sel.value = prev;
+      renderHours('cl-hours', clClosed);
+      loadClosureList();
+    }
+
+    const clSelected = new Set();
+    let clMode = 'multi';
+    let clRangeStart = null;
+    let clMarks = {};
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function jstToday() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+    function dstr(y, m, d) { return y + '-' + pad2(m + 1) + '-' + pad2(d); }
+    const clMonth = (function () { const p = jstToday().split('-'); return { y: Number(p[0]), m: Number(p[1]) - 1 }; })();
+
+    function renderCalendar() {
+      const box = document.getElementById('cl-cal');
+      if (!box) return;
+      const today = jstToday();
+      const first = new Date(Date.UTC(clMonth.y, clMonth.m, 1)).getUTCDay();
+      const days = new Date(Date.UTC(clMonth.y, clMonth.m + 1, 0)).getUTCDate();
+      document.getElementById('cl-month-label').textContent = clMonth.y + '年' + (clMonth.m + 1) + '月';
+      let html = '';
+      for (let i = 0; i < first; i++) html += '<div></div>';
+      for (let d = 1; d <= days; d++) {
+        const s = dstr(clMonth.y, clMonth.m, d);
+        const past = s < today;
+        const sel = clSelected.has(s);
+        const marked = !!clMarks[s];
+        let cls = 'relative h-11 rounded-xl text-sm font-medium border transition ';
+        if (past) cls += 'border-transparent text-gray-300 bg-transparent';
+        else if (sel) cls += 'border-base-terra bg-base-terra text-white font-bold';
+        else cls += 'border-base-border bg-white text-base-charcoal';
+        if (s === today && !sel) cls += ' ring-2 ring-base-sage';
+        const dot = marked ? '<span class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full ' + (sel ? 'bg-white' : 'bg-base-terra') + '"></span>' : '';
+        html += '<button type="button" data-d="' + s + '" class="cl-day ' + cls + '"' + (past ? ' disabled' : '') + '>' + d + dot + '</button>';
+      }
+      box.innerHTML = html;
+      box.querySelectorAll('.cl-day').forEach((b) => b.addEventListener('click', () => onDayClick(b.dataset.d)));
+      const n = clSelected.size;
+      const sum = document.getElementById('cl-selected-summary');
+      if (clMode === 'range' && clRangeStart) sum.textContent = '開始日 ' + clRangeStart + '。終了日をタップしてください';
+      else if (n === 0) sum.textContent = '日にちを選んでください';
+      else if (n === 1) sum.textContent = Array.from(clSelected)[0] + ' を選択中';
+      else { const arr = Array.from(clSelected).sort(); sum.textContent = n + '日を選択中（' + arr[0] + ' 〜 ' + arr[arr.length - 1] + '）'; }
+    }
+
+    function setMode(mode) {
+      clMode = mode;
+      clRangeStart = null;
+      const on = 'flex-1 py-2 rounded-full text-xs font-bold border border-base-terra bg-base-terra text-white';
+      const off = 'flex-1 py-2 rounded-full text-xs font-bold border border-base-border bg-white text-base-charcoal';
+      document.getElementById('cl-mode-multi').className = mode === 'multi' ? on : off;
+      document.getElementById('cl-mode-range').className = mode === 'range' ? on : off;
+      document.getElementById('cl-mode-help').textContent = mode === 'multi'
+        ? '日にちをタップして選びます（何日でも選べます）。もう一度タップすると外れます。'
+        : '最初に開始日、次に終了日をタップすると、その間の日がすべて選ばれます。';
+      renderCalendar();
+    }
+
+    function onDayClick(s) {
+      if (clMode === 'multi') {
+        if (clSelected.has(s)) clSelected.delete(s); else clSelected.add(s);
+        clRangeStart = null;
+      } else if (!clRangeStart) {
+        clSelected.clear();
+        clSelected.add(s);
+        clRangeStart = s;
+      } else {
+        let a = clRangeStart, b = s;
+        if (b < a) { const x = a; a = b; b = x; }
+        const today = jstToday();
+        const da = new Date(a + 'T00:00:00Z');
+        const db = new Date(b + 'T00:00:00Z');
+        clSelected.clear();
+        for (let cur = da, i = 0; cur <= db && i < 366; cur = new Date(cur.getTime() + 86400000), i++) {
+          const ds2 = cur.toISOString().slice(0, 10);
+          if (ds2 >= today) clSelected.add(ds2);
+        }
+        clRangeStart = null;
+      }
+      renderCalendar();
+      if (clSelected.size === 1) loadClosureForDate(Array.from(clSelected)[0]);
+    }
+
+    async function loadClosureList() {
+      const sid = document.getElementById('cl-salon').value;
+      const box = document.getElementById('cl-list');
+      clMarks = {};
+      if (!sid) { box.innerHTML = ''; renderCalendar(); return; }
+      try {
+        const res = await fetch('/api/closures?salon_id=' + sid);
+        const data = await res.json().catch(() => ({}));
+        const list = data.closures || [];
+        list.forEach((c) => { clMarks[c.date] = c.hours; });
+        box.innerHTML = list.length
+          ? list.map((c) => '<button type="button" data-date="' + esc(c.date) + '" class="cl-item w-full text-left rounded-xl border border-base-border bg-base-bg px-3 py-2">'
+              + '<b>' + esc(c.date) + '</b>　' + (c.hours.length >= HOURS.length ? '終日お休み' : esc(c.hours.join('、')) + ' が満枠') + '</button>').join('')
+          : '<p class="text-base-muted">まだ設定はありません。</p>';
+        box.querySelectorAll('.cl-item').forEach((el) => {
+          el.addEventListener('click', () => {
+            const d = el.dataset.date;
+            clSelected.clear();
+            clSelected.add(d);
+            const p = d.split('-');
+            clMonth.y = Number(p[0]); clMonth.m = Number(p[1]) - 1;
+            renderCalendar();
+            loadClosureForDate(d);
+          });
+        });
+      } catch { box.innerHTML = ''; }
+      renderCalendar();
+    }
+
+    async function loadClosureForDate(date) {
+      const sid = document.getElementById('cl-salon').value;
+      clClosed.clear();
+      if (sid && date) {
+        try {
+          const res = await fetch('/api/closures?salon_id=' + sid + '&date=' + date);
+          const data = await res.json().catch(() => ({}));
+          (data.hours || []).forEach((h) => clClosed.add(h));
+        } catch {}
+      }
+      renderHours('cl-hours', clClosed);
+    }
+
+    document.getElementById('cl-mode-multi').addEventListener('click', () => setMode('multi'));
+    document.getElementById('cl-mode-range').addEventListener('click', () => setMode('range'));
+    document.getElementById('cl-prev').addEventListener('click', () => { clMonth.m--; if (clMonth.m < 0) { clMonth.m = 11; clMonth.y--; } renderCalendar(); });
+    document.getElementById('cl-next').addEventListener('click', () => { clMonth.m++; if (clMonth.m > 11) { clMonth.m = 0; clMonth.y++; } renderCalendar(); });
+    document.getElementById('cl-clear-sel').addEventListener('click', () => { clSelected.clear(); clRangeStart = null; renderCalendar(); });
+    document.getElementById('cl-salon').addEventListener('change', () => { clSelected.clear(); clClosed.clear(); renderHours('cl-hours', clClosed); loadClosureList(); });
+    document.getElementById('cl-all').addEventListener('click', () => { HOURS.forEach((t) => clClosed.add(t)); renderHours('cl-hours', clClosed); });
+    document.getElementById('cl-clear').addEventListener('click', () => { clClosed.clear(); renderHours('cl-hours', clClosed); });
+    document.getElementById('cl-save').addEventListener('click', async () => {
+      const sid = document.getElementById('cl-salon').value;
+      const dates = Array.from(clSelected).sort();
+      const msg = document.getElementById('cl-msg');
+      msg.classList.remove('hidden');
+      if (!sid || dates.length === 0) { clMsg(false, '施設と日にちを選んでください。'); return; }
+      const btn = document.getElementById('cl-save');
+      btn.disabled = true;
+      try {
+        const hours = Array.from(clClosed);
+        for (let i = 0; i < dates.length; i++) {
+          clMsg(true, '保存中… (' + (i + 1) + '/' + dates.length + ')');
+          const res = await fetch('/api/closures', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+            body: JSON.stringify({ salon_id: Number(sid), date: dates[i], hours }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) { handleLogout(); showError('ログインの有効期限が切れました。もう一度ログインしてください。'); return; }
+          if (!res.ok || data.ok === false) throw new Error((data.error || '保存に失敗しました') + '（' + dates[i] + '）');
+        }
+        clMsg(true, dates.length === 1 ? dates[0] + ' の設定を保存しました。' : dates.length + '日分の設定を保存しました。');
+        await loadClosureList();
+      } catch (err) {
+        clMsg(false, err.message || '保存に失敗しました');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    renderCalendar();
+
+    // ---------- 施設掲載内容 ----------
+    async function loadMySalons() {
+      try {
+        const res = await fetch('/api/owner/salons', { headers: { ...getAuthHeaders() } });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) { handleLogout(); showError('ログインの有効期限が切れました。もう一度ログインしてください。'); return; }
+        mySalons = data.salons || [];
+      } catch { mySalons = []; }
+      renderSalonSummary();
+      fillClosureSalons();
+      if (mySalons.length === 0) openForm(null);
+    }
+
+    function renderSalonSummary() {
+      const box = document.getElementById('salon-summary');
+      document.getElementById('add-salon-btn').classList.toggle('hidden', mySalons.length === 0);
+      if (mySalons.length === 0) {
+        box.innerHTML = '<p class="text-xs text-base-muted">まだ掲載がありません。下のフォームから登録してください。</p>';
+        return;
+      }
+      box.innerHTML = mySalons.map((s) => {
+        const thumb = s.photos && s.photos[0]
+          ? '<img src="' + esc(s.photos[0].url) + '" class="w-20 h-20 rounded-xl object-cover shrink-0" alt="">'
+          : '<div class="w-20 h-20 rounded-xl bg-base-sand flex items-center justify-center text-base-muted shrink-0"><i class="fa-regular fa-image"></i></div>';
+        return '<div class="flex gap-3 rounded-2xl border border-base-border bg-base-bg p-3">'
+          + thumb
+          + '<div class="min-w-0 flex-1">'
+          + '<div class="font-bold text-sm text-base-charcoal truncate">' + esc(s.name) + '</div>'
+          + '<div class="text-[11px] text-base-muted mt-0.5">' + esc(s.area) + ' ／ ¥' + Number(s.price || 0).toLocaleString() + '/時間</div>'
+          + '<div class="text-[11px] text-base-muted mt-0.5">会員番号：' + esc((loadSession() || {}).owner_code || '-') + '</div>'
+          + '<div class="text-[11px] text-base-muted mt-0.5">写真 ' + (s.photos ? s.photos.length : 0) + '枚</div>'
+          + '<div class="flex gap-2 mt-2">'
+          + '<button type="button" data-edit="' + s.id + '" class="sal-edit px-3.5 py-1.5 rounded-full bg-base-terra text-white text-xs font-bold">変更</button>'
+          + '<button type="button" data-del="' + s.id + '" class="sal-del px-3.5 py-1.5 rounded-full border border-red-200 text-red-700 text-xs font-bold">削除</button>'
+          + '</div></div></div>';
+      }).join('');
+      box.querySelectorAll('.sal-edit').forEach((b) => b.addEventListener('click', () => openForm(Number(b.dataset.edit))));
+      box.querySelectorAll('.sal-del').forEach((b) => b.addEventListener('click', () => deleteSalon(Number(b.dataset.del))));
+    }
+
+    async function deleteSalon(id) {
+      const s = mySalons.find((x) => x.id === id);
+      if (!confirm('「' + (s ? s.name : '') + '」の掲載を削除します。元に戻せません。よろしいですか？')) return;
+      try {
+        const res = await fetch('/api/salons/' + id, { method: 'DELETE', headers: { ...getAuthHeaders() } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) throw new Error(data.error || '削除に失敗しました');
+        closeForm();
+        await loadMySalons();
+      } catch (err) {
+        alert(err.message || '削除に失敗しました');
+      }
+    }
+
+    function showPubStatus(ok, msg) {
+      const el = document.getElementById('publish-status-msg');
+      el.className = ok
+        ? 'text-xs font-bold rounded-xl px-4 py-2.5 bg-base-sageLight text-base-sage'
+        : 'text-xs font-bold rounded-xl px-4 py-2.5 bg-red-50 text-red-700 border border-red-200';
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function renderExistingPhotos() {
+      const box = document.getElementById('pub-existing-photos');
+      box.innerHTML = '';
+      existingPhotos.forEach((p, i) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'relative aspect-[4/3] rounded-xl overflow-hidden border border-base-border bg-base-bg';
+        const img = document.createElement('img');
+        img.src = p.url;
+        img.className = 'w-full h-full object-cover';
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.textContent = '×';
+        del.className = 'absolute top-1 right-1 w-7 h-7 rounded-full bg-black/60 text-white text-sm font-bold';
+        del.addEventListener('click', () => { existingPhotos.splice(i, 1); renderExistingPhotos(); });
+        wrap.appendChild(img);
+        wrap.appendChild(del);
+        box.appendChild(wrap);
+      });
+    }
+
+    function openForm(id) {
+      editingId = id;
+      const s = id == null ? null : mySalons.find((x) => x.id === id);
+      document.getElementById('salon-publish-form').reset();
+      selectedPhotoFiles = [];
+      document.getElementById('pub-photo-preview').innerHTML = '';
+      document.getElementById('publish-status-msg').classList.add('hidden');
+      resetPhotoBrightness();
+      closedHours.clear();
+      existingPhotos = [];
+      if (s) {
+        document.getElementById('pub-name').value = s.name || '';
+        document.getElementById('pub-area').value = s.area || '';
+        document.getElementById('pub-station').value = s.station || '';
+        document.getElementById('pub-price').value = s.price || '';
+        document.getElementById('pub-badge').value = s.badge || '本日空きあり';
+        setChecked('pub-genre-chips', s.genres);
+        setChecked('pub-equip-chips', s.equipment);
+        document.getElementById('pub-free-amenities').value = (s.freeAmenities || []).join('\n');
+        document.getElementById('pub-description').value = s.description || '';
+        document.getElementById('pub-rules').value = s.entryRules || '';
+        (s.bookedHours || []).forEach((h) => closedHours.add(h));
+        existingPhotos = (s.photos || []).map((p) => ({ key: p.key, url: p.url }));
+        document.getElementById('form-title').textContent = '掲載内容を変更';
+        document.getElementById('publish-submit-btn').textContent = '変更を保存する';
+      } else {
+        const owner = loadSession();
+        if (owner && owner.salon_name) document.getElementById('pub-name').value = owner.salon_name;
+        document.getElementById('form-title').textContent = mySalons.length ? '新しい施設を追加' : 'はじめての掲載';
+        document.getElementById('publish-submit-btn').textContent = 'この内容で掲載する';
+      }
+      document.getElementById('form-cancel-btn').classList.toggle('hidden', mySalons.length === 0);
+      renderHours('pub-closed-hours', closedHours);
+      renderExistingPhotos();
+      const wrap = document.getElementById('salon-form-wrap');
+      wrap.classList.remove('hidden');
+      if (mySalons.length) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeForm() {
+      editingId = null;
+      document.getElementById('salon-form-wrap').classList.add('hidden');
+    }
+
+    document.getElementById('add-salon-btn').addEventListener('click', () => openForm(null));
+    document.getElementById('form-cancel-btn').addEventListener('click', closeForm);
+    async function loadStripeStatus() {
+      const st = document.getElementById('stripe-status');
+      const btn = document.getElementById('stripe-connect-btn');
+      try {
+        const r = await fetch('/api/stripe/status', { headers: getAuthHeaders() });
+        const d = await r.json();
+        if (d.ok && d.charges_enabled) {
+          st.textContent = '✅ 受け取り設定は完了しています。';
+          btn.textContent = '設定内容を確認・変更する';
+        } else if (d.ok && d.connected) {
+          st.textContent = '⚠️ 設定が途中です。続きを進めると、お客様からのカード決済を受け付けられます。';
+          btn.textContent = '設定を続ける';
+        } else {
+          st.textContent = 'カード決済の売上を受け取るには、受け取り口座の登録が必要です（手数料20%を差し引いてお振込みします）。';
+          btn.textContent = '受け取り口座を登録する';
+        }
+      } catch (e) {
+        st.textContent = '状態を取得できませんでした。';
+      }
+    }
+    document.getElementById('stripe-connect-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('stripe-connect-btn');
+      btn.disabled = true;
+      try {
+        const r = await fetch('/api/stripe/connect', { method: 'POST', headers: getAuthHeaders() });
+        const d = await r.json();
+        if (d.ok && d.url) { location.href = d.url; return; }
+        alert(d.error || '開始できませんでした');
+      } catch (e) {
+        alert('通信に失敗しました');
+      }
+      btn.disabled = false;
+    });
+
+
+    function renderDashboard(owner) {
+      document.getElementById('dash-salon-name').textContent = owner.salon_name || '施設名未設定';
+      document.getElementById('dash-person-name').textContent = owner.person_name || '担当者未設定';
+      document.getElementById('dash-owner-code').textContent = owner.owner_code || '-';
+      loginSection.classList.add('hidden');
+      dashboardSection.classList.remove('hidden');
+      headerLogoutBtn.classList.remove('hidden');
+      loadMySalons();
+      loadAdminBookings();
+      loadOwnerReviews();
+            loadStripeStatus();
+    }
+
+    function handleLogout() {
+      clearSession();
+      dashboardSection.classList.add('hidden');
+      headerLogoutBtn.classList.add('hidden');
+      loginSection.classList.remove('hidden');
+      loginForm.reset();
+      hideError();
+    }
+
+    // ---------- 写真 ----------
+    function updatePhotoBrightnessPreview() {
+      const slider = document.getElementById('pub-photo-brightness');
+      const label = document.getElementById('pub-photo-brightness-val');
+      currentPhotoBrightness = Number((slider && slider.value) || 100);
+      if (label) label.textContent = currentPhotoBrightness + '%';
+      document.querySelectorAll('.salon-preview-img').forEach((img) => {
+        img.style.filter = 'brightness(' + currentPhotoBrightness + '%)';
+      });
+    }
+
+    function resetPhotoBrightness() {
+      const slider = document.getElementById('pub-photo-brightness');
+      if (slider) slider.value = 100;
+      updatePhotoBrightnessPreview();
+    }
+
+    async function applyBrightnessToFile(file, brightnessPercent = 100) {
+      if (!file) return file;
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const w = Math.round(bmp.width * scale);
+      const h = Math.round(bmp.height * scale);
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(bmp, 0, 0, w, h);
+      const b = Number(brightnessPercent) / 100;
+      if (b !== 1) {
+        const img = ctx.getImageData(0, 0, w, h);
+        const px = img.data;
+        for (let i = 0; i < px.length; i += 4) {
+          for (let k = 0; k < 3; k++) {
+            const v = px[i + k] * b;
+            px[i + k] = v > 255 ? 255 : v;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.88));
+      if (!blob) return file;
+      return new File([blob], 'photo.jpg', { type: 'image/jpeg', lastModified: Date.now() });
+    }
+
+    function handlePhotoSelection(e) {
+      const files = Array.from(e.target.files || []);
+      selectedPhotoFiles = files.slice(0, 20);
+      const previewEl = document.getElementById('pub-photo-preview');
+      if (!previewEl) return;
+      previewEl.innerHTML = '';
+      selectedPhotoFiles.forEach((file) => {
+        const url = URL.createObjectURL(file);
+        const card = document.createElement('div');
+        card.className = 'aspect-[4/3] rounded-xl overflow-hidden border border-base-border bg-base-bg';
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = file.name;
+        img.className = 'salon-preview-img w-full h-full object-cover';
+        img.style.filter = 'brightness(' + currentPhotoBrightness + '%)';
+        card.appendChild(img);
+        previewEl.appendChild(card);
+      });
+    }
+
+    // ---------- AI ----------
+    async function requestAiCopy(target, btn) {
+      const val = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      const name = val('pub-name');
+      const area = val('pub-area');
+      const station = val('pub-station');
+      const price = val('pub-price');
+      const genre = checkedVals('pub-genre-chips').join('、');
+      const amenities = [...checkedVals('pub-equip-chips'), ...splitListText(val('pub-free-amenities'))].join('、');
+      const description = val('pub-description');
+      const rules = val('pub-rules');
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '作成中...';
+      try {
+        const res = await fetch('/api/ai/generate-copy', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+          body: JSON.stringify({ target, salon: { name, area, station, price, genre, amenities, description, rules } }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false || !data.text) throw new Error(data.error || 'AI文章の生成に失敗しました');
+        const fieldEl = document.getElementById(target === 'rules' ? 'pub-rules' : 'pub-description');
+        if (fieldEl) fieldEl.value = data.text;
+      } catch (err) {
+        alert(err.message || 'AI生成中にエラーが発生しました');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    // ---------- 掲載・変更の保存 ----------
+    document.getElementById('salon-publish-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pubBtn = document.getElementById('publish-submit-btn');
+      const origText = pubBtn.textContent;
+      const v = (id) => document.getElementById(id).value.trim();
+      pubBtn.disabled = true;
+      pubBtn.textContent = '保存中...';
+      try {
+        const keys = existingPhotos.map((p) => p.key);
+        for (let i = 0; i < selectedPhotoFiles.length; i++) {
+          showPubStatus(true, '写真をアップロード中… (' + (i + 1) + '/' + selectedPhotoFiles.length + ')');
+          const adjusted = await applyBrightnessToFile(selectedPhotoFiles[i], currentPhotoBrightness);
+          const fd = new FormData();
+          fd.append('file', adjusted);
+          const up = await fetch('/api/upload', { method: 'POST', headers: { ...getAuthHeaders() }, body: fd });
+          const upData = await up.json().catch(() => ({}));
+          if (!up.ok || !upData.ok) throw new Error(upData.error || '写真のアップロードに失敗しました');
+          keys.push(upData.key);
+        }
+
+        const payload = {
+          name: v('pub-name'),
+          area: v('pub-area'),
+          station: v('pub-station') || v('pub-area'),
+          pricePerHour: Number(v('pub-price')),
+          genres: checkedVals('pub-genre-chips'),
+          equipment: checkedVals('pub-equip-chips'),
+          freeAmenities: splitListText(v('pub-free-amenities')),
+          availabilityBadge: v('pub-badge'),
+          bookedHours: Array.from(closedHours),
+          description: v('pub-description'),
+          entryRules: v('pub-rules'),
+          image_keys: keys,
+        };
+
+        const isEdit = editingId != null;
+        const res = await fetch(isEdit ? '/api/salons/' + editingId : '/api/salons', {
+          method: isEdit ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          handleLogout();
+                prefillOwnerCode();
+          showError('ログインの有効期限が切れました。もう一度ログインしてください。');
+          return;
+        }
+        if (!res.ok || data.ok === false) throw new Error(data.error || '保存に失敗しました');
+        showPubStatus(true, isEdit ? '変更を保存しました。公開ページに反映されました。' : '掲載しました。公開ページに反映されました。');
+        await loadMySalons();
+        if (mySalons.length) setTimeout(closeForm, 1200);
+      } catch (err) {
+        showPubStatus(false, err.message || '保存中にエラーが発生しました');
+      } finally {
+        pubBtn.disabled = false;
+        pubBtn.textContent = origText;
+      }
+    });
+
+    // ---------- ログイン ----------
+    togglePwBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      togglePwIcon.className = isPassword ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+      const ownerCode = codeInput.value.trim().toUpperCase();
+      const password = passwordInput.value;
+      if (!ownerCode || !password) { showError('会員番号とパスワードを入力してください。'); return; }
+      submitBtn.disabled = true;
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>認証中...</span>';
+      try {
+        const res = await fetch('/api/owner/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ owner_code: ownerCode, password: password }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false || !data.owner) throw new Error(data.error || '会員番号またはパスワードが正しくありません。');
+        const sessionPayload = { ...(data.owner || {}), token: data.token || '' };
+        saveSession(sessionPayload);
+        renderDashboard(sessionPayload);
+      } catch (err) {
+        showError(err.message || 'ログイン処理中にエラーが発生しました。');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+    });
+    function prefillOwnerCode() {
+      try { const c = localStorage.getItem('salonbase_owner_code'); if (c) codeInput.value = c; } catch {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+            prefillOwnerCode();
+      const saved = loadSession();
+              try { if (document.getElementById('remember-code').checked) localStorage.setItem('salonbase_owner_code', ownerCode); else localStorage.removeItem('salonbase_owner_code'); } catch {}
+      
+      if (saved && saved.owner_code) renderDashboard(saved);
+      
+    });
+  </script>
+</body>
+</html>

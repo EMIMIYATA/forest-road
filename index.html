@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Forest rode | サロン・プライベート空間 マッチング＆予約</title>
+  <title>Forest rode | サロン・プライベート空間 検索＆予約</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,8 +50,8 @@
       background-image: url('./hero-sauna.jpg');
       background-size: cover;
       background-position: center;
-      opacity: 0.10;
-      filter: grayscale(40%) contrast(108%) brightness(70%);
+      opacity: 0.12;
+      filter: grayscale(35%) contrast(108%) brightness(75%);
     }
     .watermark-overlay {
       position: fixed;
@@ -60,9 +60,9 @@
       pointer-events: none;
       background: linear-gradient(
         180deg,
-        rgba(20, 17, 15, 0.80) 0%,
-        rgba(20, 17, 15, 0.92) 50%,
-        rgba(14, 12, 10, 0.98) 100%
+        rgba(20, 17, 15, 0.78) 0%,
+        rgba(20, 17, 15, 0.90) 50%,
+        rgba(14, 12, 10, 0.97) 100%
       );
     }
     .glass-card {
@@ -77,6 +77,7 @@
 </head>
 <body class="min-h-screen relative antialiased selection:bg-base-terra/30 selection:text-base-charcoal">
 
+  <!-- 背景透かし -->
   <div class="watermark-bg" aria-hidden="true"></div>
   <div class="watermark-overlay" aria-hidden="true"></div>
 
@@ -105,23 +106,24 @@
             type="button"
             onclick="switchView('owner')"
             class="px-3.5 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-medium tracking-wider transition border border-base-border bg-base-surface text-base-charcoal hover:bg-base-sand">
-            サロン掲載・管理
+            オーナー管理
           </button>
         </div>
       </div>
     </header>
 
-    <!-- ==================== お客さま向け 検索・予約ビュー ==================== -->
+    <!-- ==================== ゲスト検索・予約ビュー ==================== -->
     <main id="view-guest" class="flex-1">
-      <section class="pt-12 pb-10 sm:pt-16 sm:pb-14 px-4 sm:px-6 text-center max-w-4xl mx-auto">
+      <!-- ヒーローエリア -->
+      <section class="pt-12 pb-10 sm:pt-16 sm:pb-12 px-4 sm:px-6 text-center max-w-4xl mx-auto">
         <p class="font-sans text-xs sm:text-sm tracking-[0.24em] uppercase text-base-terra mb-3">
-          COOL &amp; MODERN SALON CONNECTION
+          COOL &amp; MODERN SALON SPACE
         </p>
         <h1 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-base-charcoal leading-tight mb-4">
-          理想のサロン空間とつながる、<br class="sm:hidden" /> Forest rode
+          理想のサロン空間と、お客さまをつなぐ。
         </h1>
         <p class="text-xs sm:text-sm text-base-muted max-w-2xl mx-auto mb-8 leading-relaxed">
-          お客さまと掲載サロンをつなぐシンプルな予約プラットフォームです。お支払い金額の20%をシステム利用料として差し引きます。
+          Forest rode は、施術者・ゲストと掲載サロンをつなぐスペース予約サイトです。1時間料金を中心にお好みの条件で空間を検索・予約できます。
         </p>
 
         <!-- 検索バー -->
@@ -129,10 +131,10 @@
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
             <div class="sm:col-span-3 px-2 py-1 border-b sm:border-b-0 sm:border-r border-base-border">
               <label for="filter-area" class="block text-[10px] uppercase tracking-wider text-base-muted font-semibold">エリア</label>
-              <select id="filter-area" onchange="renderSalons()" class="w-full bg-transparent text-sm font-medium text-base-charcoal focus:outline-none mt-1">
+              <select id="filter-area" onchange="renderFacilities()" class="w-full bg-transparent text-sm font-medium text-base-charcoal focus:outline-none mt-1">
                 <option value="">すべてのエリア</option>
                 <option value="東京・銀座">東京・銀座</option>
-                <option value="東京・青山">東京・青山</option>
+                <option value="東京・表参道">東京・表参道</option>
                 <option value="東京・恵比寿">東京・恵比寿</option>
                 <option value="神奈川・横浜">神奈川・横浜</option>
               </select>
@@ -140,145 +142,6 @@
 
             <div class="sm:col-span-3 px-2 py-1 border-b sm:border-b-0 sm:border-r border-base-border">
               <label for="filter-genre" class="block text-[10px] uppercase tracking-wider text-base-muted font-semibold">ジャンル</label>
-              <select id="filter-genre" onchange="renderSalons()" class="w-full bg-transparent text-sm font-medium text-base-charcoal focus:outline-none mt-1">
+              <select id="filter-genre" onchange="renderFacilities()" class="w-full bg-transparent text-sm font-medium text-base-charcoal focus:outline-none mt-1">
                 <option value="">すべてのジャンル</option>
-                <option value="ヘア・美容室">ヘア・美容室</option>
-                <option value="ネイル・まつげ">ネイル・まつげ</option>
-                <option value="エステ・リラクゼーション">エステ・リラクゼーション</option>
-                <option value="整体・ボディケア">整体・ボディケア</option>
-              </select>
-            </div>
-
-            <div class="sm:col-span-3 px-2 py-1">
-              <label for="filter-date" class="block text-[10px] uppercase tracking-wider text-base-muted font-semibold">ご希望日</label>
-              <input id="filter-date" type="date" class="w-full bg-transparent text-sm font-medium text-base-charcoal focus:outline-none mt-1 [color-scheme:dark]" />
-            </div>
-
-            <div class="sm:col-span-3">
-              <button
-                type="button"
-                onclick="renderSalons()"
-                class="w-full py-2.5 px-4 rounded-lg bg-base-terra hover:bg-base-terraDark text-base-sageDark font-semibold text-sm tracking-wider transition shadow-sm">
-                サロンを探す
-              </button>
-            </div>
-          </div>
-
-          <!-- 検索用 設備ボタン -->
-          <div class="mt-3 pt-3 border-t border-base-border/80">
-            <span class="block text-[10px] uppercase tracking-wider text-base-muted font-semibold mb-2">設備で絞り込む</span>
-            <div id="filter-equipment-buttons" class="flex flex-wrap gap-1.5"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- サロン一覧 -->
-      <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
-        <div class="flex items-center justify-between mb-6">
-          <div class="flex items-center gap-2.5">
-            <span class="w-1.5 h-5 bg-base-terra rounded-full"></span>
-            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-base-charcoal">
-              掲載サロン一覧
-            </h2>
-          </div>
-          <span id="salon-count" class="text-xs sm:text-sm text-base-muted"></span>
-        </div>
-
-        <div id="salon-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
-      </section>
-    </main>
-
-    <!-- ==================== サロン掲載・管理ビュー ==================== -->
-    <main id="view-owner" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-base-border mb-8">
-        <div>
-          <span class="text-xs tracking-[0.2em] uppercase text-base-terra font-semibold">SALON OWNER CONSOLE</span>
-          <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-base-charcoal mt-1">
-            掲載管理・料金＆手数料（20%）計算・AI文面作成
-          </h1>
-        </div>
-        <button
-          type="button"
-          onclick="switchView('guest')"
-          class="self-start sm:self-auto px-4 py-2 rounded-md border border-base-border bg-base-surface text-xs sm:text-sm font-medium text-base-charcoal hover:bg-base-sand transition">
-          ← ゲスト画面へ戻る
-        </button>
-      </div>
-
-      <!-- 掲載プラン案内（初月無料 / 2ヶ月目から3,300円 / 手数料20%） -->
-      <div class="glass-card border border-base-border rounded-xl p-5 mb-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="p-4 rounded-lg bg-base-bg/90 border border-base-border">
-          <p class="text-[11px] uppercase tracking-wider text-base-terra font-semibold">INITIAL MONTH</p>
-          <p class="font-serif text-xl font-bold text-base-charcoal mt-1">最初の1ヶ月：無料</p>
-          <p class="text-xs text-base-muted mt-1">掲載開始から初月は掲載料0円でスタートできます。</p>
-        </div>
-        <div class="p-4 rounded-lg bg-base-bg/90 border border-base-border">
-          <p class="text-[11px] uppercase tracking-wider text-base-terra font-semibold">FROM MONTH 2</p>
-          <p class="font-serif text-xl font-bold text-base-charcoal mt-1">2ヶ月目〜：¥3,300 / 月</p>
-          <p class="text-xs text-base-muted mt-1">2ヶ月目以降は月額3,300円の掲載料がかかります。</p>
-        </div>
-        <div class="p-4 rounded-lg bg-base-bg/90 border border-base-border">
-          <p class="text-[11px] uppercase tracking-wider text-base-terra font-semibold">PLATFORM FEE</p>
-          <p class="font-serif text-xl font-bold text-base-charcoal mt-1">お支払い額の 20%</p>
-          <p class="text-xs text-base-muted mt-1">お客さまのお支払い金額から20%を差し引きます。</p>
-        </div>
-      </div>
-
-      <!-- 収益＆掲載料シミュレーター -->
-      <div class="glass-card border border-base-border rounded-xl p-6 mb-8">
-        <h2 class="font-serif text-xl font-semibold text-base-charcoal mb-4">
-          月間売上・手数料（20%）・掲載料シミュレーター
-        </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-5">
-          <div>
-            <label for="sim-price" class="block text-xs text-base-muted mb-1">1件あたり平均単価（円）</label>
-            <input id="sim-price" type="number" value="8000" min="0" oninput="calcSim()" class="w-full px-3 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal text-sm" />
-          </div>
-          <div>
-            <label for="sim-count" class="block text-xs text-base-muted mb-1">月間予約件数（件）</label>
-            <input id="sim-count" type="number" value="30" min="0" oninput="calcSim()" class="w-full px-3 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal text-sm" />
-          </div>
-          <div>
-            <label for="sim-month" class="block text-xs text-base-muted mb-1">掲載経過月</label>
-            <select id="sim-month" onchange="calcSim()" class="w-full px-3 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal text-sm">
-              <option value="free">1ヶ月目（掲載料 無料）</option>
-              <option value="paid" selected>2ヶ月目以降（掲載料 ¥3,300）</option>
-            </select>
-          </div>
-          <div class="flex flex-col justify-end">
-            <div class="p-3 rounded-lg bg-base-sand border border-base-border">
-              <span class="text-[11px] text-base-muted block">お客さま支払合計</span>
-              <span id="sim-gross" class="font-serif text-lg font-bold text-base-charcoal">¥240,000</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="p-4 rounded-lg bg-base-bg/90 border border-base-border">
-            <span class="text-xs text-base-muted block">サイト手数料（20%差し引き）</span>
-            <span id="sim-fee" class="font-serif text-xl font-bold text-base-terra">¥48,000</span>
-          </div>
-          <div class="p-4 rounded-lg bg-base-bg/90 border border-base-border">
-            <span class="text-xs text-base-muted block">掲載料（初月¥0 / 2ヶ月目〜¥3,300）</span>
-            <span id="sim-listing-fee" class="font-serif text-xl font-bold text-base-charcoal">¥3,300</span>
-          </div>
-          <div class="p-4 rounded-lg bg-base-sand border border-base-terra/40">
-            <span class="text-xs text-base-charcoal block font-medium">サロン側 差引目安額</span>
-            <span id="sim-net" class="font-serif text-xl font-bold text-base-terra">¥188,700</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 新規サロン登録 ＋ サロン向けAI文章ひな形 -->
-      <div class="glass-card border border-base-border rounded-xl p-6 mb-8">
-        <h2 class="font-serif text-xl font-semibold text-base-charcoal mb-4">
-          新規サロンの掲載登録＆AI紹介文ひな形生成
-        </h2>
-        <form onsubmit="addSalon(event)" class="space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="new-name" class="block text-xs font-medium text-base-charcoal mb-1">サロン名 *</label>
-              <input id="new-name" required type="text" placeholder="例：Forest rode AOYAMA" class="w-full px-3.5 py-2 rounded-md border border-base-border bg-base-bg text-base-charcoal placeholder:text-base-muted text-sm" />
-            </div>
-            <div>
-              <label for="new-area" class
+                <option value="ヘア・美容室">

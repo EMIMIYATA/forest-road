@@ -368,7 +368,31 @@
 
     @media (min-width: 720px) {
       .pr-section {
-        grid-template-columns: 2
+        grid-template-columns: 220px 1fr;
+      }
+      .pr-media {
+        height: 156px;
+        max-height: 156px;
+      }
+    }
+
+    .pr-media {
+      position: relative;
+      height: 150px;
+      max-height: 160px;
+      background: #141a14;
+      overflow: hidden;
+    }
+
+    .pr-media img {
+      width: 100%;
+      height: 100%;
+      max-height: 160px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.03) saturate(0.94) brightness(0.9);
+    }
+
   <!-- オーナー管理モーダル -->
   <div class="modal-backdrop" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
     <div class="modal">

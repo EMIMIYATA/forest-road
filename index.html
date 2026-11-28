@@ -1,511 +1,116 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Forest rode | SAUNA &amp; ENZYME BATH</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-image: url("https://raw.githubusercontent.com/EMIMIYATA/forest-road/main/%E7%B7%91%20%E7%99%92%E3%81%97%20%E6%A3%AE%E6%9E%97%20%E5%AE%89%E7%9C%A0%20%E3%83%92%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF%E3%82%99%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B7%E3%82%99%E3%83%83%E3%82%AF%20YouTube%20%E3%82%B5%E3%83%A0%E3%83%8D%E3%82%A4%E3%83%AB.png");
-      --bg-main: #120e0b;
-      --bg-overlay: rgba(18, 14, 11, 0.78);
-      --bg-card: rgba(27, 20, 16, 0.9);
-      --bg-modal: #221914;
-      --border: rgba(216, 195, 174, 0.2);
-      --border-strong: rgba(216, 195, 174, 0.38);
-      --text-main: #f6efe8;
-      --text-sub: #d2c2b2;
-      --accent: #d8c3ae;
-      --accent-text: #16100c;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: var(--bg-main);
-      background-image:
-        linear-gradient(to bottom, rgba(18, 14, 11, 0.42), rgba(18, 14, 11, 0.62)),
-        var(--bg-image);
-      background-size: cover;
-      background-position: center center;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
-      color: var(--text-main);
-      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 24px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(18, 14, 11, 0.86);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .brand {
-      font-family: "Cormorant Garamond", "Shippori Mincho", serif;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      font-size: 1.45rem;
-      line-height: 1.15;
-    }
-
-    .brand small {
-      display: block;
-      font-family: "Noto Sans JP", sans-serif;
-      font-size: 0.62rem;
-      font-weight: 500;
-      color: var(--text-sub);
-      letter-spacing: 0.2em;
-      margin-top: 3px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    button, .btn-link {
-      cursor: pointer;
-      border-radius: 6px;
-      padding: 10px 16px;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      white-space: nowrap;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-    }
-
-    button:hover, .btn-link:hover { opacity: 0.9; }
-
-    .btn-light {
-      background: var(--accent);
-      border: 1px solid var(--accent);
-      color: var(--accent-text);
-      font-weight: 600;
-    }
-
-    .btn-dark {
-      background: rgba(27, 20, 16, 0.72);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-    }
-
-    .btn-dark:hover {
-      background: rgba(216, 195, 174, 0.14);
-    }
-
-    .btn-ai {
-      background: rgba(216, 195, 174, 0.14);
-      border: 1px solid var(--border-strong);
-      color: var(--accent);
-      font-weight: 600;
-      padding: 7px 12px;
-      font-size: 0.76rem;
-    }
-
-    main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 44px 20px 84px;
-    }
-
-    .hero-copy {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 32px;
-      padding: 20px 16px;
-      border-radius: 12px;
-      background: rgba(18, 14, 11, 0.45);
-      backdrop-filter: blur(4px);
-    }
-
-    .hero-eyebrow {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 0.85rem;
-      letter-spacing: 0.24em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .hero-title {
-      font-family: "Shippori Mincho", serif;
-      font-weight: 500;
-      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
-      line-height: 1.45;
-      letter-spacing: 0.06em;
-      margin: 0 0 12px;
-    }
-
-    .hero-desc {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-sub);
-    }
-
-    .search-box {
-      background: var(--bg-card);
+    /* ★ PR（美容液宣伝）セクション用スタイル（コンパクト版） */
+    .pr-section {
+      margin-top: 36px;
+      background: rgba(27, 20, 16, 0.9);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 22px;
+      overflow: hidden;
       backdrop-filter: blur(8px);
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
     }
 
     @media (min-width: 720px) {
-      .search-box {
-        grid-template-columns: 1fr 1fr auto;
-        align-items: end;
-        padding: 24px 26px;
+      .pr-section {
+        grid-template-columns: 220px 1fr;
       }
     }
 
-    label {
-      display: block;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      color: var(--text-sub);
-      margin-bottom: 8px;
-    }
-
-    select, input, textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: rgba(18, 14, 11, 0.88);
-      color: var(--text-main);
-      font-size: 0.92rem;
-      font-family: inherit;
-    }
-
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .search-btn {
-      height: 44px;
-      padding: 0 24px;
-    }
-
-    .facilities-grid {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      backdrop-filter: blur(8px);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-gallery {
+    .pr-media {
       position: relative;
-      background: var(--bg-main);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .card-img {
-      width: 100%;
-      height: 184px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-thumbs {
-      display: flex;
-      gap: 6px;
-      padding: 8px 12px;
-      overflow-x: auto;
-      background: rgba(18, 14, 11, 0.82);
-      border-top: 1px solid var(--border);
-    }
-
-    .card-thumb-btn {
-      padding: 0;
-      border-radius: 4px;
-      border: 1px solid var(--border);
+      height: 150px;
+      background: #141a14;
       overflow: hidden;
-      width: 44px;
-      height: 32px;
-      flex: 0 0 auto;
-      background: var(--bg-card);
-      opacity: 0.65;
     }
 
-    .card-thumb-btn.is-active {
-      border-color: var(--accent);
-      opacity: 1;
+    @media (min-width: 720px) {
+      .pr-media {
+        height: 100%;
+        min-height: 156px;
+      }
     }
 
-    .card-thumb-btn img {
+    .pr-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(20, 34, 24, 0.28),
+        rgba(18, 14, 11, 0.42)
+      );
+      pointer-events: none;
+    }
+
+    .pr-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      filter: contrast(1.03) saturate(0.94) brightness(0.9);
     }
 
-    .card-body {
-      padding: 20px 22px 22px;
+    .pr-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      background: rgba(18, 14, 11, 0.86);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .pr-content {
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .card-genre {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
+    .pr-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
       color: var(--accent);
       margin: 0;
     }
 
-    .card-title {
+    .pr-title {
       font-family: "Shippori Mincho", serif;
       font-weight: 500;
+      font-size: 1.02rem;
+      line-height: 1.45;
       margin: 0;
-      font-size: 1.12rem;
-      letter-spacing: 0.04em;
+      color: var(--text-main);
     }
 
-    .meta {
-      color: var(--text-sub);
+    .pr-text {
       font-size: 0.8rem;
+      color: var(--text-sub);
+      line-height: 1.6;
       margin: 0;
     }
 
-    .price {
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 600;
-      font-size: 1.25rem;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin: 4px 0 2px;
-    }
-
-    .price span {
-      font-family: "Noto Sans JP", sans-serif;
-      font-size: 0.76rem;
-      font-weight: 400;
-      color: var(--text-sub);
-    }
-
-    .card-desc {
-      font-size: 0.86rem;
-      color: var(--text-sub);
-      line-height: 1.65;
-      margin: 4px 0 0;
-    }
-
-        <!-- ★ここから PR（LUPUNA 美容液宣伝）セクション -->
-    <aside class="pr-section" aria-label="PR LUPUNA オーガニックスキンケア">
-      <div class="pr-media">
-        <span class="pr-badge">PR / FOREST BEAUTY</span>
-        <img
-          src="https://raw.githubusercontent.com/EMIMIYATA/forest-road/main/lupuna-forest.png"
-          alt="LUPUNA（ルプナ）LU LOTION ＆ LUSERUM"
-        />
-      </div>
-      <div class="pr-content">
-        <p class="pr-eyebrow">LUPUNA ORGANIC SKIN CARE — PR</p>
-        <h2 class="pr-title">探していたのは、本当の魅力と私の力。<br />温浴後の素肌をいたわるオーガニック美容液「LUPUNA」</h2>
-        <p class="pr-text">
-          サウナや酵素風呂でしっかり汗をかいたあとの素肌へ。
-          天然由来のやさしいうるおいで満たす「LU LOTION（化粧水）」と「LUSERUM（美容液）」が、
-          ととのい後のデリケートな肌をみずみずしく整えます。
-        </p>
-        <div class="pr-footer">
-          <span class="pr-price-note">LU LOTION / LUSERUM ラインナップ</span>
-          <a
-            href="https://example.com"
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            class="btn-link btn-light"
-          >
-            READ MORE
-          </a>
-        </div>
-      </div>
-    </aside>
-    <!-- ★ここまで PR セクション -->
-
-    /* オーナー管理モーダル */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.76);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.is-open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 540px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--bg-modal);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 24px;
-    }
-
-    .modal-header {
+    .pr-footer {
+      margin-top: 4px;
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 18px;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .form-group { margin-bottom: 14px; }
-    .msg { margin-top: 12px; font-size: 0.85rem; color: var(--accent); }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="brand">
-      Forest rode
-      <small>SAUNA &amp; ENZYME BATH</small>
-    </div>
-    <div class="header-actions">
-      <button type="button" id="searchTopBtn" class="btn-light">SEARCH</button>
-      <button type="button" id="ownerManageBtn" class="btn-dark">オーナー管理</button>
-    </div>
-  </header>
+    .pr-price-note {
+      font-size: 0.76rem;
+      color: var(--accent);
+    }
 
-  <main>
-    <div class="hero-copy">
-      <div class="hero-eyebrow">PRIVATE SAUNA &amp; ENZYME BATH</div>
-      <h1 class="hero-title">サウナ・酵素風呂の<br />上質な温浴空間を探す</h1>
-      <p class="hero-desc">静けさと温もりに包まれるプライベートサウナ・酵素風呂施設をエリアやジャンルから検索できます。</p>
-    </div>
-
-    <section class="search-box" id="searchSection">
-      <div>
-        <label for="areaSelect">エリア</label>
-        <select id="areaSelect">
-          <option value="">すべてのエリア</option>
-          <option value="東京・渋谷/表参道">東京・渋谷/表参道</option>
-          <option value="東京・新宿/代々木">東京・新宿/代々木</option>
-          <option value="東京・銀座/有楽町">東京・銀座/有楽町</option>
-          <option value="大阪・梅田/心斎橋">大阪・梅田/心斎橋</option>
-        </select>
-      </div>
-      <div>
-        <label for="genreSelect">ジャンル</label>
-        <select id="genreSelect">
-          <option value="">すべてのジャンル</option>
-        </select>
-      </div>
-      <button type="button" id="runSearchBtn" class="btn-light search-btn">条件で探す</button>
-    </section>
-
-    <section class="facilities-grid" id="facilitiesList"></section>
-
-        <!-- ★ここから PR（LUPUNA 美容液宣伝）セクション -->
-    <aside class="pr-section" aria-label="PR LUPUNA オーガニックスキンケア">
-      <div class="pr-media">
-        <span class="pr-badge">PR / ORGANIC SKIN CARE</span>
-        <img
-          src="https://raw.githubusercontent.com/EMIMIYATA/forest-road/main/lupuna-pr.jpg"
-          alt="LUPUNA（ルプナ）LU SERUM ＆ LU LOTION"
-        />
-      </div>
-      <div class="pr-content">
-        <p class="pr-eyebrow">LUPUNA ORGANIC SKIN CARE — PR</p>
-        <h2 class="pr-title">探していたのは、本当の魅力と私の力。<br />温浴後の素肌をいたわるオーガニック美容液「LUPUNA」</h2>
-        <p class="pr-text">
-          サウナや酵素風呂でしっかり汗をかいたあとの素肌へ。
-          天然由来のやさしいうるおいで満たす「LU SERUM（美容液）」と「LU LOTION（化粧水）」が、
-          ととのい後のデリケートな肌をみずみずしく整えます。
-        </p>
-        <div class="pr-footer">
-          <span class="pr-price-note">LU SERUM / LU LOTION ラインナップ</span>
-          <a
-            href="https://example.com"
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            class="btn-link btn-light"
-          >
-            READ MORE
-          </a>
-        </div>
-      </div>
-    </aside>
-    <!-- ★ここまで PR セクション -->
-
-  </main>
-
-  <!-- オーナー管理モーダル -->
-  <div class="modal-backdrop" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <h2 id="ownerModalTitle" class="card-title" style="font-size:1.15rem;">オーナー管理</h2>
-        <button type="button" id="closeOwnerModalBtn" class="btn-dark">閉じる</button>
-      </div>
-
-      <div class="form-group">
-        <label for="ownerPasscodeInput">オーナーパスコード</label>
-        <input type="password" id="ownerPasscodeInput" placeholder="設定した OWNER_PASSCODE を入力" />
-      </div>
-
-      <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
-
-      <form id="facilityForm">
-        <h3 class="card-title" style="margin:0 0 12px;font-size:1rem;">温浴施設・プライベートルーム新規登録</h3>
-        <div class="form-group">
-          <label for="facName">施設名</label>
-          <input type="text" id="facName" required placeholder="例：Forest Room 表参道" />
-        </div>
-        <div class="form-group">
-          <label for="facArea">エリア</label>
-          <input type="text" id="facArea" required placeholder="例：東京・渋谷/表参道" />
-        </div>
-        <div class="form-group">
-          <label for="facGenre">ジャンル</label>
-          <select id="facGenre"></select>
-        </div>
-        <div class="form-group">
-          <label for="facPrice">料金（円 / 1時間料金・予約時20%手数料）</label>
-          <input type="number" id="facPrice" min="100" step="100" required placeholder="5000" />
-        </div>
-        <div class="form-group">
-          <label for="facPhotoFile">施設写真（複数選択可・最大6枚・自動縮小）</label>
-          <input type="file" id="facPhotoFile" accept="image/*" multiple />
-          <div class="form-group" style="margin-top:8px;margin-bottom:0;">
-            <label for="facPhotoUrls" style="font-size:0.7rem;">または画像URLを複数入力（1行に1つ、またはカンマ区切り）</label>
-            <textarea id="facPhotoUrls" rows="2" placeholder="https://example.com/1.jpg&#10;https://example.com/2.jpg"></textarea>
-          </div>
-          <div class="photo-preview-grid" id="photoPreviewGrid"></div>
-        </div>
-        <div class="form-group">
-          
+    .pr-section .btn-link {
+      padding: 7px 13px;
+      font-size: 0.76rem;
+    }

@@ -686,7 +686,58 @@
         <label for="areaSelect">エリア</label>
         <select id="areaSelect">
           <option value="">すべてのエリア</option>
-          <option value="東京・渋谷/表参道">東京
+          <option value="東京・渋谷/表参道">東京・渋谷/表参道</option>
+          <option value="東京・新宿">東京・新宿</option>
+          <option value="東京・銀座">東京・銀座</option>
+          <option value="千葉・市川">千葉・市川</option>
+          <option value="神奈川・横浜">神奈川・横浜</option>
+          <option value="大阪・梅田">大阪・梅田</option>
+        </select>
+      </div>
+      <div>
+        <label for="genreSelect">ジャンル</label>
+        <select id="genreSelect"><option value="">すべてのジャンル</option></select>
+      </div>
+      <button type="button" id="runSearchBtn" class="btn-light search-btn">検索する</button>
+    </section>
+
+    <section class="facilities-grid" id="facilitiesList"></section>
+
+    <!-- PR -->
+    <a class="pr-section" href="https://forest-road.emikurekura.workers.dev/" target="_blank" rel="noopener sponsored">
+      <div class="pr-media">
+        <span class="pr-badge">PR</span>
+        <img src="https://raw.githubusercontent.com/EMIMIYATA/forest-road/main/%E7%B7%91%20%E7%99%92%E3%81%97%20%E6%A3%AE%E6%9E%97%20%E5%AE%89%E7%9C%A0%20%E3%83%92%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF%E3%82%99%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B7%E3%82%99%E3%83%83%E3%82%AF%20YouTube%20%E3%82%B5%E3%83%A0%E3%83%8D%E3%82%A4%E3%83%AB.png" alt="PR" />
+      </div>
+      <div class="pr-content">
+        <p class="pr-eyebrow">SPONSORED</p>
+        <h2 class="pr-title">森の静けさに包まれる、ととのいの時間</h2>
+        <p class="pr-text">ここに広告・おすすめ施設の紹介文が入ります。リンク先とテキストは後から変更できます。</p>
+        <div class="pr-footer">
+          <span class="pr-price-note">詳しく見る ›</span>
+        </div>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    <div class="brand" style="font-size:1.1rem;">FOREST RODE</div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn" class="footer-link-btn">利用規約</button>
+      <button type="button" id="openCancelBtn" class="footer-link-btn">キャンセルポリシー</button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="policyModalTitle" class="card-title" style="font-size:1.15rem;"></h2>
+        <button type="button" id="closePolicyModalBtn" class="btn-dark">閉じる</button>
+      </div>
+      <div class="policy-body" id="policyModalBody"></div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
     <div class="modal">
       <div class="modal-header">

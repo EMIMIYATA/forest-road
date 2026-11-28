@@ -207,12 +207,50 @@
       flex-direction: column;
     }
 
-    .card-img {
-      width: 100%;
-      height: 176px;
-      object-fit: cover;
+    .card-gallery {
+      position: relative;
       background: var(--bg-main);
       border-bottom: 1px solid var(--border);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 184px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-thumbs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      overflow-x: auto;
+      background: rgba(18, 14, 11, 0.78);
+      border-top: 1px solid var(--border);
+    }
+
+    .card-thumb-btn {
+      padding: 0;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      width: 44px;
+      height: 32px;
+      flex: 0 0 auto;
+      background: var(--bg-card);
+      opacity: 0.65;
+    }
+
+    .card-thumb-btn.is-active {
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
+    .card-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .card-body {
@@ -266,21 +304,44 @@
       margin: 4px 0 0;
     }
 
-    .photo-preview-wrap {
+    .photo-preview-grid {
       margin-top: 10px;
       display: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
     }
 
-    .photo-preview-wrap.is-visible {
+    .photo-preview-grid.is-visible {
+      display: grid;
+    }
+
+    .photo-preview-item {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      background: var(--bg-main);
+    }
+
+    .photo-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
-    .photo-preview {
-      width: 100%;
-      max-height: 160px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid var(--border);
+    .remove-photo-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      line-height: 1.3;
+      border-radius: 4px;
+      background: rgba(18, 14, 11, 0.88);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
     }
 
     .desc-header {
@@ -407,15 +468,13 @@
           <input type="number" id="facPrice" min="100" step="100" required placeholder="5000" />
         </div>
         <div class="form-group">
-          <label for="facPhotoFile">施設写真（画像ファイルを選択・自動縮小）</label>
-          <input type="file" id="facPhotoFile" accept="image/*" />
+          <label for="facPhotoFile">施設写真（複数選択可・最大6枚・自動縮小）</label>
+          <input type="file" id="facPhotoFile" accept="image/*" multiple />
           <div class="form-group" style="margin-top:8px;margin-bottom:0;">
-            <label for="facPhotoUrl" style="font-size:0.7rem;">または画像URLを入力</label>
-            <input type="url" id="facPhotoUrl" placeholder="https://..." />
+            <label for="facPhotoUrls" style="font-size:0.7rem;">または画像URLを複数入力（1行に1つ、またはカンマ区切り）</label>
+            <textarea id="facPhotoUrls" rows="2" placeholder="https://example.com/1.jpg&#10;https://example.com/2.jpg"></textarea>
           </div>
-          <div class="photo-preview-wrap" id="photoPreviewWrap">
-            <img id="photoPreviewImg" class="photo-preview" alt="選択した施設写真のプレビュー" />
-          </div>
+          <div class="photo-preview-grid" id="photoPreviewGrid"></div>
         </div>
         <div class="form-group">
           <div class="desc-header">
@@ -432,6 +491,7 @@
 
   <script>
     const API_BASE = ""; // 同じ Worker から配信する場合は空文字、別オリジンなら Worker の URL を指定
+    const MAX_PHOTOS = 6;
 
     const DEFAULT_GENRES = [
       "個室サウナ",
@@ -455,278 +515,5 @@
     const facilityForm = document.getElementById("facilityForm");
     const ownerMsg = document.getElementById("ownerMsg");
     const facPhotoFile = document.getElementById("facPhotoFile");
-    const facPhotoUrl = document.getElementById("facPhotoUrl");
-    const photoPreviewWrap = document.getElementById("photoPreviewWrap");
-    const photoPreviewImg = document.getElementById("photoPreviewImg");
-    const generateAiDescBtn = document.getElementById("generateAiDescBtn");
-
-    let uploadedPhotoDataUrl = "";
-
-    function updatePhotoPreview(src) {
-      const trimmed = String(src || "").trim();
-      if (!trimmed) {
-        photoPreviewImg.removeAttribute("src");
-        photoPreviewWrap.classList.remove("is-visible");
-        return;
-      }
-      photoPreviewImg.src = trimmed;
-      photoPreviewWrap.classList.add("is-visible");
-    }
-
-    function compressImageToDataUrl(file, maxWidth = 900, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("画像ファイルの読み込みに失敗しました"));
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = () => reject(new Error("画像を認識できませんでした"));
-          img.onload = () => {
-            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    facPhotoFile.addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) {
-        uploadedPhotoDataUrl = "";
-        updatePhotoPreview(facPhotoUrl.value);
-        return;
-      }
-      try {
-        ownerMsg.textContent = "写真を処理中...";
-        uploadedPhotoDataUrl = await compressImageToDataUrl(file);
-        facPhotoUrl.value = "";
-        updatePhotoPreview(uploadedPhotoDataUrl);
-        ownerMsg.textContent = "写真を反映しました。";
-      } catch (err) {
-        uploadedPhotoDataUrl = "";
-        ownerMsg.textContent = err.message;
-      }
-    });
-
-    facPhotoUrl.addEventListener("input", () => {
-      if (facPhotoUrl.value.trim()) {
-        uploadedPhotoDataUrl = "";
-        facPhotoFile.value = "";
-        updatePhotoPreview(facPhotoUrl.value.trim());
-      } else if (!uploadedPhotoDataUrl) {
-        updatePhotoPreview("");
-      }
-    });
-
-    function buildAiDescription({ name, area, genre, price, hasPhoto, currentNote }) {
-      const cleanName = name || "当施設";
-      const cleanArea = area ? `${area}エリアに佇む、` : "";
-      const cleanGenre = genre || "温浴空間";
-      const cleanPrice = price ? `（1時間あたり¥${Number(price).toLocaleString()}）` : "";
-
-      let genreFocus = "静寂に包まれた上質な空間で、心身を深く解きほぐす特別なひとときをお過ごしいただけます。";
-      if (cleanGenre.includes("酵素風呂")) {
-        genreFocus = "自然発酵の豊かなぬくもりと木の香りに包まれ、体の芯からじんわりと温まる贅沢な酵素浴をご体感いただけます。";
-      } else if (cleanGenre.includes("サウナ")) {
-        genreFocus = "周囲を気にせず集中できるプライベート空間で、心地よい熱とクールダウン、深いととのいの時間を味わえます。";
-      } else if (cleanGenre.includes("よもぎ") || cleanGenre.includes("スチーム")) {
-        genreFocus = "やさしい蒸気と botanical な香りに包まれ、日常の疲れを穏やかに手放す温熱ケアをお楽しみいただけます。";
-      }
-
-      const photoLine = hasPhoto ? "写真でも伝わる落ち着いた内装と静けさを大切にし、" : "";
-      const noteLine = currentNote ? `特徴として${currentNote}。` : "";
-
-      return `${cleanArea}${cleanName}（${cleanGenre}）${cleanPrice}のご案内です。${photoLine}${genreFocus}${noteLine}日常を離れた上質な温浴体験をぜひご堪能ください。`;
-    }
-
-    generateAiDescBtn.addEventListener("click", () => {
-      const name = document.getElementById("facName").value.trim();
-      const area = document.getElementById("facArea").value.trim();
-      const genre = facGenreSelect.value;
-      const price = document.getElementById("facPrice").value;
-      const hasPhoto = Boolean(uploadedPhotoDataUrl || facPhotoUrl.value.trim());
-      const existing = document.getElementById("facDesc").value.trim();
-      const currentNote = existing.includes("のご案内です。") ? "" : existing;
-
-      document.getElementById("facDesc").value = buildAiDescription({
-        name,
-        area,
-        genre,
-        price,
-        hasPhoto,
-        currentNote,
-      });
-      ownerMsg.textContent = "AIで紹介文を作成しました。必要に応じて調整してください。";
-    });
-
-    function populateGenres(extraGenres = []) {
-      const merged = Array.from(new Set([...DEFAULT_GENRES, ...extraGenres].filter(Boolean)));
-      const currentSearchVal = genreSelect.value;
-
-      genreSelect.innerHTML = `<option value="">すべてのジャンル</option>` +
-        merged.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
-
-      if (currentSearchVal) {
-        genreSelect.value = currentSearchVal;
-      }
-
-      facGenreSelect.innerHTML = merged
-        .map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`)
-        .join("");
-    }
-
-    function openOwnerModal() {
-      const savedCode = sessionStorage.getItem("forest_rode_owner_code") || "";
-      if (savedCode && !ownerPasscodeInput.value) {
-        ownerPasscodeInput.value = savedCode;
-      }
-      ownerMsg.textContent = "";
-      ownerModal.classList.add("is-open");
-    }
-
-    function closeOwnerModal() {
-      ownerModal.classList.remove("is-open");
-    }
-
-    ownerManageBtn.addEventListener("click", openOwnerModal);
-    closeOwnerModalBtn.addEventListener("click", closeOwnerModal);
-
-    ownerModal.addEventListener("click", (e) => {
-      if (e.target === ownerModal) {
-        closeOwnerModal();
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && ownerModal.classList.contains("is-open")) {
-        closeOwnerModal();
-      }
-    });
-
-    searchTopBtn.addEventListener("click", () => {
-      document.getElementById("searchSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    runSearchBtn.addEventListener("click", () => {
-      loadFacilities({
-        area: areaSelect.value,
-        genre: genreSelect.value,
-      });
-    });
-
-    facilityForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const code = ownerPasscodeInput.value.trim();
-      if (code) {
-        sessionStorage.setItem("forest_rode_owner_code", code);
-      }
-
-      const imageUrl = uploadedPhotoDataUrl || facPhotoUrl.value.trim();
-      const payload = {
-        name: document.getElementById("facName").value.trim(),
-        area: document.getElementById("facArea").value.trim(),
-        genre: facGenreSelect.value,
-        unit: "1時間料金",
-        price: Number(document.getElementById("facPrice").value || 0),
-        imageUrl,
-        description: document.getElementById("facDesc").value.trim(),
-      };
-
-      try {
-        const res = await fetch(`${API_BASE}/api/facilities`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(code ? { "X-Owner-Passcode": code } : {}),
-          },
-          body: JSON.stringify(payload),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          ownerMsg.textContent = data.error || "登録に失敗しました（パスコードを確認してください）";
-          return;
-        }
-        ownerMsg.textContent = "登録しました！一覧を更新します。";
-        facilityForm.reset();
-        uploadedPhotoDataUrl = "";
-        updatePhotoPreview("");
-        await loadFacilities();
-      } catch (err) {
-        ownerMsg.textContent = `通信エラー: ${err.message}`;
-      }
-    });
-
-    async function loadFacilities(filters = {}) {
-      const params = new URLSearchParams();
-      if (filters.area) params.set("area", filters.area);
-      if (filters.genre) params.set("genre", filters.genre);
-
-      try {
-        const queryStr = params.toString() ? `?${params.toString()}` : "";
-        const res = await fetch(`${API_BASE}/api/facilities${queryStr}`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const items = Array.isArray(data.facilities) ? data.facilities : [];
-
-        const dbGenres = items.map((item) => item.genre);
-        populateGenres(dbGenres);
-        renderFacilities(items);
-      } catch (err) {
-        facilitiesList.innerHTML = `<p class="meta">施設一覧の取得に失敗しました: ${escapeHtml(err.message)}</p>`;
-      }
-    }
-
-    function getSafeImageUrl(url) {
-      const trimmed = String(url || "").trim();
-      if (!trimmed) return "";
-      if (trimmed.startsWith("data:image/") || trimmed.startsWith("https://") || trimmed.startsWith("http://") || trimmed.startsWith("/")) {
-        return trimmed;
-      }
-      return "";
-    }
-
-    function renderFacilities(items) {
-      if (!items.length) {
-        facilitiesList.innerHTML = `<p class="meta">該当する温浴施設・プライベートルームはまだありません。</p>`;
-        return;
-      }
-      facilitiesList.innerHTML = items
-        .map((item) => {
-          const safeImg = getSafeImageUrl(item.imageUrl || item.image_url || item.photoUrl || "");
-          return `
-          <article class="card">
-            ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.name)}" class="card-img" />` : ""}
-            <div class="card-body">
-              <p class="card-genre">${escapeHtml(item.genre)}</p>
-              <h3 class="card-title">${escapeHtml(item.name)}</h3>
-              <p class="meta">${escapeHtml(item.area)}</p>
-              <p class="price">¥${Number(item.price || 0).toLocaleString()} <span>/ ${escapeHtml(item.unit || "1時間料金")}</span></p>
-              <p class="card-desc">${escapeHtml(item.description || "")}</p>
-            </div>
-          </article>
-        `;
-        })
-        .join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    // 初期表示
-    populateGenres();
-    loadFacilities();
-  </script>
-</body>
-</html>
+    const facPhotoUrls = document.getElementById("facPhotoUrls");
+    const photoPreviewGrid = document.getElementById("

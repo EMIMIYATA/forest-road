@@ -3,141 +3,259 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Forest rode | SALON & SPACE MATCHING</title>
+  <title>Forest rode | SAUNA &amp; ENZYME BATH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #140f0c;
-      --bg-card: #1e1612;
-      --bg-modal: #241a15;
-      --border: #3d2c23;
-      --text-main: #f5ede6;
-      --text-sub: #c7b6a8;
+      --bg-main: #120e0b;
+      --bg-card: #1b1410;
+      --bg-modal: #221914;
+      --border: rgba(216, 195, 174, 0.18);
+      --border-strong: rgba(216, 195, 174, 0.36);
+      --text-main: #f6efe8;
+      --text-sub: #c6b5a5;
       --accent: #d8c3ae;
-      --accent-text: #19120e;
+      --accent-text: #16100c;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: var(--bg-main);
+      background:
+        radial-gradient(circle at top center, rgba(216, 195, 174, 0.06), transparent 55%),
+        var(--bg-main);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-luxury {
+      font-family: "Cormorant Garamond", "Shippori Mincho", serif;
     }
 
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 16px 20px;
+      gap: 16px;
+      padding: 18px 24px;
       border-bottom: 1px solid var(--border);
-      background: rgba(20, 15, 12, 0.95);
+      background: rgba(18, 14, 11, 0.92);
+      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
       z-index: 20;
     }
 
     .brand {
-      font-weight: 700;
+      font-family: "Cormorant Garamond", "Shippori Mincho", serif;
+      font-weight: 600;
       letter-spacing: 0.08em;
-      font-size: 1.1rem;
+      font-size: 1.45rem;
+      line-height: 1.15;
     }
 
     .brand small {
       display: block;
-      font-size: 0.65rem;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
       color: var(--text-sub);
-      letter-spacing: 0.14em;
+      letter-spacing: 0.2em;
+      margin-top: 3px;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     button {
       cursor: pointer;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 0.85rem;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
       white-space: nowrap;
-      transition: opacity 0.15s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
     }
 
-    button:hover { opacity: 0.88; }
+    button:hover { opacity: 0.9; }
 
     .btn-light {
       background: var(--accent);
+      border: 1px solid var(--accent);
       color: var(--accent-text);
       font-weight: 600;
     }
 
     .btn-dark {
-      background: var(--bg-card);
+      background: transparent;
+      border: 1px solid var(--border-strong);
       color: var(--text-main);
     }
 
+    .btn-dark:hover {
+      background: rgba(216, 195, 174, 0.08);
+    }
+
     main {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 28px 16px 64px;
+      padding: 40px 20px 80px;
+    }
+
+    .hero-copy {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-eyebrow {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: "Shippori Mincho", serif;
+      font-weight: 500;
+      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+      line-height: 1.45;
+      letter-spacing: 0.06em;
+      margin: 0 0 12px;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-sub);
     }
 
     .search-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: 10px;
+      padding: 22px;
       display: grid;
-      gap: 12px;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .search-box {
+        grid-template-columns: 1fr 1fr auto;
+        align-items: end;
+        padding: 24px 26px;
+      }
     }
 
     label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
       color: var(--text-sub);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     select, input, textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
+      padding: 11px 14px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      background: #140f0c;
+      background: var(--bg-main);
       color: var(--text-main);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .search-btn {
+      height: 44px;
+      padding: 0 24px;
     }
 
     .facilities-grid {
-      margin-top: 24px;
+      margin-top: 32px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 10px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .meta { color: var(--text-sub); font-size: 0.82rem; margin: 4px 0 10px; }
-    .price { font-weight: 700; color: var(--accent); }
+    .card-genre {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .card-title {
+      font-family: "Shippori Mincho", serif;
+      font-weight: 500;
+      margin: 0;
+      font-size: 1.12rem;
+      letter-spacing: 0.04em;
+    }
+
+    .meta {
+      color: var(--text-sub);
+      font-size: 0.8rem;
+      margin: 0;
+    }
+
+    .price {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin: 4px 0 2px;
+    }
+
+    .price span {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-sub);
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+      margin: 4px 0 0;
+    }
 
     /* オーナー管理モーダル */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.76);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px;
       z-index: 100;
     }
 
@@ -149,270 +267,17 @@
       max-height: 88vh;
       overflow-y: auto;
       background: var(--bg-modal);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 24px;
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .form-group { margin-bottom: 12px; }
-    .msg { margin-top: 10px; font-size: 0.85rem; color: var(--accent); }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="brand">
-      Forest rode
-      <small>SALON &amp; SPACE MATCHING</small>
-    </div>
-    <div class="header-actions">
-      <button type="button" id="searchTopBtn" class="btn-light">SEARCH</button>
-      <button type="button" id="ownerManageBtn" class="btn-dark">オーナー管理</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="search-box" id="searchSection">
-      <div>
-        <label for="areaSelect">エリア</label>
-        <select id="areaSelect">
-          <option value="">すべてのエリア</option>
-          <option value="東京・渋谷/表参道">東京・渋谷/表参道</option>
-          <option value="東京・新宿/代々木">東京・新宿/代々木</option>
-          <option value="東京・銀座/有楽町">東京・銀座/有楽町</option>
-          <option value="大阪・梅田/心斎橋">大阪・梅田/心斎橋</option>
-        </select>
-      </div>
-      <div>
-        <label for="genreSelect">ジャンル</label>
-        <select id="genreSelect">
-          <option value="">すべてのジャンル</option>
-        </select>
-      </div>
-      <button type="button" id="runSearchBtn" class="btn-light">条件で探す</button>
-    </section>
-
-    <section class="facilities-grid" id="facilitiesList"></section>
-  </main>
-
-  <!-- オーナー管理モーダル -->
-  <div class="modal-backdrop" id="ownerModal" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <h2 id="ownerModalTitle" style="margin:0;font-size:1.1rem;">オーナー管理</h2>
-        <button type="button" id="closeOwnerModalBtn" class="btn-dark">閉じる</button>
-      </div>
-
-      <div class="form-group">
-        <label for="ownerPasscodeInput">オーナーパスコード</label>
-        <input type="password" id="ownerPasscodeInput" placeholder="設定した OWNER_PASSCODE を入力" />
-      </div>
-
-      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
-
-      <form id="facilityForm">
-        <h3 style="margin:0 0 10px;font-size:0.95rem;">サロン・スペース新規登録</h3>
-        <div class="form-group">
-          <label for="facName">サロン名</label>
-          <input type="text" id="facName" required placeholder="例：Forest Room 表参道" />
-        </div>
-        <div class="form-group">
-          <label for="facArea">エリア</label>
-          <input type="text" id="facArea" required placeholder="例：東京・渋谷/表参道" />
-        </div>
-        <div class="form-group">
-          <label for="facGenre">ジャンル</label>
-          <select id="facGenre"></select>
-        </div>
-        <div class="form-group">
-          <label for="facPrice">料金（円 / 1時間料金・予約時20%手数料）</label>
-          <input type="number" id="facPrice" min="100" step="100" required placeholder="3000" />
-        </div>
-        <div class="form-group">
-          <label for="facDesc">紹介文</label>
-          <textarea id="facDesc" rows="3" placeholder="落ち着いた空間の特徴を入力"></textarea>
-        </div>
-        <button type="submit" class="btn-light">登録する</button>
-        <div class="msg" id="ownerMsg"></div>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const API_BASE = ""; // 同じ Worker から配信する場合は空文字、別オリジンなら Worker の URL を指定
-
-    const DEFAULT_GENRES = [
-      "ヘア・メイク",
-      "エステ・リラクゼーション",
-      "ネイル・アイラッシュ",
-      "撮影・スタジオ",
-      "カウンセリング・施術",
-      "レッスン・ワークショップ",
-    ];
-
-    const ownerManageBtn = document.getElementById("ownerManageBtn");
-    const closeOwnerModalBtn = document.getElementById("closeOwnerModalBtn");
-    const ownerModal = document.getElementById("ownerModal");
-    const ownerPasscodeInput = document.getElementById("ownerPasscodeInput");
-    const genreSelect = document.getElementById("genreSelect");
-    const facGenreSelect = document.getElementById("facGenre");
-    const areaSelect = document.getElementById("areaSelect");
-    const runSearchBtn = document.getElementById("runSearchBtn");
-    const searchTopBtn = document.getElementById("searchTopBtn");
-    const facilitiesList = document.getElementById("facilitiesList");
-    const facilityForm = document.getElementById("facilityForm");
-    const ownerMsg = document.getElementById("ownerMsg");
-
-    function populateGenres(extraGenres = []) {
-      const merged = Array.from(new Set([...DEFAULT_GENRES, ...extraGenres].filter(Boolean)));
-      const currentSearchVal = genreSelect.value;
-
-      genreSelect.innerHTML = `<option value="">すべてのジャンル</option>` +
-        merged.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
-
-      if (currentSearchVal) {
-        genreSelect.value = currentSearchVal;
-      }
-
-      facGenreSelect.innerHTML = merged
-        .map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`)
-        .join("");
-    }
-
-    function openOwnerModal() {
-      const savedCode = sessionStorage.getItem("forest_rode_owner_code") || "";
-      if (savedCode && !ownerPasscodeInput.value) {
-        ownerPasscodeInput.value = savedCode;
-      }
-      ownerMsg.textContent = "";
-      ownerModal.classList.add("is-open");
-    }
-
-    function closeOwnerModal() {
-      ownerModal.classList.remove("is-open");
-    }
-
-    ownerManageBtn.addEventListener("click", openOwnerModal);
-    closeOwnerModalBtn.addEventListener("click", closeOwnerModal);
-
-    ownerModal.addEventListener("click", (e) => {
-      if (e.target === ownerModal) {
-        closeOwnerModal();
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && ownerModal.classList.contains("is-open")) {
-        closeOwnerModal();
-      }
-    });
-
-    searchTopBtn.addEventListener("click", () => {
-      document.getElementById("searchSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    runSearchBtn.addEventListener("click", () => {
-      loadFacilities({
-        area: areaSelect.value,
-        genre: genreSelect.value,
-      });
-    });
-
-    facilityForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const code = ownerPasscodeInput.value.trim();
-      if (code) {
-        sessionStorage.setItem("forest_rode_owner_code", code);
-      }
-
-      const payload = {
-        name: document.getElementById("facName").value.trim(),
-        area: document.getElementById("facArea").value.trim(),
-        genre: facGenreSelect.value,
-        unit: "1時間料金",
-        price: Number(document.getElementById("facPrice").value || 0),
-        description: document.getElementById("facDesc").value.trim(),
-      };
-
-      try {
-        const res = await fetch(`${API_BASE}/api/facilities`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(code ? { "X-Owner-Passcode": code } : {}),
-          },
-          body: JSON.stringify(payload),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          ownerMsg.textContent = data.error || "登録に失敗しました（パスコードを確認してください）";
-          return;
-        }
-        ownerMsg.textContent = "登録しました！一覧を更新します。";
-        facilityForm.reset();
-        await loadFacilities();
-      } catch (err) {
-        ownerMsg.textContent = `通信エラー: ${err.message}`;
-      }
-    });
-
-    async function loadFacilities(filters = {}) {
-      const params = new URLSearchParams();
-      if (filters.area) params.set("area", filters.area);
-      if (filters.genre) params.set("genre", filters.genre);
-
-      try {
-        const queryStr = params.toString() ? `?${params.toString()}` : "";
-        const res = await fetch(`${API_BASE}/api/facilities${queryStr}`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const items = Array.isArray(data.facilities) ? data.facilities : [];
-
-        const dbGenres = items.map((item) => item.genre);
-        populateGenres(dbGenres);
-        renderFacilities(items);
-      } catch (err) {
-        facilitiesList.innerHTML = `<p class="meta">サロン一覧の取得に失敗しました: ${escapeHtml(err.message)}</p>`;
-      }
-    }
-
-    function renderFacilities(items) {
-      if (!items.length) {
-        facilitiesList.innerHTML = `<p class="meta">該当するサロン・スペースはまだありません。</p>`;
-        return;
-      }
-      facilitiesList.innerHTML = items
-        .map(
-          (item) => `
-          <article class="card">
-            <h3 style="margin:0;font-size:1rem;">${escapeHtml(item.name)}</h3>
-            <p class="meta">${escapeHtml(item.area)} / ${escapeHtml(item.genre)}</p>
-            <p class="price">¥${Number(item.price || 0).toLocaleString()} / ${escapeHtml(item.unit || "1時間料金")}</p>
-            <p style="font-size:0.88rem;line-height:1.5;margin:8px 0 0;">${escapeHtml(item.description || "")}</p>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    // 初期表示
-    populateGenres();
-    loadFacilities();
-  </script>
-</body>
-</html>
+    .form-group { margin-bottom: 14px; }
+    .msg { margin

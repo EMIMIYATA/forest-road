@@ -322,29 +322,36 @@
       margin: 4px 0 0;
     }
 
-    /* ★ PR（美容液宣伝）セクション用スタイル */
+      /* ★ PR（美容液宣伝）セクション用スタイル（コンパクト版） */
     .pr-section {
-      margin-top: 56px;
-      background: rgba(27, 20, 16, 0.92);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
+      margin-top: 36px;
+      background: rgba(27, 20, 16, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       overflow: hidden;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
       display: grid;
       grid-template-columns: 1fr;
     }
 
     @media (min-width: 720px) {
       .pr-section {
-        grid-template-columns: 320px 1fr;
+        grid-template-columns: 220px 1fr;
       }
     }
 
     .pr-media {
       position: relative;
-      min-height: 220px;
+      height: 150px;
       background: #141a14;
       overflow: hidden;
+    }
+
+    @media (min-width: 720px) {
+      .pr-media {
+        height: 100%;
+        min-height: 156px;
+      }
     }
 
     .pr-media::after {
@@ -353,8 +360,8 @@
       inset: 0;
       background: linear-gradient(
         135deg,
-        rgba(20, 34, 24, 0.34),
-        rgba(18, 14, 11, 0.48)
+        rgba(20, 34, 24, 0.28),
+        rgba(18, 14, 11, 0.42)
       );
       pointer-events: none;
     }
@@ -364,36 +371,35 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: contrast(1.04) saturate(0.92) brightness(0.88);
+      filter: contrast(1.03) saturate(0.94) brightness(0.9);
     }
 
     .pr-badge {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 8px;
+      left: 8px;
       z-index: 2;
-      background: rgba(18, 14, 11, 0.85);
+      background: rgba(18, 14, 11, 0.86);
       border: 1px solid var(--border-strong);
       color: var(--accent);
       font-family: "Cormorant Garamond", serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      padding: 3px 10px;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      padding: 2px 7px;
       border-radius: 4px;
     }
 
-
     .pr-content {
-      padding: 24px 26px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 10px;
+      gap: 6px;
     }
 
     .pr-eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
       color: var(--accent);
       margin: 0;
     }
@@ -401,84 +407,38 @@
     .pr-title {
       font-family: "Shippori Mincho", serif;
       font-weight: 500;
-      font-size: 1.25rem;
+      font-size: 1.02rem;
       line-height: 1.45;
       margin: 0;
       color: var(--text-main);
     }
 
     .pr-text {
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       color: var(--text-sub);
-      line-height: 1.75;
+      line-height: 1.6;
       margin: 0;
     }
 
     .pr-footer {
-      margin-top: 8px;
+      margin-top: 4px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .pr-price-note {
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       color: var(--accent);
     }
 
-    .photo-preview-grid {
-      margin-top: 10px;
-      display: none;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+    .pr-section .btn-link {
+      padding: 7px 13px;
+      font-size: 0.76rem;
     }
 
-    .photo-preview-grid.is-visible {
-      display: grid;
-    }
-
-    .photo-preview-item {
-      position: relative;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      aspect-ratio: 4 / 3;
-      background: var(--bg-main);
-    }
-
-    .photo-preview-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .remove-photo-btn {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      padding: 2px 7px;
-      font-size: 0.7rem;
-      line-height: 1.3;
-      border-radius: 4px;
-      background: rgba(18, 14, 11, 0.88);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-    }
-
-    .desc-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .desc-header label {
-      margin-bottom: 0;
-    }
 
     /* オーナー管理モーダル */
     .modal-backdrop {

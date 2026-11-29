@@ -140,7 +140,7 @@ select option{background:#1b1410;color:#f6efe8}
         </button>
       </form>
       <p class="text-center text-xs mt-5 text-base-muted">はじめての方は
-        <a href="/owner-entry.html" class="font-bold text-base-terraDark underline">オーナー登録（新規）</a>
+        <a href="/owner-register.html" class="font-bold text-base-terraDark underline">オーナー登録（新規）</a>
       </p>
     </section>
 
@@ -207,6 +207,19 @@ select option{background:#1b1410;color:#f6efe8}
             <input id="cl-capacity" type="number" min="1" max="99" step="1" placeholder="空欄＝施設の基本の数"
               class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 focus:bg-white focus:outline-none focus:border-base-terra text-sm" />
             <p class="text-[11px] text-base-muted mt-1">日によって数を変えたいときに入れます。空欄なら、施設の基本の数になります。</p>
+          </div>
+          <div>
+            <div class="block text-xs font-bold text-base-charcoal mb-1.5">時間ごとの受付数（変えたい時間だけ入れます）</div>
+            <div id="cl-hourcaps" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+            <p class="text-[11px] text-base-muted mt-1">空欄の時間は、上の「この日に受けられる数」（空欄なら施設の基本の数）になります。</p>
+          </div>
+          <div class="rounded-2xl border border-base-border bg-base-bg/50 p-3 space-y-2">
+            <div class="text-xs font-bold text-base-charcoal">他のサイト・自社で受けた予約の数（その分、受付を減らします）</div>
+            <label for="cl-dayblock" class="block text-[11px] text-base-muted">この日の全時間に、他で受けた数</label>
+            <input id="cl-dayblock" type="number" min="0" max="99" step="1" placeholder="空欄＝0" class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-white focus:outline-none focus:border-base-terra text-sm" />
+            <div class="text-[11px] text-base-muted">時間ごとに変える場合は、変えたい時間だけ入れます（空欄の時間は上の数になります）。</div>
+            <div id="cl-hourblocks" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+            <p class="text-[11px] text-base-muted">例：受付3組の時間に、他で2組入ったら「2」と入れると、お客様の画面は「残1」になります。</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" id="cl-all" class="px-4 py-2 rounded-full border border-base-border text-xs font-bold hover:bg-base-bg">終日お休みにする</button>
@@ -463,6 +476,40 @@ select option{background:#1b1410;color:#f6efe8}
     function showError(msg) { errorText.textContent = msg; errorBox.classList.remove('hidden'); }
     function hideError() { errorText.textContent = ''; errorBox.classList.add('hidden'); }
 
+    function buildHourCaps() {
+      const box = document.getElementById('cl-hourcaps');
+      if (!box || box.dataset.built) return;
+      box.dataset.built = '1';
+      box.innerHTML = HOURS.map((h) => '<label class="flex items-center gap-1 rounded-xl border border-base-border bg-base-bg/50 px-2 py-1.5 text-[11px] font-bold">'
+        + '<span class="shrink-0">' + h + '</span>'
+        + '<input type="number" min="1" max="99" step="1" data-hc="' + h + '" placeholder="-" class="hc-input w-full min-w-0 bg-transparent text-right text-sm focus:outline-none" /></label>').join('');
+    }
+    function setHourCaps(obj) {
+      buildHourCaps();
+      document.querySelectorAll('#cl-hourcaps .hc-input').forEach((el) => { el.value = (obj && obj[el.dataset.hc]) ? obj[el.dataset.hc] : ''; });
+    }
+    function getHourCaps() {
+      const o = {};
+      document.querySelectorAll('#cl-hourcaps .hc-input').forEach((el) => { if (String(el.value).trim() !== '') o[el.dataset.hc] = Number(el.value); });
+      return o;
+    }
+    function buildHourBlocks() {
+      const box = document.getElementById('cl-hourblocks');
+      if (!box || box.dataset.built) return;
+      box.dataset.built = '1';
+      box.innerHTML = HOURS.map((h) => '<label class="flex items-center gap-1 rounded-xl border border-base-border bg-white px-2 py-1.5 text-[11px] font-bold">'
+        + '<span class="shrink-0">' + h + '</span>'
+        + '<input type="number" min="0" max="99" step="1" data-hb="' + h + '" placeholder="-" class="hb-input w-full min-w-0 bg-transparent text-right text-sm focus:outline-none" /></label>').join('');
+    }
+    function setHourBlocks(obj) {
+      buildHourBlocks();
+      document.querySelectorAll('#cl-hourblocks .hb-input').forEach((el) => { el.value = (obj && obj[el.dataset.hb] !== undefined && obj[el.dataset.hb] !== null) ? obj[el.dataset.hb] : ''; });
+    }
+    function getHourBlocks() {
+      const o = {};
+      document.querySelectorAll('#cl-hourblocks .hb-input').forEach((el) => { if (String(el.value).trim() !== '') o[el.dataset.hb] = Number(el.value); });
+      return o;
+    }
     function renderHours(boxId, set) {
       const box = document.getElementById(boxId);
       box.innerHTML = '';
@@ -669,7 +716,7 @@ select option{background:#1b1410;color:#f6efe8}
         list.forEach((c) => { clMarks[c.date] = c.hours; });
         box.innerHTML = list.length
           ? list.map((c) => '<button type="button" data-date="' + esc(c.date) + '" class="cl-item w-full text-left rounded-xl border border-base-border bg-base-bg px-3 py-2">'
-              + '<b>' + esc(c.date) + '</b>　' + (c.hours.length >= HOURS.length ? '終日お休み' : (c.hours.length ? esc(c.hours.join('、')) + ' が満枠' : '')) + (c.capacity ? '　受付 ' + c.capacity + ' 組' : '') + '</button>').join('')
+              + '<b>' + esc(c.date) + '</b>　' + (c.hours.length >= HOURS.length ? '終日お休み' : (c.hours.length ? esc(c.hours.join('、')) + ' が満枠' : '')) + (c.capacity ? '　受付 ' + c.capacity + ' 組' : '') + (c.hasHourCaps ? '　時間別の受付数あり' : '') + (c.dayBlock ? '　他で ' + c.dayBlock + ' 組' : '') + (c.hasHourBlocks ? '　時間別に他で受付あり' : '') + '</button>').join('')
           : '<p class="text-base-muted">まだ設定はありません。</p>';
         box.querySelectorAll('.cl-item').forEach((el) => {
           el.addEventListener('click', () => {
@@ -695,8 +742,11 @@ select option{background:#1b1410;color:#f6efe8}
           const data = await res.json().catch(() => ({}));
           (data.hours || []).forEach((h) => clClosed.add(h));
           document.getElementById('cl-capacity').value = data.capacity || '';
+          setHourCaps(data.hourCaps || {});
+          document.getElementById('cl-dayblock').value = data.dayBlock || '';
+          setHourBlocks(data.hourBlocks || {});
         } catch {}
-      } else { document.getElementById('cl-capacity').value = ''; }
+      } else { document.getElementById('cl-capacity').value = ''; setHourCaps({}); document.getElementById('cl-dayblock').value = ''; setHourBlocks({}); }
       renderHours('cl-hours', clClosed);
     }
 
@@ -723,7 +773,7 @@ select option{background:#1b1410;color:#f6efe8}
           const res = await fetch('/api/closures', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
-            body: JSON.stringify({ salon_id: Number(sid), date: dates[i], hours, capacity: (document.getElementById('cl-capacity').value || '').trim() === '' ? null : Number(document.getElementById('cl-capacity').value) }),
+            body: JSON.stringify({ salon_id: Number(sid), date: dates[i], hours, hourCaps: getHourCaps(), dayBlock: (document.getElementById('cl-dayblock').value || '').trim() === '' ? null : Number(document.getElementById('cl-dayblock').value), hourBlocks: getHourBlocks(), capacity: (document.getElementById('cl-capacity').value || '').trim() === '' ? null : Number(document.getElementById('cl-capacity').value) }),
           });
           const data = await res.json().catch(() => ({}));
           if (res.status === 401) { handleLogout(); showError('ログインの有効期限が切れました。もう一度ログインしてください。'); return; }
@@ -738,6 +788,8 @@ select option{background:#1b1410;color:#f6efe8}
       }
     });
     renderCalendar();
+    buildHourCaps();
+    buildHourBlocks();
 
     // ---------- 施設掲載内容 ----------
     async function loadMySalons() {

@@ -763,8 +763,7 @@ export default {
 }
 // ---- オーナーの退会（番号＋パスワード確認） ----
 if (path === "/api/owner/withdraw" && method === "POST") {
-  try {
-    const b = await request.json().catch(() => ({}));
+  try { const b = await request.json().catch(() => ({}));
     const ownerCode = String(b.owner_code || "").trim().toUpperCase();
     const rawPassword = String(b.password || "");
     if (!ownerCode || !rawPassword) {

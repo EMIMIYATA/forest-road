@@ -958,6 +958,7 @@
 
     const qs = new URLSearchParams(location.search);
     if (qs.get("paid")) showNotice("ご予約ありがとうございます。予約番号：" + qs.get("paid") + "（確認メールをお送りします。キャンセルにもこの番号が必要です）");
+    if (qs.get("paid")) { fetch("/api/booking/confirm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: qs.get("paid") }) }).then(function(r){ return r.json(); }).then(function(d){ if (!d.ok) showNotice("予約番号：" + qs.get("paid") + "　確認エラー：" + (d.error || "不明")); else if (d.status !== "paid") showNotice("予約番号：" + qs.get("paid") + "　状態：" + d.status + "（お支払いの確認中です）"); }).catch(function(e){ showNotice("確認通信エラー：" + e.message); }); }
     if (qs.get("canceled")) showNotice("お支払いはキャンセルされました。");
 
     populateGenres();

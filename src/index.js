@@ -188,7 +188,7 @@ async function sendMail(env, to, subject, text) {
       "content-type": "application/json",
     },
     body: JSON.stringify({
-      from: "FOREST RODE <info@share-salon-tokyo.com>",
+      from: env.MAIL_FROM || "FOREST RODE <info@share-salon-tokyo.com>",
       to: [to],
       subject,
       text,
@@ -312,70 +312,6 @@ export default {
         return json({ ok: false, error: "ログイン処理に失敗しました" }, 500);
       }
     }
-      // 6. オーナー会員番号の発行とメール送信（Resend）
-      if (path === "/api/owner/issue-member-id" && request.method === "POST") {
-        const body = await request.json();
-        const email = String(body.email || "").trim().toLowerCase();
-        const salonName = String(body.salon_name || "").trim();
-
-        if (!email || !email.includes("@")) {
-          return json({ error: "有効なメールアドレスを入力してください" }, 400);
-        }
-        if (!env.RESEND_API_KEY || !env.MAIL_FROM) {
-          return json({ error: "RESEND_API_KEY または MAIL_FROM が未設定です" }, 500);
-        }
-
-        const existing = await env.DB.prepare(
-          "SELECT member_id FROM owner_members WHERE email = ?"
-        )
-          .bind(email)
-          .first();
-
-        const randomDigits = Math.floor(1000 + Math.random() * 9000);
-        const memberId = existing?.member_id || `FR-2026-${randomDigits}`;
-
-        await env.DB.prepare(
-          `INSERT INTO owner_members (email, member_id, salon_name)
-           VALUES (?, ?, ?)
-           ON CONFLICT(email) DO UPDATE SET
-             salon_name = COALESCE(NULLIF(excluded.salon_name, ''), owner_members.salon_name)`
-        )
-          .bind(email, memberId, salonName)
-          .run();
-
-        const resendRes = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            "Authorization": `Bearer ${env.RESEND_API_KEY}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            from: env.MAIL_FROM,
-            to: [email],
-            subject: "【Forest rode】オーナー会員番号のご案内",
-            text: [
-              "Forest rode Owner Console の会員番号を発行しました。",
-              "",
-              `会員番号: ${memberId}`,
-              salonName ? `サロン名: ${salonName}` : "",
-              "",
-              "ログイン画面で会員番号と設定済みのパスワードを入力してください。",
-            ]
-              .filter(Boolean)
-              .join("\n"),
-          }),
-        });
-
-        const resendData = await resendRes.json();
-        if (!resendRes.ok) {
-          return json(
-            { error: "メール送信に失敗しました", detail: resendData },
-            502
-          );
-        }
-
-        return json({ ok: true, member_id: memberId, email });
-      }
 
     // ---- 画像アップロード ----
     if (path === "/api/upload" && method === "POST") {
@@ -664,7 +600,7 @@ export default {
       )
       .run();
 
-    const adminUrl = "https://salon-base.emikurekura.workers.dev/admin.html";
+    const adminUrl = "https://forest-road.emikurekura.workers.dev/admin.html";
 
     // 運営宛て通知メール（パスワードは記載せず、番号と管理画面URLを案内）
     try {
@@ -687,6 +623,23 @@ export default {
       }
     } catch (mailErr) {
       console.error("Notify mail error:", mailErr);
+    }
+
+    // オーナー本人へ会員番号をメールでお知らせ（パスワードは記載しない）
+    try {
+      if (env.RESEND_API_KEY && email) {
+        await sendMail(env, email, "【FOREST RODE】オーナー会員番号のご案内", [
+          "FOREST RODE へのご登録ありがとうございます。",
+          "",
+          `会員番号: ${ownerCode}`,
+          `施設名: ${salon}`,
+          "",
+          "管理画面で、この会員番号と、登録時に設定したパスワードでログインしてください。",
+          adminUrl,
+        ].join("\n"));
+      }
+    } catch (mailErr2) {
+      console.error("Owner mail error:", mailErr2);
     }
 
     // フロント側へ「会員番号」と「管理画面URL」を返して誘導しやすくする

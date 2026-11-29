@@ -280,6 +280,12 @@ select option{background:#1b1410;color:#f6efe8}
                   class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 focus:bg-white focus:outline-none focus:border-base-terra text-sm" />
               </div>
               <div>
+                <label for="pub-capacity" class="block text-xs font-bold text-base-charcoal mb-1.5">同時に受けられる数（部屋・組数） *</label>
+                <input id="pub-capacity" type="number" min="1" max="99" step="1" value="1" placeholder="例：10"
+                  class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 focus:bg-white focus:outline-none focus:border-base-terra text-sm" />
+                <p class="text-[11px] text-base-muted mt-1">同じ時間に、何組まで予約を受けられるか。1なら、1組だけです。</p>
+              </div>
+              <div>
                 <label for="pub-badge" class="block text-xs font-bold text-base-charcoal mb-1.5">空き状況バッジ</label>
                 <select id="pub-badge" class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 text-sm">
                   <option value="本日空きあり">本日空きあり</option>
@@ -824,6 +830,7 @@ select option{background:#1b1410;color:#f6efe8}
         document.getElementById('pub-area').value = s.area || '';
         document.getElementById('pub-station').value = s.station || '';
         document.getElementById('pub-price').value = s.price || '';
+        document.getElementById('pub-capacity').value = s.capacity || 1;
         document.getElementById('pub-badge').value = s.badge || '本日空きあり';
         setChecked('pub-genre-chips', s.genres);
         setChecked('pub-equip-chips', s.equipment);
@@ -1035,6 +1042,7 @@ select option{background:#1b1410;color:#f6efe8}
           area: v('pub-area'),
           station: v('pub-station') || v('pub-area'),
           pricePerHour: Number(v('pub-price')),
+          capacity: Math.max(1, Math.min(99, Math.floor(Number(v('pub-capacity')) || 1))),
           genres: checkedVals('pub-genre-chips'),
           equipment: checkedVals('pub-equip-chips'),
           freeAmenities: splitListText(v('pub-free-amenities')),

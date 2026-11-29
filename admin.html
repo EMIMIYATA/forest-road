@@ -202,6 +202,12 @@ select option{background:#1b1410;color:#f6efe8}
           </div>
           <p class="text-[11px] text-base-muted">選んだ <b>すべての日</b> に、下で選ぶ時間の設定が保存されます。</p>
           <div id="cl-hours" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+          <div>
+            <label for="cl-capacity" class="block text-xs font-bold text-base-charcoal mb-1.5">この日に受けられる数（部屋・組数）</label>
+            <input id="cl-capacity" type="number" min="1" max="99" step="1" placeholder="空欄＝施設の基本の数"
+              class="w-full px-4 py-2.5 rounded-xl border border-base-border bg-base-bg/50 focus:bg-white focus:outline-none focus:border-base-terra text-sm" />
+            <p class="text-[11px] text-base-muted mt-1">日によって数を変えたいときに入れます。空欄なら、施設の基本の数になります。</p>
+          </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" id="cl-all" class="px-4 py-2 rounded-full border border-base-border text-xs font-bold hover:bg-base-bg">終日お休みにする</button>
             <button type="button" id="cl-clear" class="px-4 py-2 rounded-full border border-base-border text-xs font-bold hover:bg-base-bg">すべて空ける</button>
@@ -663,7 +669,7 @@ select option{background:#1b1410;color:#f6efe8}
         list.forEach((c) => { clMarks[c.date] = c.hours; });
         box.innerHTML = list.length
           ? list.map((c) => '<button type="button" data-date="' + esc(c.date) + '" class="cl-item w-full text-left rounded-xl border border-base-border bg-base-bg px-3 py-2">'
-              + '<b>' + esc(c.date) + '</b>　' + (c.hours.length >= HOURS.length ? '終日お休み' : esc(c.hours.join('、')) + ' が満枠') + '</button>').join('')
+              + '<b>' + esc(c.date) + '</b>　' + (c.hours.length >= HOURS.length ? '終日お休み' : (c.hours.length ? esc(c.hours.join('、')) + ' が満枠' : '')) + (c.capacity ? '　受付 ' + c.capacity + ' 組' : '') + '</button>').join('')
           : '<p class="text-base-muted">まだ設定はありません。</p>';
         box.querySelectorAll('.cl-item').forEach((el) => {
           el.addEventListener('click', () => {
@@ -688,8 +694,9 @@ select option{background:#1b1410;color:#f6efe8}
           const res = await fetch('/api/closures?salon_id=' + sid + '&date=' + date);
           const data = await res.json().catch(() => ({}));
           (data.hours || []).forEach((h) => clClosed.add(h));
+          document.getElementById('cl-capacity').value = data.capacity || '';
         } catch {}
-      }
+      } else { document.getElementById('cl-capacity').value = ''; }
       renderHours('cl-hours', clClosed);
     }
 
@@ -716,7 +723,7 @@ select option{background:#1b1410;color:#f6efe8}
           const res = await fetch('/api/closures', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
-            body: JSON.stringify({ salon_id: Number(sid), date: dates[i], hours }),
+            body: JSON.stringify({ salon_id: Number(sid), date: dates[i], hours, capacity: (document.getElementById('cl-capacity').value || '').trim() === '' ? null : Number(document.getElementById('cl-capacity').value) }),
           });
           const data = await res.json().catch(() => ({}));
           if (res.status === 401) { handleLogout(); showError('ログインの有効期限が切れました。もう一度ログインしてください。'); return; }

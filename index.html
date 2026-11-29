@@ -694,6 +694,7 @@
       background: rgba(27, 20, 16, 0.75); border: 1px solid var(--border); color: var(--text-sub);
     }
     .hour-btn.is-selected { background: rgba(216, 195, 174, 0.24); border-color: var(--accent); color: var(--text-main); font-weight: 600; }
+    .hour-left { display: block; font-size: 0.64rem; opacity: 0.85; margin-top: 2px; letter-spacing: 0.02em; }
     .hour-btn:disabled { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
     .agree-row { display: flex; gap: 8px; align-items: flex-start; font-size: 0.8rem; color: var(--text-sub); }
     .agree-row input { width: auto; margin-top: 4px; }
@@ -889,13 +890,19 @@
       if (!date || !current) { $("hourGrid").innerHTML = `<p class="meta">日付を選んでください</p>`; return; }
       $("hourGrid").innerHTML = `<p class="meta">確認中...</p>`;
       let closed = new Set(current.bookedHours || []);
+      let remain = {};
       try {
         const r = await fetch(`/api/availability?salon_id=${encodeURIComponent(current.id)}&date=${date}`);
         const d = await r.json();
         (d.closed || []).forEach((h) => closed.add(h));
+        remain = d.remaining || {};
       } catch (e) {}
-      $("hourGrid").innerHTML = HOURS.map((h) =>
-        `<button type="button" class="hour-btn" data-hour="${h}" ${closed.has(h) ? "disabled" : ""}>${h}</button>`).join("");
+      $("hourGrid").innerHTML = HOURS.map((h) => {
+        const off = closed.has(h);
+        const n = remain[h];
+        const label = (!off && typeof n === "number") ? `<span class="hour-left">残${n}</span>` : "";
+        return `<button type="button" class="hour-btn" data-hour="${h}" ${off ? "disabled" : ""}>${h}${label}</button>`;
+      }).join("");
     }
 
     function openBook(id) {

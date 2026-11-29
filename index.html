@@ -715,7 +715,7 @@
       <small>SAUNA &amp; ENZYME BATH</small>
     </div>
     <div class="header-actions">
-      <button type="button" id="searchTopBtn" class="btn-light">SEARCH</button>
+      <a href="/owner-entry.html" class="btn-link btn-light">オーナー登録</a>
       <a href="/admin.html" class="btn-link btn-dark">オーナー管理</a>
     </div>
   </header>
@@ -954,7 +954,6 @@
     });
 
     $("runSearchBtn").addEventListener("click", renderList);
-    $("searchTopBtn").addEventListener("click", () => $("searchSection").scrollIntoView({ behavior: "smooth" }));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("bookModal").classList.remove("is-open"); });
 
     const qs = new URLSearchParams(location.search);

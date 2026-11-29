@@ -1597,7 +1597,7 @@ if (path === "/api/owner/login" && method === "POST") {
         return json({ ok: true, status: now?.status || bk.status });
       } catch (e) {
         console.log("confirm error", String(e));
-        return json({ ok: false }, 500);
+        return json({ ok: false, error: String(e?.message || e) }, 500);
       }
     }
 

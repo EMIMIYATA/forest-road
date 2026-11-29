@@ -1534,28 +1534,8 @@ if (path === "/api/owner/login" && method === "POST") {
       return json(r.body, r.status);
     }
 
-    // ---- Stripe からの支払い完了通知（Webhook） ----
-    if (path === "/api/stripe/webhook" && method === "POST") {
-      try {
-        const raw = await request.text();
-        const sigHeader = request.headers.get("Stripe-Signature") || "";
-        const parts = Object.fromEntries(sigHeader.split(",").map((kv) => kv.split("=")).filter((a) => a.length === 2));
-        const secret = String(env.STRIPE_WEBHOOK_SECRET || "");
-        if (!secret || !parts.t || !parts.v1) return json({ ok: false }, 400);
-        const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-        const sigBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${parts.t}.${raw}`));
-        const expected = Array.from(new Uint8Array(sigBuf)).map((x) => x.toString(16).padStart(2, "0")).join("");
-        const fresh = Math.abs(Date.now() / 1000 - Number(parts.t)) < 300;
-        if (expected !== parts.v1 || !fresh) return json({ ok: false }, 400);
-
-        const event = JSON.parse(raw);
-        const obj = event?.data?.object || {};
-        const bookingId = Number(obj?.metadata?.booking_id || 0);
-
-        if (event.type === "checkout.session.expired" && bookingId) {
-          await env.DB.prepare("UPDATE salon_bookings SET status = 'expired' WHERE id = ? AND status = 'pending'").bind(bookingId).run();
-        }
-        if (event.type === "checkout.session.completed" && bookingId && obj.payment_status === "paid") {
+    // 支払い完了後の処理（予約を確定し、メールを送る）。Webhookと、戻り時の確認の両方から使う
+    const fulfillPaid = async (bookingId) => {
           const bk = await env.DB.prepare("SELECT * FROM salon_bookings WHERE id = ?").bind(bookingId).first();
           if (bk && bk.status !== "paid") {
             await env.DB.prepare("UPDATE salon_bookings SET status = 'paid' WHERE id = ?").bind(bookingId).run();
@@ -1599,6 +1579,51 @@ if (path === "/api/owner/login" && method === "POST") {
             if (toOwner) await sendMail(env, toOwner, `【FOREST RODE】新規予約（支払い済み）：${bk.salon_name}`, ownerText);
             if (adminEmail && adminEmail !== toOwner) await sendMail(env, adminEmail, `【FOREST RODE】（運営控え）新規予約：${bk.salon_name}`, ownerText);
           }
+    };
+
+    // ---- 支払い完了の確認（お客様が決済後に戻ったとき。Webhookが届かなくても確定する） ----
+    if (path === "/api/booking/confirm" && method === "POST") {
+      try {
+        const b = await request.json().catch(() => ({}));
+        const code = String(b.code || "").trim();
+        if (!code) return json({ ok: false, error: "予約番号が必要です" }, 400);
+        const bk = await env.DB.prepare("SELECT id, status, stripe_session_id FROM salon_bookings WHERE booking_code = ?").bind(code).first();
+        if (!bk) return json({ ok: false, error: "予約が見つかりません" }, 404);
+        if (bk.status === "pending" && bk.stripe_session_id) {
+          const ss = await stripeFetch("GET", "/checkout/sessions/" + encodeURIComponent(bk.stripe_session_id));
+          if (ss && ss.payment_status === "paid") await fulfillPaid(bk.id);
+        }
+        const now = await env.DB.prepare("SELECT status FROM salon_bookings WHERE id = ?").bind(bk.id).first();
+        return json({ ok: true, status: now?.status || bk.status });
+      } catch (e) {
+        console.log("confirm error", String(e));
+        return json({ ok: false }, 500);
+      }
+    }
+
+    // ---- Stripe からの支払い完了通知（Webhook） ----
+    if (path === "/api/stripe/webhook" && method === "POST") {
+      try {
+        const raw = await request.text();
+        const sigHeader = request.headers.get("Stripe-Signature") || "";
+        const parts = Object.fromEntries(sigHeader.split(",").map((kv) => kv.split("=")).filter((a) => a.length === 2));
+        const secret = String(env.STRIPE_WEBHOOK_SECRET || "");
+        if (!secret || !parts.t || !parts.v1) return json({ ok: false }, 400);
+        const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+        const sigBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${parts.t}.${raw}`));
+        const expected = Array.from(new Uint8Array(sigBuf)).map((x) => x.toString(16).padStart(2, "0")).join("");
+        const fresh = Math.abs(Date.now() / 1000 - Number(parts.t)) < 300;
+        if (expected !== parts.v1 || !fresh) return json({ ok: false }, 400);
+
+        const event = JSON.parse(raw);
+        const obj = event?.data?.object || {};
+        const bookingId = Number(obj?.metadata?.booking_id || 0);
+
+        if (event.type === "checkout.session.expired" && bookingId) {
+          await env.DB.prepare("UPDATE salon_bookings SET status = 'expired' WHERE id = ? AND status = 'pending'").bind(bookingId).run();
+        }
+        if (event.type === "checkout.session.completed" && bookingId && obj.payment_status === "paid") {
+          await fulfillPaid(bookingId);
         }
         return json({ ok: true });
       } catch (e) {

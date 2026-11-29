@@ -559,118 +559,9 @@ export default {
       }
     }
 
-        // ---- 掲載エントリー＋メール通知 ----
+    // ---- 掲載エントリー＋メール通知 ----
     if (path === "/api/entry" && method === "POST") {
-      try {
-        const b = await request.json().catch(() => ({}));
-        const salon = s(b.salon_name, 100);
-        const area = s(b.area, 200);
-        const spaceType = s(b.space_type, 50);
-        const person = s(b.person_name, 100);
-        const email = s(b.email, 200).toLowerCase();
-        const phone = s(b.phone, 50);
-        const rawPassword = String(b.password || "");
-
-        if (!salon || !person || !email || !phone) {
-          return json({ ok: false, error: "施設名・ご担当者名・メールアドレス・電話番号は必須です。" }, 400);
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          return json({ ok: false, error: "正しいメールアドレスを入力してください。" }, 400);
-        }
-        if (rawPassword.length < 6) {
-          return json({ ok: false, error: "ログインパスワードは6文字以上で設定してください。" }, 400);
-        }
-
-        const ownerCode = generateOwnerCode();
-        const { saltHex, hashHex } = await hashPassword(rawPassword);
-        const createdAt = new Date().toISOString();
-
-        await env.DB.prepare(
-          `INSERT INTO owner_entries
-            (created_at, salon_name, area, space_type, person_name, email, phone, image_key, owner_code, password_hash, password_salt)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        )
-          .bind(
-            createdAt,
-            salon,
-            area,
-            spaceType,
-            person,
-            email,
-            phone,
-            s(b.image_key, 200),
-            ownerCode,
-            hashHex,
-            saltHex
-          )
-          .run();
-
-        const adminUrl = `${url.origin}/admin.html`;
-
-        // 運営宛て通知メール
-        try {
-          if (env.RESEND_API_KEY && env.NOTIFY_EMAIL) {
-            const adminText = [
-              "新しい掲載エントリーが届きました。",
-              "",
-              `会員番号: ${ownerCode}`,
-              `施設名: ${salon}`,
-              `エリア: ${area}`,
-              `形態: ${spaceType}`,
-              `担当者: ${person}`,
-              `メール: ${email}`,
-              `電話: ${phone}`,
-              "",
-              "▼ 管理画面（FOREST RODE Owner Console）",
-              adminUrl,
-            ]
-              .filter(Boolean)
-              .join("\n");
-
-            await sendMail(
-              env,
-              env.NOTIFY_EMAIL,
-              `【FOREST RODE】新規エントリー（${ownerCode}）：${salon}`,
-              adminText
-            );
-          }
-        } catch (mailErr) {
-          console.error("Notify mail error:", mailErr);
-        }
-
-        // オーナー本人へ会員番号をメールでお知らせ
-        try {
-          if (env.RESEND_API_KEY && email) {
-            await sendMail(
-              env,
-              email,
-              "【FOREST RODE】オーナー会員番号のご案内",
-              [
-                "FOREST RODE へのご登録ありがとうございます。",
-                "",
-                `会員番号: ${ownerCode}`,
-                `施設名: ${salon}`,
-                "",
-                "管理画面で、この会員番号と、登録時に設定したパスワードでログインしてください。",
-                adminUrl,
-              ].join("\n")
-            );
-          }
-        } catch (mailErr2) {
-          console.error("Owner mail error:", mailErr2);
-        }
-
-        return json({
-          ok: true,
-          owner_code: ownerCode,
-          admin_url: adminUrl,
-        });
-      } catch (err) {
-        console.error("entry error:", err);
-        return json({ ok: false, error: "登録処理中にエラーが発生しました。" }, 500);
-      }
-    }
-
+  try {
     const b = await request.json();
     const salon = s(b.salon_name, 100);
     const person = s(b.person_name, 100);
@@ -763,7 +654,8 @@ export default {
 }
 // ---- オーナーの退会（番号＋パスワード確認） ----
 if (path === "/api/owner/withdraw" && method === "POST") {
-  try { const b = await request.json().catch(() => ({}));
+  try {
+    const b = await request.json().catch(() => ({}));
     const ownerCode = String(b.owner_code || "").trim().toUpperCase();
     const rawPassword = String(b.password || "");
     if (!ownerCode || !rawPassword) {

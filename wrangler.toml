@@ -13,7 +13,7 @@ bucket_name = "forest-road-images"
 [[d1_databases]]
 binding = "DB"
 database_name = "forest-road-db"
-database_id = "ここに wrangler d1 create の database_id を貼る"
+database_id = database_id = "2304be06-e3aa-4e47-ae1e-16685f3d2481"
 
 [ai]
 binding = "AI"

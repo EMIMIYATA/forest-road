@@ -274,8 +274,11 @@ export default {
       try { await env.DB.prepare("ALTER TABLE published_salons ADD COLUMN capacity INTEGER DEFAULT 1").run(); } catch (_) {}
       try { await env.DB.prepare("ALTER TABLE salon_closures ADD COLUMN capacity INTEGER").run(); } catch (_) {}
       try { await env.DB.prepare("ALTER TABLE salon_closures ADD COLUMN hour_caps TEXT").run(); } catch (_) {}
+      try { await env.DB.prepare("ALTER TABLE salon_closures ADD COLUMN day_block INTEGER").run(); } catch (_) {}
+      try { await env.DB.prepare("ALTER TABLE salon_closures ADD COLUMN hour_blocks TEXT").run(); } catch (_) {}
     }
     const parseHourCaps = (txt) => { try { const o = JSON.parse(txt || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } };
+    const blkOf = (v) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 0 ? Math.min(n, 99) : 0; };
     const capOf = (v) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 1 ? Math.min(n, 99) : 1; };
     const ip = request.headers.get("cf-connecting-ip") || "unknown";
     const tooMany = () => json({ ok: false, error: "アクセスが多すぎます。しばらくしてから、もう一度お試しください" }, 429);
@@ -901,12 +904,12 @@ if (path === "/api/owner/login" && method === "POST") {
       if (!sid) return json({ ok: false, error: "salon_id が必要です" }, 400);
       try {
         if (date) {
-          const r = await env.DB.prepare("SELECT hours, capacity, hour_caps FROM salon_closures WHERE salon_id = ? AND date = ?").bind(sid, date).first();
-          return json({ ok: true, hours: r ? JSON.parse(r.hours || "[]") : [], capacity: r && r.capacity ? Number(r.capacity) : null, hourCaps: r ? parseHourCaps(r.hour_caps) : {} });
+          const r = await env.DB.prepare("SELECT hours, capacity, hour_caps, day_block, hour_blocks FROM salon_closures WHERE salon_id = ? AND date = ?").bind(sid, date).first();
+          return json({ ok: true, hours: r ? JSON.parse(r.hours || "[]") : [], capacity: r && r.capacity ? Number(r.capacity) : null, hourCaps: r ? parseHourCaps(r.hour_caps) : {}, dayBlock: r && r.day_block ? Number(r.day_block) : null, hourBlocks: r ? parseHourCaps(r.hour_blocks) : {} });
         }
         const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-        const rows = await env.DB.prepare("SELECT date, hours, capacity, hour_caps FROM salon_closures WHERE salon_id = ? AND date >= ? ORDER BY date").bind(sid, today).all();
-        return json({ ok: true, closures: (rows.results || []).map((x) => ({ date: x.date, hours: JSON.parse(x.hours || "[]"), capacity: x.capacity ? Number(x.capacity) : null, hasHourCaps: Object.keys(parseHourCaps(x.hour_caps)).length > 0 })) });
+        const rows = await env.DB.prepare("SELECT date, hours, capacity, hour_caps, day_block, hour_blocks FROM salon_closures WHERE salon_id = ? AND date >= ? ORDER BY date").bind(sid, today).all();
+        return json({ ok: true, closures: (rows.results || []).map((x) => ({ date: x.date, hours: JSON.parse(x.hours || "[]"), capacity: x.capacity ? Number(x.capacity) : null, hasHourCaps: Object.keys(parseHourCaps(x.hour_caps)).length > 0, dayBlock: x.day_block ? Number(x.day_block) : null, hasHourBlocks: Object.keys(parseHourCaps(x.hour_blocks)).length > 0 })) });
       } catch (e) {
         return json({ ok: false, error: "取得に失敗しました" }, 500);
       }
@@ -1035,7 +1038,7 @@ if (path === "/api/owner/login" && method === "POST") {
       if (!sid || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return json({ ok: false, error: "salon_id と date が必要です" }, 400);
       try {
         const closed = new Set();
-        const cl = await env.DB.prepare("SELECT hours, capacity, hour_caps FROM salon_closures WHERE salon_id = ? AND date = ?").bind(sid, date).first();
+        const cl = await env.DB.prepare("SELECT hours, capacity, hour_caps, day_block, hour_blocks FROM salon_closures WHERE salon_id = ? AND date = ?").bind(sid, date).first();
         for (const h of safeJsonArray(cl?.hours, [])) closed.add(h);
         const holdSince = new Date(Date.now() - 35 * 60 * 1000).toISOString();
         const bk = await env.DB.prepare(
@@ -1045,6 +1048,10 @@ if (path === "/api/owner/login" && method === "POST") {
         const cap = cl && cl.capacity ? capOf(cl.capacity) : capOf(srow?.capacity);
         const cnt = {};
         for (const r of bk.results || []) for (const h of safeJsonArray(r.hours, [])) cnt[h] = (cnt[h] || 0) + 1;
+        const hblk = parseHourCaps(cl?.hour_blocks);
+        const dblk = cl && cl.day_block ? blkOf(cl.day_block) : 0;
+        const blkAt = (h) => (hblk[h] !== undefined && hblk[h] !== null && hblk[h] !== "" ? blkOf(hblk[h]) : dblk);
+        for (let hh = 7; hh <= 23; hh++) { const k = String(hh).padStart(2, "0") + ":00"; if (blkAt(k) > 0) cnt[k] = (cnt[k] || 0) + blkAt(k); }
         const hcaps = parseHourCaps(cl?.hour_caps);
         const capAt = (h) => (hcaps[h] ? capOf(hcaps[h]) : cap);
         for (const h of Object.keys(cnt)) if (cnt[h] >= capAt(h)) closed.add(h);
@@ -1089,10 +1096,19 @@ if (path === "/api/owner/login" && method === "POST") {
           }
         }
         const hcTxt = Object.keys(hc).length ? JSON.stringify(hc) : null;
-        if (hours.length === 0 && dayCap === null && !hcTxt) {
+        const dayBlk = (body.dayBlock === null || body.dayBlock === undefined || body.dayBlock === "" || blkOf(body.dayBlock) === 0) ? null : blkOf(body.dayBlock);
+        const hb = {};
+        if (body.hourBlocks && typeof body.hourBlocks === "object") {
+          for (const k of Object.keys(body.hourBlocks)) {
+            const v = body.hourBlocks[k];
+            if (/^\d{2}:\d{2}$/.test(k) && v !== null && v !== "" && Number.isFinite(Number(v))) hb[k] = blkOf(v);
+          }
+        }
+        const hbTxt = Object.keys(hb).length ? JSON.stringify(hb) : null;
+        if (hours.length === 0 && dayCap === null && !hcTxt && dayBlk === null && !hbTxt) {
           await env.DB.prepare("DELETE FROM salon_closures WHERE salon_id = ? AND date = ?").bind(sid, date).run();
         } else {
-          await env.DB.prepare("INSERT OR REPLACE INTO salon_closures (salon_id, date, hours, capacity, hour_caps) VALUES (?, ?, ?, ?, ?)").bind(sid, date, JSON.stringify(hours), dayCap, hcTxt).run();
+          await env.DB.prepare("INSERT OR REPLACE INTO salon_closures (salon_id, date, hours, capacity, hour_caps, day_block, hour_blocks) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(sid, date, JSON.stringify(hours), dayCap, hcTxt, dayBlk, hbTxt).run();
         }
         return json({ ok: true });
       } catch (e) {
@@ -1317,7 +1333,7 @@ if (path === "/api/owner/login" && method === "POST") {
         if (!salon) return json({ ok: false, error: "施設が見つかりません" }, 404);
 
         const fixedClosed = safeJsonArray(salon.booked_hours_json, []);
-        const cl = await env.DB.prepare("SELECT hours, capacity, hour_caps FROM salon_closures WHERE salon_id = ? AND date = ?").bind(salonId, date).first();
+        const cl = await env.DB.prepare("SELECT hours, capacity, hour_caps, day_block, hour_blocks FROM salon_closures WHERE salon_id = ? AND date = ?").bind(salonId, date).first();
         const dayClosed = cl ? safeJsonArray(cl.hours, []) : [];
         if (hours.some((h) => fixedClosed.includes(h) || dayClosed.includes(h))) {
           return json({ ok: false, error: "選択した時間に、お受けできない枠があります" }, 409);
@@ -1332,6 +1348,9 @@ if (path === "/api/owner/login" && method === "POST") {
         }
         const capNow = cl && cl.capacity ? capOf(cl.capacity) : capOf(salon.capacity);
         const hcapsC = parseHourCaps(cl?.hour_caps);
+        const hblkC = parseHourCaps(cl?.hour_blocks);
+        const dblkC = cl && cl.day_block ? blkOf(cl.day_block) : 0;
+        for (const h of hours) usedCnt[h] = (usedCnt[h] || 0) + ((hblkC[h] !== undefined && hblkC[h] !== null && hblkC[h] !== "") ? blkOf(hblkC[h]) : dblkC);
         if (hours.some((h) => (usedCnt[h] || 0) >= (hcapsC[h] ? capOf(hcapsC[h]) : capNow))) {
           return json({ ok: false, error: "選択した時間は、すでに満席です" }, 409);
         }

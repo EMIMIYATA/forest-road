@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FOREST RODE（フォレストロード）｜サウナ・酵素風呂の貸切スペース予約＆掲載プラットフォーム</title>
+    <title>FOREST RODE（フォレストロード）｜サウナ・酵素風呂の上質な温浴空間を探す</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Sans JP & Noto Serif JP & Cormorant Garamond -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -20,18 +19,17 @@
                 extend: {
                     colors: {
                         base: {
-                            bg: '#FAF7F2',
-                            surface: '#FFFFFF',
-                            sand: '#F3ECE1',
-                            border: '#E6DDD0',
+                            bg: '#1E1812',
+                            surface: '#261F18',
+                            sand: '#E2CEBA',
+                            sandHover: '#D4BFA9',
+                            border: 'rgba(226, 206, 186, 0.22)',
                             sage: '#5C7A6B',
-                            sageDark: '#486355',
-                            sageLight: '#EBF2EE',
-                            terra: '#D8A38F',
-                            terraDark: '#C48A75',
-                            terraLight: '#F9EFEA',
-                            charcoal: '#FAF7F2',
-                            muted: '#D6CEC4',
+                            terra: '#E2CEBA',
+                            terraDark: '#D4BFA9',
+                            terraLight: 'rgba(226, 206, 186, 0.14)',
+                            charcoal: '#FAF6F0',
+                            muted: '#D5C9BC',
                         }
                     },
                     fontFamily: {
@@ -40,8 +38,8 @@
                         en: ['"Cormorant Garamond"', 'serif'],
                     },
                     boxShadow: {
-                        'soft': '0 14px 36px -8px rgba(0, 0, 0, 0.45)',
-                        'card': '0 8px 24px -4px rgba(0, 0, 0, 0.35)',
+                        'soft': '0 16px 40px -8px rgba(0, 0, 0, 0.5)',
+                        'card': '0 8px 24px -4px rgba(0, 0, 0, 0.4)',
                     }
                 }
             }
@@ -52,64 +50,62 @@
             --forest-bg-url: url('https://raw.githubusercontent.com/EMIMIYATA/forest-road/main/%E7%B7%91%20%E7%99%92%E3%81%97%20%E6%A3%AE%E6%9E%97%20%E5%AE%89%E7%9C%A0%20%E3%83%92%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF%E3%82%99%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B7%E3%82%99%E3%83%83%E3%82%AF%20YouTube%20%E3%82%B5%E3%83%A0%E3%83%8D%E3%82%A4%E3%83%AB.png');
         }
 
-        /* 画面全体に森の背景＋透かしオーバーレイ */
+        /* 森の背景・透かしをはっきり見せる */
         body::before {
             content: "";
             position: fixed;
             inset: 0;
-            z-index: -2;
-            background:
-                linear-gradient(180deg, rgba(24, 20, 15, 0.42) 0%, rgba(20, 17, 13, 0.56) 100%),
-                var(--forest-bg-url) center / cover no-repeat;
-            filter: blur(1.5px) saturate(0.92);
-            transform: scale(1.03);
-        }
-
-        /* うっすらとしたボタニカル透かしパターンを重ねる */
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
             z-index: -1;
-            pointer-events: none;
-            background-image: radial-gradient(rgba(250, 247, 242, 0.08) 1px, transparent 1px);
-            background-size: 24px 24px;
+            background:
+                linear-gradient(180deg, rgba(22, 18, 13, 0.22) 0%, rgba(22, 18, 13, 0.34) 100%),
+                var(--forest-bg-url) center / cover no-repeat;
         }
 
         body {
-            color: #FAF7F2;
+            color: #FAF6F0;
             font-family: 'Noto Sans JP', sans-serif;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* 半透明ガラス＆ダークブラウンカード */
-        .glass-panel {
-            background: rgba(27, 22, 17, 0.78);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(230, 221, 208, 0.22);
-        }
-
-        .glass-card {
-            background: rgba(24, 19, 15, 0.76);
+        /* 半透明スモークカード（見本の上部ヒーローカード風） */
+        .hero-smoke-card {
+            background: rgba(48, 43, 33, 0.58);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(230, 221, 208, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.14);
         }
 
-        .glass-input {
-            background: rgba(18, 14, 11, 0.65);
-            border: 1px solid rgba(230, 221, 208, 0.24);
-            color: #FAF7F2;
+        /* 濃いダークブラウンカード（見本の下部検索カード・施設カード風） */
+        .dark-espresso-card {
+            background: rgba(29, 23, 17, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 206, 186, 0.18);
         }
 
-        .glass-input::placeholder {
-            color: rgba(214, 206, 196, 0.65);
+        /* セレクト・入力欄 */
+        .espresso-input {
+            background: #18130E;
+            border: 1px solid rgba(226, 206, 186, 0.22);
+            color: #FAF6F0;
         }
-
-        .glass-input:focus {
+        .espresso-input::placeholder {
+            color: rgba(213, 201, 188, 0.55);
+        }
+        .espresso-input:focus {
             outline: none;
-            border-color: #D8A38F;
+            border-color: #E2CEBA;
+        }
+
+        /* シャンパンベージュのメインボタン */
+        .btn-champagne {
+            background-color: #E2CEBA;
+            color: #1E1812;
+            font-weight: 700;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .btn-champagne:hover {
+            background-color: #D4BFA9;
         }
 
         /* カスタムレンジスライダー */
@@ -120,25 +116,20 @@
         }
         input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            height: 24px;
-            width: 24px;
+            height: 22px;
+            width: 22px;
             border-radius: 50%;
-            background: #D8A38F;
-            border: 3px solid #1B1611;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+            background: #E2CEBA;
+            border: 3px solid #1E1812;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
             cursor: pointer;
-            margin-top: -9px;
-            transition: transform 0.15s ease;
-        }
-        input[type=range]::-webkit-slider-thumb:hover {
-            transform: scale(1.12);
-            background: #E5B4A2;
+            margin-top: -8px;
         }
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%;
             height: 6px;
             cursor: pointer;
-            background: rgba(230, 221, 208, 0.28);
+            background: rgba(226, 206, 186, 0.25);
             border-radius: 999px;
         }
 
@@ -154,390 +145,6 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- ==================== 1. 共通グローバルヘッダー ==================== -->
-    <header class="sticky top-0 z-40 bg-[#181410]/85 backdrop-blur-md border-b border-white/15 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 lg:h-20 gap-3">
-
-                <!-- ブランドロゴ -->
-                <div class="flex items-center justify-between">
-                    <a href="#" onclick="switchView('guest'); return false;" class="flex items-center gap-3 group">
-                        <div class="w-10 h-10 rounded-2xl bg-base-terra flex items-center justify-center text-[#1B1611] shadow-sm group-hover:bg-base-terraDark transition">
-                            <i class="fa-solid fa-spa text-base"></i>
-                        </div>
-                        <div>
-                            <div class="flex items-baseline gap-2">
-                                <span style="font-family: 'Cormorant Garamond', serif; font-size: 24px; line-height: 1.1; letter-spacing: 0.08em;" class="font-bold text-white">FOREST RODE</span>
-                            </div>
-                            <span class="text-[11px] text-base-muted tracking-wider block mt-0.5">サウナ・酵素風呂特化型の貸切スペース</span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- 画面切り替えタブ -->
-                <div class="bg-black/45 p-1.5 rounded-full flex items-center border border-white/15 w-full lg:w-auto shadow-inner">
-                    <button id="tab-guest" onclick="switchView('guest')"
-                            class="flex-1 lg:flex-initial px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-base-terra text-[#1B1611] shadow-sm">
-                        <span>🔍 施設を探す</span>
-                        <span class="hidden sm:inline text-[11px] font-normal opacity-90">（借り手向け画面）</span>
-                    </button>
-                    <button id="tab-owner" onclick="switchView('owner')"
-                            class="flex-1 lg:flex-initial px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-base-muted hover:text-white">
-                        <span>✨ スペースを掲載する</span>
-                        <span class="hidden sm:inline text-[11px] font-normal opacity-90">（オーナー向け募集LP）</span>
-                    </button>
-                </div>
-
-                <!-- オーナーログイン -->
-                <a href="/admin.html" class="self-end lg:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">
-                    <i class="fa-solid fa-key text-base-terra"></i>オーナーログイン
-                </a>
-
-                <!-- 右側サポートメニュー（PC表示） -->
-                <div class="hidden xl:flex items-center gap-4 text-xs">
-                    <button onclick="showToast('運営者本人確認・資格審査ガイド')" class="text-base-muted hover:text-white font-medium transition">
-                        ご利用ガイド
-                    </button>
-                    <button onclick="switchView('owner'); setTimeout(()=>scrollToElement('owner-entry-form'), 120);"
-                            class="px-4 py-2.5 rounded-full bg-base-terra/20 text-base-terra hover:bg-base-terra hover:text-[#1B1611] font-semibold transition border border-base-terra/40">
-                        初期費用0円で掲載相談
-                    </button>
-                </div>
-
-            </div>
-        </div>
-    </header>
-
-    <!-- ==================== メインコンテンツ領域 ==================== -->
-    <main class="flex-grow">
-
-        <!-- =========================================================================
-             VIEW 1: 【借り手向け】トップページ＆検索・予約画面
-             ========================================================================= -->
-        <div id="view-guest" class="fade-in">
-
-            <!-- ヒーローセクション（森の背景＋透かしを活かす半透明構成） -->
-            <section class="relative overflow-hidden border-b border-white/15">
-                <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 md:pt-16 md:pb-20 text-center">
-                    <div class="glass-panel rounded-3xl p-6 sm:p-10 md:p-12 max-w-4xl mx-auto shadow-soft">
-                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-base-terra text-xs font-semibold tracking-wider mb-5">
-                            <i class="fa-solid fa-sparkles"></i> サウナ・酵素風呂施設の空き時間活用も大歓迎
-                        </span>
-                        <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold text-white leading-snug tracking-wide mb-4">
-                            施設の空き時間を、<br class="sm:hidden">新しい収益に。
-                        </h1>
-                        <p class="text-sm sm:text-base text-base-muted max-w-2xl mx-auto mb-8 leading-relaxed">
-                            「予約が少ない日や空き時間だけレンタルしたい」サウナ・酵素風呂施設も大歓迎。ご利用ベッド・ロウリュ対応完備の空間を、1時間から気軽に貸し借りできます。
-                        </p>
-
-                        <!-- 検索バー -->
-                        <div class="bg-[#14100C]/85 p-3 sm:p-4 rounded-3xl lg:rounded-full border border-white/15 max-w-4xl mx-auto">
-                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-0 items-center">
-
-                                <!-- エリア/駅名入力 -->
-                                <div class="lg:col-span-4 px-4 py-2 text-left lg:border-r border-white/15">
-                                    <label for="search-area" class="block text-[11px] font-bold text-base-terra tracking-wider mb-1">
-                                        <i class="fa-solid fa-location-dot mr-1"></i>エリア・駅名
-                                    </label>
-                                    <input type="text" id="search-area" oninput="applyFilters()" placeholder="例：東京、大阪、福岡、新宿、心斎橋"
-                                           class="w-full text-sm text-white placeholder-white/45 focus:outline-none bg-transparent">
-                                </div>
-
-                                <!-- 利用日選択 -->
-                                <div class="lg:col-span-3 px-4 py-2 text-left lg:border-r border-white/15">
-                                    <label for="search-date" class="block text-[11px] font-bold text-base-terra tracking-wider mb-1">
-                                        <i class="fa-regular fa-calendar mr-1"></i>利用日
-                                    </label>
-                                    <input type="date" id="search-date"
-                                           class="w-full text-sm text-white focus:outline-none bg-transparent cursor-pointer">
-                                </div>
-
-                                <!-- ジャンル選択 -->
-                                <div class="lg:col-span-3 px-4 py-2 text-left">
-                                    <label for="search-genre" class="block text-[11px] font-bold text-base-terra tracking-wider mb-1">
-                                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>ジャンル
-                                    </label>
-                                    <select id="search-genre" onchange="applyFilters()" class="w-full text-sm text-white focus:outline-none bg-[#1B1611] rounded-lg px-2 py-1 cursor-pointer">
-                                        <option value="all">すべて</option>
-                                        <option value="個室サウナ">個室サウナ</option>
-                                        <option value="酵素風呂">酵素風呂</option>
-                                        <option value="薪・バレルサウナ">薪・バレルサウナ</option>
-                                        <option value="スチーム・よもぎ温熱">スチーム・よもぎ温熱</option>
-                                        <option value="貸切温浴スパ">貸切温浴スパ</option>
-                                    </select>
-                                </div>
-
-                                <!-- 検索ボタン -->
-                                <div class="lg:col-span-2 lg:pl-2">
-                                    <button onclick="applyFilters(); scrollToElement('results-section');"
-                                            class="w-full py-3.5 px-5 rounded-2xl lg:rounded-full bg-base-terra hover:bg-base-terraDark text-[#1B1611] font-bold text-sm transition shadow-sm flex items-center justify-center gap-2">
-                                        <i class="fa-solid fa-magnifying-glass"></i>
-                                        <span>検索する</span>
-                                    </button>
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <!-- 人気エリア クイック検索チップ -->
-                        <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-base-muted">
-                            <span class="font-medium">注目エリア：</span>
-                            <button onclick="quickArea('東京')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition">東京</button>
-                            <button onclick="quickArea('大阪')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition">大阪</button>
-                            <button onclick="quickArea('名古屋')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition">名古屋</button>
-                            <button onclick="quickArea('福岡')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition">福岡</button>
-                            <button onclick="quickArea('札幌')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition">札幌</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 設備タグフィルター＆検索結果一覧セクション -->
-            <section id="results-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
-
-                <!-- 施設専用設備タグフィルター -->
-                <div class="glass-panel p-5 sm:p-6 rounded-2xl shadow-card mb-8">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
-                        <div class="flex items-center gap-2">
-                            <span class="w-7 h-7 rounded-lg bg-base-terra/20 text-base-terra flex items-center justify-center text-xs">
-                                <i class="fa-solid fa-sliders"></i>
-                            </span>
-                            <h2 class="text-sm font-bold text-white">施設専用設備・こだわり条件で絞り込み（複数選択可）</h2>
-                        </div>
-                        <button id="clear-filters-btn" onclick="resetAllFilters()" class="hidden text-xs font-medium text-base-terra hover:underline self-start sm:self-auto">
-                            <i class="fa-solid fa-rotate-left mr-1"></i>すべての条件をクリア
-                        </button>
-                    </div>
-
-                    <div id="equipment-filter-list" class="flex flex-wrap gap-2">
-                        <button type="button" data-equip="水風呂" onclick="toggleEquipFilter(this)" class="equip-btn px-3.5 py-2 rounded-full text-xs font-medium border border-white/20 bg-black/35 text-white hover:border-base-terra transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-droplet text-base-terra"></i><span>水風呂</span>
-                        </button>
-                        <button type="button" data-equip="外気浴スペース" onclick="toggleEquipFilter(this)" class="equip-btn px-3.5 py-2 rounded-full text-xs font-medium border border-white/20 bg-black/35 text-white hover:border-base-terra transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-wind text-base-terra"></i><span>外気浴スペース</span>
-                        </button>
-                        <button type="button" data-equip="完全個室" onclick="toggleEquipFilter(this)" class="equip-btn px-3.5 py-2 rounded-full text-xs font-medium border border-white/20 bg-black/35 text-white hover:border-base-terra transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-door-closed text-base-terra"></i><span>完全個室</span>
-                        </button>
-                        <button type="button" data-equip="ロウリュ対応" onclick="toggleEquipFilter(this)" class="equip-btn px-3.5 py-2 rounded-full text-xs font-medium border border-white/20 bg-black/35 text-white hover:border-base-terra transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-temperature-high text-base-terra"></i><span>ロウリュ対応</span>
-                        </button>
-                        <button type="button" data-equip="パウダールーム" onclick="toggleEquipFilter(this)" class="equip-btn px-3.5 py-2 rounded-full text-xs font-medium border border-white/20 bg-black/35 text-white hover:border-base-terra transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-wand-sparkles text-base-terra"></i><span>パウダールーム</span>
-                        </button>
-                        <button type="button" data-equip="シャワー完備" onclick="toggleEquipFilter(this)" class="equip-btn px-3.5 py-2 rounded-full text-xs font-medium border border-white/20 bg-black/35 text-white hover:border-base-terra transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-shower text-base-terra"></i><span>シャワー完備</span>
-                        </button>
-                        <button type="button" data-equip="タオル・サウナハット貸出" onclick="toggleEquipFilter(this)" class="equip-btn px-3.5 py-2 rounded-full text-xs font-medium border border-white/20 bg-black/35 text-white hover:border-base-terra transition flex items-center gap-1.5">
-                            <i class="fa-regular fa-lightbulb text-base-terra"></i><span>タオル・サウナハット貸出</span>
-                        </button>
-                        <button type="button" data-equip="駅徒歩5分以内" onclick="toggleEquipFilter(this)" class="equip-btn px-3.5 py-2 rounded-full text-xs font-medium border border-white/20 bg-black/35 text-white hover:border-base-terra transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-person-walking text-base-terra"></i><span>駅徒歩5分以内</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 検索結果ヘッダー -->
-                <div class="glass-panel rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
-                    <div>
-                        <span class="font-en text-base-terra text-sm font-semibold tracking-widest uppercase block">Selected Private Salons</span>
-                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-white">掲載貸切サウナ・酵素風呂一覧</h2>
-                    </div>
-                    <p class="text-sm text-base-muted">
-                        該当スペース：<span id="result-count" class="font-bold text-base-terra text-lg">0</span> 件
-                    </p>
-                </div>
-
-                <!-- 施設カード一覧グリッド -->
-                <div id="salon-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
-
-                <!-- 0件時のエンプティステート -->
-                <div id="no-results-box" class="hidden text-center py-16 glass-panel rounded-3xl shadow-card">
-                    <div class="w-16 h-16 rounded-full bg-white/10 text-base-muted flex items-center justify-center mx-auto mb-4 text-2xl">
-                        <i class="fa-regular fa-face-meh"></i>
-                    </div>
-                    <h3 class="font-serif text-lg font-bold text-white mb-2">条件に一致する施設が見つかりませんでした</h3>
-                    <p class="text-sm text-base-muted mb-6">選択中の設備タグやエリア条件を緩めて再度お試しください。</p>
-                    <button onclick="resetAllFilters()" class="px-6 py-3 rounded-full bg-base-terra text-[#1B1611] text-sm font-bold hover:bg-base-terraDark transition">
-                        すべての施設を表示する
-                    </button>
-                </div>
-
-            </section>
-        </div>
-
-
-        <!-- =========================================================================
-             VIEW 2: 【オーナー向け】初期掲載スペース募集LP
-             ========================================================================= -->
-        <div id="view-owner" class="hidden fade-in">
-
-            <!-- ファーストビュー -->
-            <section class="relative overflow-hidden border-b border-white/15">
-                <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-24">
-                    <div class="glass-panel rounded-3xl p-7 sm:p-12 max-w-3xl shadow-soft">
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-base-terra/40 text-base-terra text-xs font-semibold mb-6">
-                            <span class="w-2 h-2 rounded-full bg-base-terra animate-ping"></span>
-                            <span>初期掲載オーナー様限定：手数料0円キャンペーン中</span>
-                        </div>
-
-                        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight tracking-wide mb-6">
-                            施設の『空き時間・空き枠』を、<br>
-                            <span class="text-base-terra">新しい収益源</span>に。
-                        </h1>
-
-                        <p class="text-sm sm:text-base text-base-muted leading-relaxed mb-9 max-w-2xl">
-                            本人確認・資格チェック済みの厳選運営者のみ利用可能。予約受付から決済、鍵の受け渡しまで完全自動化で、普段のご利用業務を邪魔しません。
-                        </p>
-
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                            <button onclick="scrollToElement('owner-entry-form')"
-                                    class="px-8 py-4 rounded-full bg-base-terra hover:bg-base-terraDark text-[#1B1611] font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
-                                <span>無料で掲載相談・エントリーする（1分で完了）</span>
-                                <i class="fa-solid fa-arrow-down"></i>
-                            </button>
-                            <button onclick="scrollToElement('owner-simulator')"
-                                    class="px-6 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-calculator text-base-terra"></i>
-                                <span>見込み収益を計算する</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- オーナーの3つの不安を解消する安心ポイントセクション -->
-            <section class="py-16 md:py-20 border-b border-white/15">
-                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center mb-12">
-                        <span class="font-en text-base-terra text-sm font-semibold tracking-widest uppercase">3 Reasons for Owners</span>
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">オーナー様の3つの不安を解消する安心の仕組み</h2>
-                        <p class="text-sm text-base-muted mt-2">大切な施設空間を安心してお貸しいただけるよう、施設専用に設計された運営システムを提供します。</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <div class="glass-card rounded-3xl p-7 shadow-card relative overflow-hidden">
-                            <span class="font-en text-6xl font-bold text-base-terra/20 absolute top-3 right-5">01</span>
-                            <div class="w-12 h-12 rounded-2xl bg-base-terra/20 text-base-terra flex items-center justify-center text-xl mb-5">
-                                <i class="fa-solid fa-coins"></i>
-                            </div>
-                            <h3 class="font-serif text-lg font-bold text-white mb-3 leading-snug">
-                                休眠時間の収益化と<br>準備インターバル自動確保
-                            </h3>
-                            <p class="text-sm text-base-muted leading-relaxed">
-                                定休日やスタッフ不在の空き個室時間を収益化。予約の前後には清掃・換気用のインターバル時間（30分〜）を自動確保できるため、本業の営業を妨げません。
-                            </p>
-                        </div>
-
-                        <div class="glass-card rounded-3xl p-7 shadow-card relative overflow-hidden">
-                            <span class="font-en text-6xl font-bold text-base-terra/20 absolute top-3 right-5">02</span>
-                            <div class="w-12 h-12 rounded-2xl bg-white/10 text-white flex items-center justify-center text-xl mb-5">
-                                <i class="fa-solid fa-user-shield"></i>
-                            </div>
-                            <h3 class="font-serif text-lg font-bold text-white mb-3 leading-snug">
-                                審査制・本人確認による<br>高い安心感と清潔感
-                            </h3>
-                            <p class="text-sm text-base-muted leading-relaxed">
-                                公的身分証による本人確認に加え、運営実績や衛生管理体制の事前審査を通過した運営者のみ予約可能。施設の品位と清潔感が守られます。
-                            </p>
-                        </div>
-
-                        <div class="glass-card rounded-3xl p-7 shadow-card relative overflow-hidden">
-                            <span class="font-en text-6xl font-bold text-base-terra/20 absolute top-3 right-5">03</span>
-                            <div class="w-12 h-12 rounded-2xl bg-base-terra/20 text-base-terra flex items-center justify-center text-xl mb-5">
-                                <i class="fa-solid fa-robot"></i>
-                            </div>
-                            <h3 class="font-serif text-lg font-bold text-white mb-3 leading-snug">
-                                予約・決済・スマートロックの<br>手間ゼロ自動運用
-                            </h3>
-                            <p class="text-sm text-base-muted leading-relaxed">
-                                空き枠のカレンダー公開、事前クレジットカード決済、直前キャンセル料の自動徴収、スマートロック暗証番号の自動発行までシステムが完結します。
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- インタラクティブ収益シミュレーター -->
-            <section id="owner-simulator" class="py-16 md:py-20 border-b border-white/15">
-                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center mb-10">
-                        <span class="font-en text-base-terra text-sm font-semibold tracking-widest uppercase">Income Simulator</span>
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">インタラクティブ収益シミュレーター</h2>
-                        <p class="text-sm text-base-muted mt-2">3つのスライダーを動かして、あなたの施設の見込み副収入を試算できます。</p>
-                    </div>
-
-                    <div class="glass-panel rounded-3xl p-6 sm:p-10 shadow-soft">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-                            <!-- 左側：3つのスライダー -->
-                            <div class="lg:col-span-7 space-y-7">
-                                <div>
-                                    <div class="flex justify-between items-end mb-2.5">
-                                        <label for="sim-rate" class="text-sm font-bold text-white flex items-center gap-2">
-                                            <span class="w-6 h-6 rounded-full bg-base-terra text-[#1B1611] text-xs flex items-center justify-center font-bold">1</span>
-                                            1時間あたりの貸出料金
-                                        </label>
-                                        <div>
-                                            <span class="text-xs text-base-muted mr-1">¥</span>
-                                            <span id="val-rate" class="font-serif text-2xl sm:text-3xl font-bold text-base-terra">1,500</span>
-                                            <span class="text-xs text-base-muted"> / 時間</span>
-                                        </div>
-                                    </div>
-                                    <input type="range" id="sim-rate" min="800" max="3000" step="100" value="1500" oninput="updateSimulator()">
-                                    <div class="flex justify-between text-[11px] text-base-muted mt-1">
-                                        <span>¥800</span>
-                                        <span>¥1,500（標準相場）</span>
-                                        <span>¥3,000</span>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <div class="flex justify-between items-end mb-2.5">
-                                        <label for="sim-hours" class="text-sm font-bold text-white flex items-center gap-2">
-                                            <span class="w-6 h-6 rounded-full bg-base-terra text-[#1B1611] text-xs flex items-center justify-center font-bold">2</span>
-                                            週あたりの貸出時間（1室あたり）
-                                        </label>
-                                        <div>
-                                            <span id="val-hours" class="font-serif text-2xl sm:text-3xl font-bold text-base-terra">15</span>
-                                            <span class="text-xs text-base-muted"> 時間 / 週</span>
-                                        </div>
-                                    </div>
-                                    <input type="range" id="sim-hours" min="5" max="50" step="1" value="15" oninput="updateSimulator()">
-                                    <div class="flex justify-between text-[11px] text-base-muted mt-1">
-                                        <span>5時間（週末・夜間のみ）</span>
-                                        <span>25時間</span>
-                                        <span>50時間（フル稼働）</span>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <div class="flex justify-between items-end mb-2.5">
-                                        <label for="sim-beds" class="text-sm font-bold text-white flex items-center gap-2">
-                                            <span class="w-6 h-6 rounded-full bg-base-terra text-[#1B1611] text-xs flex items-center justify-center font-bold">3</span>
-                                            貸出個室数
-                                        </label>
-                                        <div>
-                                            <span id="val-beds" class="font-serif text-2xl sm:text-3xl font-bold text-base-terra">1</span>
-                                            <span class="text-xs text-base-muted"> 室</span>
-                                        </div>
-                                    </div>
-                                    <input type="range" id="sim-beds" min="1" max="3" step="1" value="1" oninput="updateSimulator()">
-                                    <div class="flex justify-between text-[11px] text-base-muted mt-1">
-                                        <span>1室</span>
-                                        <span>2室</span>
-                                        <span>3室（複数個室）</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 右側：手取り試算結果カード -->
-                            <div class="lg:col-span-5">
-                                <div class="bg-[#14100C]/85 rounded-2xl p-6 sm:p-8 border-2 border-base-terra/40 shadow-card text-center relative overflow-hidden">
-                                    <div class="bg-base-terra text-[#1B1611] text-[11px] font-bold py-1.5 px-4 -mx-8 -mt-8 mb-6 tracking-wider">
-                                        システム手数料（15%）差し引き後の手取り額
-                                    </div>
-
-                                    <p class="text-xs font-bold text-base-muted mb-1">月間見込み副収入（手取り）</p>
-                                    <div class="my-2">
-                                        <span class="text-base font-bold text-white">約 </span>
-                                        <span id
+    <header class="sticky top-0 z-40 bg-[#1B1610]/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex

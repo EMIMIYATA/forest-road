@@ -312,6 +312,70 @@ export default {
         return json({ ok: false, error: "ログイン処理に失敗しました" }, 500);
       }
     }
+      // 6. オーナー会員番号の発行とメール送信（Resend）
+      if (path === "/api/owner/issue-member-id" && request.method === "POST") {
+        const body = await request.json();
+        const email = String(body.email || "").trim().toLowerCase();
+        const salonName = String(body.salon_name || "").trim();
+
+        if (!email || !email.includes("@")) {
+          return json({ error: "有効なメールアドレスを入力してください" }, 400);
+        }
+        if (!env.RESEND_API_KEY || !env.MAIL_FROM) {
+          return json({ error: "RESEND_API_KEY または MAIL_FROM が未設定です" }, 500);
+        }
+
+        const existing = await env.DB.prepare(
+          "SELECT member_id FROM owner_members WHERE email = ?"
+        )
+          .bind(email)
+          .first();
+
+        const randomDigits = Math.floor(1000 + Math.random() * 9000);
+        const memberId = existing?.member_id || `FR-2026-${randomDigits}`;
+
+        await env.DB.prepare(
+          `INSERT INTO owner_members (email, member_id, salon_name)
+           VALUES (?, ?, ?)
+           ON CONFLICT(email) DO UPDATE SET
+             salon_name = COALESCE(NULLIF(excluded.salon_name, ''), owner_members.salon_name)`
+        )
+          .bind(email, memberId, salonName)
+          .run();
+
+        const resendRes = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: env.MAIL_FROM,
+            to: [email],
+            subject: "【Forest rode】オーナー会員番号のご案内",
+            text: [
+              "Forest rode Owner Console の会員番号を発行しました。",
+              "",
+              `会員番号: ${memberId}`,
+              salonName ? `サロン名: ${salonName}` : "",
+              "",
+              "ログイン画面で会員番号と設定済みのパスワードを入力してください。",
+            ]
+              .filter(Boolean)
+              .join("\n"),
+          }),
+        });
+
+        const resendData = await resendRes.json();
+        if (!resendRes.ok) {
+          return json(
+            { error: "メール送信に失敗しました", detail: resendData },
+            502
+          );
+        }
+
+        return json({ ok: true, member_id: memberId, email });
+      }
 
     // ---- 画像アップロード ----
     if (path === "/api/upload" && method === "POST") {

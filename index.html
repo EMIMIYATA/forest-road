@@ -104,57 +104,62 @@
     </style>
 <style>
 body::before{background:#F4F1EA!important} body{background:#F4F1EA!important}
-header{background:#214D37!important;color:#F5F1E9} header a:first-child .text-base-charcoal,header a:first-child .text-base-muted{color:#F5F1E9!important} header a:first-child .text-base-terra{color:#C9B89B!important} header .group .bg-base-terra{background:#465B48!important}
 .forest-hero>div:first-child img{opacity:1!important;object-position:center 55%} .forest-hero>div:first-child>div{background:linear-gradient(100deg,rgba(20,36,25,.72),rgba(20,36,25,.25))!important}
 .forest-hero h1{color:#fff!important;font-weight:500;letter-spacing:.09em} .forest-hero h1::before{content:'Return to yourself.';display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15em;color:#E6D8BD;margin-bottom:12px} .forest-hero h1+p{color:#F5F1E9!important}.forest-hero h1,.forest-hero h1+p{text-shadow:0 1px 7px rgba(10,19,12,.85)} .forest-hero .relative>span{background:#F4F1EA!important}
 .forest-categories{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:0 auto 18px;text-align:left}.forest-categories>div{display:flex;overflow:hidden;border-radius:18px;background:#E9E4D9;align-items:center;min-height:100px}.forest-categories img{width:50%;height:125px;object-fit:cover}.forest-categories span{padding:12px;font-family:'Noto Serif JP',serif;color:#29372C;font-size:20px}.forest-categories small{display:block;font:15px 'Cormorant Garamond',serif;letter-spacing:.1em;margin-bottom:5px}
-@media(max-width:640px){.forest-categories{grid-template-columns:1fr}.forest-categories img{height:105px}.forest-hero h1{font-size:25px} .forest-hero .relative{padding-top:28px;padding-bottom:30px} header .group span[style]{font-size:23px!important}}
+@media(max-width:640px){.forest-categories{grid-template-columns:1fr}.forest-categories img{height:105px}.forest-hero h1{font-size:25px} .forest-hero .relative{padding-top:28px;padding-bottom:30px}}
+</style>
+
+<style id="forest-ivory">
+.forest-ivory-header{background:#F5F1EA;border-bottom:1px solid #E3DDD2;color:#1F352B}
+.forest-brand-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;flex:1}
+.forest-brand{display:flex;align-items:center;gap:8px;min-width:0;text-decoration:none}
+.forest-brand-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;background:#EAE4D8;border:1px solid #C8BFA8;color:#243B30;border-radius:11px}
+.forest-brand .text-base-charcoal{font-size:clamp(15px,5vw,27px)!important;white-space:nowrap;color:#1F352B}
+.forest-brand .text-base-muted{font-size:clamp(8px,2.3vw,11px);line-height:1.4;color:#46534A}
+.forest-login,.forest-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #C8BFA8;background:#FAF8F5;color:#243B30;border-radius:999px;font-weight:700;text-decoration:none;transition:background-color .18s,border-color .18s}
+.forest-login{min-height:44px;white-space:nowrap;padding:0 11px;font-size:clamp(10px,2.9vw,13px);flex-shrink:0}
+.forest-login:hover,.forest-actions #tab-owner:hover{background:#EEE8DB}
+.forest-login:focus-visible,.forest-actions button:focus-visible{outline:2px solid #243B30;outline-offset:3px}
+.forest-login svg,.forest-actions svg{flex-shrink:0}
+.forest-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:36rem;margin:auto;padding:16px 16px 10px;color:#243B30}
+.forest-actions button{min-height:46px;padding:8px 6px;font-size:clamp(11px,3.3vw,15px);line-height:1.3}
+.forest-actions #tab-guest{background:#243B30;border-color:#243B30;color:#FAF8F5}
+.forest-actions #tab-guest:hover{background:#314B3D}
+.forest-actions #tab-owner[aria-pressed="true"]{border-color:#243B30}
+#forest-welcome[hidden]{display:none}
+.forest-discover{padding:6px 0 22px}
+#forest-search{scroll-margin-top:92px}
+body,body::before{background:#F5F1EA!important}
+@media (min-width:1024px){.forest-brand-row{justify-content:flex-start;gap:24px}}
+@media (max-width:359px){.forest-brand-row{gap:5px}.forest-brand{gap:5px}.forest-brand-icon{width:31px;height:31px;flex-basis:31px}.forest-login{padding:0 7px;gap:4px}.forest-login svg{width:12px;height:12px}}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
     <!-- ==================== 1. 共通グローバルヘッダー ==================== -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-base-border shadow-sm">
+    <header class="forest-ivory-header sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 lg:h-20 gap-3">
                 
                 <!-- ブランドロゴ -->
-                <div class="flex items-center justify-between">
-                    <a href="#" onclick="switchView('guest'); return false;" class="flex items-center gap-3 group">
-                        <div class="w-10 h-10 rounded-2xl bg-base-terra flex items-center justify-center text-white shadow-sm group-hover:bg-base-terraDark transition">
+                <div class="forest-brand-row">
+                    <a href="#" onclick="switchView('guest'); return false;" class="forest-brand">
+                        <div class="forest-brand-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 26v-5m0-16 4.7 6.7H14l5.3 8.1H4.7l5.3-8.1H7.3L12 5Zm11 21v-4m-3.5-9L23 8l4 6h-2.2l3.6 7.8h-6.2"/><path d="M7 26h19"/></svg>
                         </div>
                         <div>
                             <div class="flex items-baseline gap-2">
                                 <span style="font-family: 'Cormorant Garamond', serif; font-size: 24px; line-height: 1.1; letter-spacing: 0.08em;" class="font-bold text-base-charcoal">FOREST RODE</span>
-                                <span class="text-xs font-medium text-base-terra hidden sm:inline">FOREST RODE</span>
                             </div>
-                            <span class="text-[11px] text-base-muted tracking-wider block mt-0.5">サウナ・酵素風呂特化型の貸切スペース</span>
+                            <span class="text-[11px] text-base-muted tracking-wider block mt-0.5">サウナ・酵素風呂の貸切スペース</span>
                         </div>
                     </a>
 
                     
                     
+                    <a href="/admin.html" class="forest-login"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>オーナーログイン</span></a>
                 </div>
-
-                <!-- 画面切り替えタブ（ピル型スイッチ） -->
-                <div class="bg-base-sand p-1.5 rounded-full flex items-center border border-base-border w-full lg:w-auto shadow-inner">
-                    <button id="tab-guest" onclick="switchView('guest')" 
-                            class="flex-1 lg:flex-initial px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-base-terra text-white shadow-sm">
-                        <span>🔍 施設を探す</span>
-                        <span class="hidden sm:inline text-[11px] font-normal opacity-90">（借り手向け画面）</span>
-                    </button>
-                    <button id="tab-owner" onclick="switchView('owner')" 
-                            class="flex-1 lg:flex-initial px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-base-muted hover:text-base-charcoal">
-                        <span>✨ スペースを掲載する</span>
-                        <span class="hidden sm:inline text-[11px] font-normal opacity-90">（オーナー向け募集LP）</span>
-                    </button>
-                </div>
-
-                <!-- オーナーログイン -->
-                <a href="/admin.html" class="self-end lg:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-base-border bg-white text-xs font-bold text-base-charcoal hover:bg-base-sand transition">
-                    <i class="fa-solid fa-key text-base-terra"></i>オーナーログイン
-                </a>
 
                 <!-- 右側サポートメニュー（PC表示） -->
                 <div class="hidden xl:flex items-center gap-4 text-xs">
@@ -177,10 +182,7 @@ header{background:#214D37!important;color:#F5F1E9} header a:first-child .text-ba
         <!-- =========================================================================
              VIEW 1: 【借り手向け】トップページ＆検索・予約画面
              ========================================================================= -->
-        <div id="view-guest" class="fade-in">
-            
-            <!-- ヒーローセクション -->
-            <section class="forest-hero relative bg-base-sand overflow-hidden border-b border-base-border">
+            <section id="forest-welcome" class="forest-hero relative bg-base-sand overflow-hidden border-b border-base-border">
                 <!-- 背景写真＋グラデーションオーバーレイ -->
                 <div class="absolute inset-0 pointer-events-none">
                     <img src="./forest-hero.jpg" 
@@ -191,7 +193,7 @@ header{background:#214D37!important;color:#F5F1E9} header a:first-child .text-ba
 
                 <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 md:pt-16 md:pb-20 text-center">
                     <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-base-border text-base-terraDark text-xs font-semibold tracking-wider mb-5 shadow-sm">
-                        <i class="fa-solid fa-sparkles text-base-terra"></i> サウナ・酵素風呂施設の空き時間活用も大歓迎
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v6m-3-3h6m3 7v6m-3-3h6M5 14v4m-2-2h4"/></svg> サウナ・酵素風呂施設の空き時間活用も大歓迎
                     </span>
                     <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold text-base-charcoal leading-snug tracking-wide mb-4">
                         施設の空き時間を、<br class="sm:hidden">新しい収益に。
@@ -201,9 +203,20 @@ header{background:#214D37!important;color:#F5F1E9} header a:first-child .text-ba
                     
                     </p>
 
+                </div>
+            </section>
+
+        <nav class="forest-actions" aria-label="施設を探す・掲載する">
+            <button id="tab-guest" type="button" aria-pressed="true" onclick="switchView('guest', true)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>施設を探す</span></button>
+            <button id="tab-owner" type="button" aria-pressed="false" onclick="switchView('owner')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>スペースを掲載する</span></button>
+        </nav>
+
+        <div id="view-guest" class="fade-in">
+            <section class="forest-discover">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <div class="forest-categories" aria-hidden="true"><div><img src="./forest-sauna.jpg" alt=""><span><small>SAUNA</small>サウナ</span></div><div><img src="./forest-enzyme.jpg" alt=""><span><small>ENZYME BATH</small>酵素風呂</span></div></div>
                     <!-- 検索バー -->
-                    <div class="bg-white p-3 sm:p-4 rounded-3xl lg:rounded-full shadow-soft border border-base-border max-w-4xl mx-auto">
+                    <div id="forest-search" class="bg-white p-3 sm:p-4 rounded-3xl lg:rounded-full shadow-soft border border-base-border max-w-4xl mx-auto">
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-0 items-center">
                             
                             <!-- エリア/駅名入力 -->
@@ -1094,24 +1107,24 @@ window.addEventListener('DOMContentLoaded', async () => {
 });
 
         // 2. ビュー切り替え（借り手向け画面 ⇔ オーナー向け募集LP）
-        function switchView(target) {
+        function switchView(target, find = false) {
             const guestView = document.getElementById('view-guest');
             const ownerView = document.getElementById('view-owner');
             const tabGuest = document.getElementById('tab-guest');
             const tabOwner = document.getElementById('tab-owner');
+            document.getElementById('forest-welcome').hidden = target !== 'guest';
+            tabGuest.setAttribute('aria-pressed', String(target === 'guest'));
+            tabOwner.setAttribute('aria-pressed', String(target === 'owner'));
 
             if (target === 'guest') {
                 guestView.classList.remove('hidden');
                 ownerView.classList.add('hidden');
-                tabGuest.className = "flex-1 lg:flex-initial px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-base-terra text-white shadow-sm";
-                tabOwner.className = "flex-1 lg:flex-initial px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-base-muted hover:text-base-charcoal";
             } else {
                 guestView.classList.add('hidden');
                 ownerView.classList.remove('hidden');
-                tabOwner.className = "flex-1 lg:flex-initial px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-base-terra text-white shadow-sm";
-                tabGuest.className = "flex-1 lg:flex-initial px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-base-muted hover:text-base-charcoal";
             }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (target === 'guest' && find) scrollToElement('forest-search');
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // スムーススクロール補助
